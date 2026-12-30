@@ -2380,6 +2380,7 @@ function showGiftLink(url){
   if(!box || !tx || !url) return;
   tx.textContent = url;
   box.hidden = false;
+  try{ box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }catch(e){}
 }
 function copyGiftUrl(url){
   url = url || lastGiftUrl;
