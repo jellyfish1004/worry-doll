@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF9F6">
+<title>걱정인형</title>
+<style>
+/* Look of its own: three things this could be —
+   (1) a white linen bed at dawn with a feather on it, (2) a small cotton worry-doll in a palm,
+   (3) an old storybook page with one feather pressed in it.
+   It fits (1)+(2): a warm paper-white room, white linen, pastel sage/sky/peach cloth, a soft feather that falls.
+   Ground: #FAF9F6 warm paper white. Everything sits on it with breathing room, one soft card at a time. */
+:root{
+  --paper:#FAF9F6; --card:#FFFFFF; --ink:#2E2A26; --sub:#6F675E; --faint:#9A9187;
+  --line:#ECE6DC; --linen:#E8DED1; --sage:#D9E2D5; --sky:#C9D6DF; --peach:#F4E4D8;
+  --serif:'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+  --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --shadow: 0 12px 34px rgba(98,80,60,.09), 0 2px 8px rgba(98,80,60,.05);
+  --shadow-soft: 0 4px 16px rgba(98,80,60,.07);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+html,body{ margin:0; padding:0; height:100%; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; color-scheme:light; overflow:hidden; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body{ background: radial-gradient(120% 70% at 50% 0%, #FFFEFA 0%, #FAF9F6 55%, #F4EEE5 100%); }
+button{ font:inherit; color:inherit; border:0; background:none; cursor:pointer; padding:0; margin:0; }
+button:focus-visible{ outline:2.5px solid #9FB7A0; outline-offset:3px; }
+h1,h2,p{ margin:0; }
+[hidden]{ display:none !important; }
+
+#stage{ position:relative; width:100%; max-width:640px; height:100vh; height:100dvh; margin:0 auto; overflow:hidden; }
+.screen{ position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; opacity:0; visibility:hidden; transform:translateY(12px); transition: opacity .55s ease, transform .55s cubic-bezier(.25,.8,.3,1), visibility 0s linear .55s; overscroll-behavior: contain; }
+.screen.active{ opacity:1; visibility:visible; transform:none; transition: opacity .6s ease, transform .6s cubic-bezier(.25,.8,.3,1), visibility 0s; }
+.pane{ min-height:100%; width:100%; max-width:480px; margin:0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 20px); display:flex; flex-direction:column; }
+
+/* ── 1. Intro ─────────────────────────────── */
+#screen-intro{ overflow:hidden; }
+.intro-btn{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; max-width:480px; height:100%; min-height:100vh; min-height:100dvh; margin:0 auto; padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px calc(env(safe-area-inset-bottom, 0px) + 96px); overflow:hidden; text-align:center; }
+.intro-btn::before{ content:''; position:absolute; left:50%; top:44%; width: 340px; height: 340px; transform: translate(-50%,-50%); border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%); pointer-events:none; }
+.feather-layer{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.feather-intro{ position:absolute; top:-130px; left:24%; opacity:.95; filter: drop-shadow(0 8px 12px rgba(120,96,70,.14)); animation: featherDrift 11s cubic-bezier(.45,.05,.55,.95) infinite; }
+@keyframes featherDrift{
+  0%{ transform: translate(0px, 0px) rotate(-18deg); opacity:0; }
+  8%{ opacity:.95; }
+  25%{ transform: translate(38px, 26vh) rotate(12deg); }
+  50%{ transform: translate(-12px, 52vh) rotate(-14deg); }
+  75%{ transform: translate(42px, 78vh) rotate(15deg); }
+  92%{ opacity:.95; }
+  100%{ transform: translate(8px, 108vh) rotate(-8deg); opacity:0; }
+}
+.intro-copy{ position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; animation: introIn 1.8s .5s cubic-bezier(.2,.7,.3,1) both; }
+.intro-orn{ display:flex; align-items:center; gap:10px; opacity:.9; }
+.intro-orn i{ display:block; width:34px; height:1.5px; background: linear-gradient(to right, rgba(154,145,135,0), rgba(154,145,135,.5)); }
+.intro-orn i:last-child{ transform: scaleX(-1); }
+.intro-title{ font-family:var(--serif); font-weight:600; font-size:42px; letter-spacing:.08em; color:var(--ink); line-height:1.15; text-indent:.08em; text-shadow:0 2px 18px rgba(255,255,255,.9); }
+.intro-sub{ font-size:15px; color:var(--sub); letter-spacing:.005em; }
+.intro-hint{ position:absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 46px); left:50%; display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--sub); padding:11px 20px; border-radius:999px; background:rgba(255,255,255,.78); box-shadow:0 4px 14px rgba(98,80,60,.08); border:1px solid rgba(236,230,220,.85); white-space:nowrap; animation: hintPulse 2.8s ease-in-out infinite; }
+.hint-dot{ width:7px; height:7px; border-radius:50%; background:#B7C9B4; box-shadow:0 0 0 4px rgba(183,201,180,.28); }
+@keyframes hintPulse{ 0%,100%{ transform:translateX(-50%) translateY(0); opacity:.85 } 50%{ transform:translateX(-50%) translateY(-4px); opacity:1 } }
+@keyframes introIn{ from{ opacity:0; transform: translateY(16px) } to{ opacity:1; transform:none } }
+
+/* ── shared ───────────────────────────────── */
+.link-back{ align-self:flex-start; min-height:44px; padding:0 8px 0 0; display:inline-flex; align-items:center; gap:4px; font-size:14px; color:var(--sub); }
+.h-serif{ font-family:var(--serif); font-weight:600; font-size:25px; line-height:1.42; letter-spacing:.005em; color:var(--ink); word-break:keep-all; }
+.h-serif.small{ font-size:19px; }
+.sub{ font-size:14px; color:var(--sub); line-height:1.65; word-break:keep-all; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding: 0 22px; border-radius:999px; font-size:16px; font-weight:600; letter-spacing:.01em; transition: transform .18s ease, box-shadow .25s ease, opacity .25s ease, background .25s ease, color .2s ease; user-select:none; -webkit-user-select:none; }
+.btn:active{ transform: scale(.97); }
+.btn.primary{ background:#3A342E; color:#FBF7F0; box-shadow: 0 10px 22px rgba(58,52,46,.18), inset 0 1px 0 rgba(255,255,255,.12); }
+.btn.primary:disabled{ background:#D3CCC1; color:#FBF7F0; box-shadow:none; }
+.btn.soft{ background:#FFFFFF; color:var(--ink); border:1.5px solid var(--line); box-shadow: var(--shadow-soft); }
+.btn.wide{ width:100%; }
+
+/* ── 2. Write ─────────────────────────────── */
+.write-pane{ justify-content:flex-start; }
+.write-head{ margin-top: 22px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
+.mini-feather{ display:block; margin-bottom:2px; opacity:.95; }
+.write-card{ margin-top: 26px; background:var(--card); border-radius:24px; box-shadow:var(--shadow); padding: 6px 6px 4px; border:1px solid rgba(236,230,220,.7); transition: box-shadow .3s; }
+.write-card:focus-within{ box-shadow: 0 0 0 2px #C9D8C6, var(--shadow); }
+.write-card textarea{ display:block; width:100%; border:0; outline:none; resize:none; background:transparent; font:inherit; font-size:16.5px; line-height:1.65; color:var(--ink); padding: 16px 16px 6px; min-height:132px; }
+.write-card textarea::placeholder{ color:#A69D92; }
+.write-meta{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding: 0 16px 10px; min-height:26px; font-size:12.5px; color:var(--faint); }
+.worry-hint{ color:#B4715F; font-size:13px; opacity:0; transition:opacity .3s; }
+.worry-hint.show{ opacity:1; }
+/* 인형의 모습 선택 (남자 · 여자 · 자유) */
+.gender-pick{ margin-top: 20px; display:flex; flex-direction:column; gap:8px; }
+.gender-label{ font-family:var(--serif); font-weight:600; font-size:15.5px; line-height:1.45; color:var(--ink); letter-spacing:.005em; text-align:center; word-break:keep-all; }
+.gender-seg{ display:flex; gap:4px; padding:4px; background:#FFFFFF; border:1.5px solid var(--line); border-radius:999px; box-shadow: 0 2px 8px rgba(98,80,60,.05); }
+.gender-btn{ flex:1; min-height:48px; border-radius:999px; font-size:15px; font-weight:600; letter-spacing:.01em; color:var(--sub); transition: background .22s ease, color .22s ease, transform .15s ease, box-shadow .22s ease; }
+.gender-btn:active{ transform: scale(.97); }
+.gender-btn.on{ background:#3A342E; color:#FBF7F0; box-shadow: 0 6px 14px rgba(58,52,46,.18); }
+.gender-note{ font-size:12.5px; color:var(--sub); text-align:center; line-height:1.5; word-break:keep-all; min-height:18px; transition: opacity .25s ease; }
+.write-pane .btn.wide{ margin-top: 20px; }
+.shake{ animation: shake .4s ease; }
+@keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-3px)} }
+
+/* ── 3. DIY ───────────────────────────────── */
+.diy-pane{ padding-left:16px; padding-right:16px; padding-bottom:0; }
+.diy-head{ display:grid; grid-template-columns: 82px 1fr 82px; align-items:center; gap:4px; margin-bottom: 10px; min-height:44px; }
+.diy-head .link-back{ justify-self:start; }
+.diy-head h2{ text-align:center; white-space:nowrap; }
+.preview-card{ position:relative; height: 206px; border-radius: 28px; background: linear-gradient(160deg, #F6F0E6 0%, #EFF2EA 55%, #E8EFF3 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), var(--shadow-soft); overflow:hidden; flex:none; }
+.preview-glow{ position:absolute; inset:0; background: radial-gradient(60% 60% at 50% 46%, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); }
+.doll-stage{ position:absolute; left:50%; top:50%; width: 138px; height: 172.5px; transform: translate(-50%,-50%); }
+.doll-stage svg{ width:100%; height:100%; display:block; filter: drop-shadow(0 8px 10px rgba(100,78,55,.14)); }
+.doll-stage.pop{ animation: dollPop .34s cubic-bezier(.34,1.56,.64,1); }
+@keyframes dollPop{ 0%{ transform: translate(-50%,-50%) scale(.95) } 60%{ transform: translate(-50%,-50%) scale(1.025) } 100%{ transform: translate(-50%,-50%) scale(1) } }
+.doll-shadow{ position:absolute; left:50%; bottom: 16px; width: 112px; height: 16px; transform: translateX(-50%); border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(110,88,62,.18), rgba(110,88,62,0)); }
+.preset-row{ display:flex; gap:6px; margin-top: 12px; padding: 4px; background:#FFFFFF; border:1.5px solid var(--line); border-radius:999px; box-shadow: 0 2px 8px rgba(98,80,60,.05); flex:none; }
+.preset-btn{ flex:1; min-height:44px; border-radius:999px; font-size:14px; font-weight:600; color:var(--sub); transition: background .22s ease, color .22s ease, transform .15s ease; }
+.preset-btn:active{ transform: scale(.97); }
+.preset-btn.on{ background:#3A342E; color:#FBF7F0; }
+.tab-row{ display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; min-width:0; margin: 10px -16px 0; padding: 4px 16px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; flex:none; }
+.tab-row::-webkit-scrollbar{ display:none; }
+.tab{ flex:0 0 auto; min-height:44px; padding: 0 16px; border-radius:999px; background:#FFFFFF; border:1.5px solid var(--line); color:var(--sub); font-size:14.5px; font-weight:600; white-space:nowrap; transition: background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease; box-shadow: 0 2px 6px rgba(98,80,60,.04); }
+.tab.on{ background:#3A342E; color:#FBF7F0; border-color:#3A342E; box-shadow: 0 6px 14px rgba(58,52,46,.18); }
+.panel{ margin-top: 8px; background: var(--card); border-radius: 26px; padding: 14px 12px 12px; box-shadow: var(--shadow); border: 1px solid rgba(236,230,220,.7); flex:none; }
+.panel-note{ display:block; font-size:12.5px; color:var(--sub); background:#F6F1E8; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; }
+.sec + .sec{ margin-top: 14px; }
+.sec-title{ font-size: 12.5px; font-weight:600; color: var(--sub); letter-spacing:.02em; margin: 0 2px 8px; }
+.opt-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.swatch-grid{ grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+.opt{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height: 82px; padding: 8px 3px 6px; border-radius: 18px; background: #FBF9F5; border: 1.5px solid transparent; transition: transform .16s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+.opt:active{ transform: scale(.95); }
+.opt.sel{ border-color: #8FA98D; background: #F1F5EE; box-shadow: 0 4px 10px rgba(120,140,110,.14); }
+.opt.sel::after{ content:''; position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#7E9B7C; box-shadow: 0 0 0 2px #F1F5EE; }
+.opt-thumb{ width: 46px; height: 46px; display:flex; align-items:center; justify-content:center; border-radius: 14px; background: #FFFFFF; overflow:hidden; box-shadow: inset 0 0 0 1px rgba(236,230,220,.8); }
+.opt-thumb svg{ width:100%; height:100%; display:block; }
+.opt-label{ font-size: 11.5px; line-height: 1.25; color: var(--sub); font-weight:500; text-align:center; word-break:keep-all; }
+.opt.sel .opt-label{ color: var(--ink); font-weight:600; }
+.swatch-opt{ min-height: 72px; }
+.swatch{ width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(60,45,35,.12), 0 2px 6px rgba(100,80,60,.12); }
+.diy-actions{ position: sticky; bottom: 0; margin: 12px -16px 0; padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px); display:flex; gap:10px; background: linear-gradient(to top, rgba(250,249,246,1) 62%, rgba(250,249,246,0)); z-index: 5; }
+.diy-actions .btn.soft{ flex: 0 0 44%; padding: 0 8px; font-size: 14px; }
+.diy-actions .btn.primary{ flex: 1; padding: 0 10px; font-size: 15px; }
+
+/* ── 4. Ritual ────────────────────────────── */
+.ritual-pane{ padding-left:16px; padding-right:16px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+.ritual-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom: 10px; min-height:48px; padding-right: 50px; flex:none; }
+.seg{ display:flex; background:#FFFFFF; border:1.5px solid var(--line); border-radius:999px; padding:2px; box-shadow: 0 2px 8px rgba(98,80,60,.05); }
+.seg-btn{ min-height:44px; padding: 0 12px; border-radius:999px; font-size:13px; font-weight:600; color:var(--sub); transition: background .22s ease, color .22s ease; white-space:nowrap; }
+.seg-btn.on{ background:#3A342E; color:#FBF7F0; }
+
+/* watercolor storybook bedroom (4:3 painted plate, no flat SVG furniture) */
+.room{ position:relative; width:auto; margin: auto -16px 0; aspect-ratio: 4 / 3; border-radius: 28px; overflow:hidden; box-shadow: 0 18px 40px rgba(96,78,58,.14), 0 2px 8px rgba(96,78,58,.06); background:#EDE4D6; isolation:isolate; flex:none; }
+.room-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; transition: opacity 1.7s ease; }
+.room-bg.bg-night{ opacity:0; }
+.room.night .bg-night{ opacity:1; }
+.room.night .bg-day{ opacity:0; }
+.dim{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition: opacity 1.7s ease; background: radial-gradient(95% 85% at 55% 35%, rgba(14,20,48,0) 32%, rgba(12,18,44,.44) 100%); }
+.room.night .dim{ opacity:1; }
+.sun-glow{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition: opacity 2s ease; background: radial-gradient(40% 38% at 58% 27%, rgba(255,226,168,.78), rgba(255,232,190,.28) 48%, rgba(255,236,205,0) 76%), linear-gradient(158deg, rgba(255,214,150,.22), rgba(255,236,205,0) 58%); }
+.room.morning .sun-glow{ opacity:1; }
+
+/* the DIY worry-doll: walks the floor, then nestles onto the watercolor pillow */
+.room-doll{ position:absolute; left:34%; top:74%; width:20%; aspect-ratio: 240 / 300; z-index:7; pointer-events:none; transform: translate(-50%,-50%); transform-origin: 50% 50%; transition: left 1.5s cubic-bezier(.42,.05,.3,1), top 1.5s cubic-bezier(.42,.05,.3,1), transform 1.5s cubic-bezier(.42,.05,.3,1), opacity .5s ease; will-change: left, top, transform; }
+.room-doll svg{ position:relative; z-index:2; width:100%; height:100%; display:block; filter: drop-shadow(0 4px 5px rgba(88,66,44,.2)); }
+.doll-bob{ width:100%; height:100%; }
+.room-doll .doll-shadow{ position:absolute; left:50%; bottom:-1%; width:60%; height:5.5%; z-index:1; transform: translateX(-50%); border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(86,62,42,.36), rgba(86,62,42,0)); }
+.room-doll.enter{ left:106%; top:77%; opacity:0; }
+.room-doll.strolling .doll-bob{ animation: dollStep .5s ease-in-out 3; }
+@keyframes dollStep{ 0%,100%{ transform: translateY(0) rotate(0deg); } 25%{ transform: translateY(-4%) rotate(-2.4deg); } 50%{ transform: translateY(0) rotate(0deg); } 75%{ transform: translateY(-4%) rotate(2.4deg); } }
+.room-doll.in-bed{ left: 22.4%; top: 57.3%; transform: translate(-50%,-50%) rotate(-105deg) scale(.71); }
+.room-doll.in-bed .doll-bob{ animation:none; }
+
+/* neutral shadow person: walks beside the bed, slips under the blanket, wakes and stretches */
+.room-shadow{ position:absolute; left: 85%; top: 86%; width: 13%; aspect-ratio: 120 / 220; z-index:6; pointer-events:none; opacity:0; color:#3D4568; transform: translate(-50%,-100%); transform-origin: 50% 100%; will-change: left, top, transform, opacity; transition: left 1.15s ease-in-out, top 1.15s ease-in-out, transform 1.15s ease-in-out, opacity .6s ease; mix-blend-mode: multiply; filter: blur(.3px); }
+.room-shadow svg{ width:100%; height:100%; display:block; }
+.sh-arm-l, .sh-arm-r, .sh-leg-l, .sh-leg-r{ transform-box: view-box; }
+.sh-arm-l{ transform-origin: 46px 86px; transition: transform .8s cubic-bezier(.34,1.4,.5,1); }
+.sh-arm-r{ transform-origin: 74px 86px; transition: transform .8s cubic-bezier(.34,1.4,.5,1); }
+.sh-leg-l{ transform-origin: 50px 140px; }
+.sh-leg-r{ transform-origin: 70px 140px; }
+.room.walking .room-shadow{ animation: shWalk 2s ease-in-out forwards; }
+.room.walking .sh-leg-l{ animation: shStep .5s ease-in-out 4 alternate; }
+.room.walking .sh-leg-r{ animation: shStep .5s ease-in-out 4 alternate-reverse; }
+@keyframes shStep{ from{ transform: rotate(-9deg); } to{ transform: rotate(9deg); } }
+@keyframes shWalk{
+  0%{ opacity:0; left:107%; transform: translate(-50%,-100%); }
+  14%{ opacity:.62; }
+  22%{ transform: translate(-50%,-100%) translateY(-2.4%) rotate(-1.4deg); }
+  38%{ transform: translate(-50%,-100%) translateY(0) rotate(1.4deg); }
+  54%{ transform: translate(-50%,-100%) translateY(-2.4%) rotate(-1.4deg); }
+  70%{ transform: translate(-50%,-100%) translateY(0) rotate(1.4deg); }
+  86%{ transform: translate(-50%,-100%) translateY(-2.4%) rotate(-1.4deg); }
+  100%{ opacity:.62; left:85%; transform: translate(-50%,-100%); }
+}
+.room.tucking .room-shadow{ animation: shTuck 1.15s cubic-bezier(.42,0,.35,1) forwards; }
+@keyframes shTuck{
+  0%{ left:85%; top:86%; transform: translate(-50%,-100%) scale(1) rotate(0deg); opacity:.62; }
+  25%{ opacity:.6; }
+  100%{ left:62%; top:67.5%; transform: translate(-50%,-100%) scale(.52) rotate(-26deg); opacity:0; }
+}
+.room.sleeping .room-shadow{ left:62%; top:67.5%; transform: translate(-50%,-100%) scale(.52) rotate(-26deg); opacity:0; transition:none; }
+.room.waking .room-shadow{ animation: shWake 1.25s cubic-bezier(.3,1.02,.5,1) forwards; }
+@keyframes shWake{
+  0%{ left:62%; top:67.5%; transform: translate(-50%,-100%) scale(.52) rotate(-26deg); opacity:0; }
+  22%{ opacity:.55; }
+  100%{ left:85%; top:86%; transform: translate(-50%,-100%) scale(1) rotate(0deg); opacity:.62; }
+}
+.room.stretch .room-shadow{ left:85%; top:86%; transform: translate(-50%,-100%) scale(1.03); opacity:.62; }
+.room.stretch .sh-arm-l{ transform: rotate(118deg); }
+.room.stretch .sh-arm-r{ transform: rotate(-118deg); }
+
+/* breathing bump under the green blanket while sleeping */
+.breath-bump{ position:absolute; left: 55.5%; top: 61%; width: 17%; height: 10.5%; z-index:5; pointer-events:none; border-radius:50%; opacity:0; transform-origin: 50% 100%; background: radial-gradient(52% 56% at 50% 60%, rgba(14,32,22,.80) 0%, rgba(26,50,36,.58) 42%, rgba(44,72,54,0) 78%); box-shadow: inset 0 3px 5px rgba(255,248,225,.14); filter: blur(.8px); transition: opacity .9s ease; }
+.room.sleeping .breath-bump{ opacity:1; animation: breathe 3.6s ease-in-out infinite; }
+@keyframes breathe{ 0%,100%{ transform: scaleY(.42) scaleX(.86); opacity:.62; } 50%{ transform: scaleY(1) scaleX(1); opacity:1; } }
+
+/* pillow lift aura */
+.pillow-aura{ position:absolute; left: 8.6%; top: 43.6%; width: 27%; aspect-ratio: 300 / 232; z-index:8; pointer-events:none; opacity:0; transform: scale(.95); transition: opacity .7s ease, transform .7s ease; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,248,224,0) 34%, rgba(255,242,205,.4) 64%, rgba(255,236,190,0) 80%); }
+.pillow-aura::before{ content:''; position:absolute; inset: 8% 5%; border-radius: 42px; box-shadow: inset 0 0 24px 8px rgba(255,244,214,.5), 0 0 24px 8px rgba(255,236,196,.5); }
+.pillow-aura::after{ content:''; position:absolute; left:50%; top:50%; width: 62%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius:50%; border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 16px rgba(255,240,205,.85); opacity:.75; }
+.room.lift .pillow-aura{ opacity:1; transform: scale(1); animation: auraPulse 1.5s ease-in-out infinite; }
+@keyframes auraPulse{ 0%,100%{ transform: scale(.975); } 50%{ transform: scale(1.035); } }
+
+.fx-layer{ position:absolute; inset:0; z-index:9; pointer-events:none; overflow:hidden; }
+.feather-p{ position:absolute; will-change: transform, opacity; filter: drop-shadow(0 2px 3px rgba(90,70,50,.18)); }
+.feather-p svg{ width:100%; height:100%; display:block; }
+.particle{ position:absolute; pointer-events:none; border-radius:50%; }
+.bubble-layer{ position:absolute; inset:0; z-index:10; pointer-events:none; }
+.bubble{ position:absolute; width: max-content; max-width: 44%; padding: 9px 13px; border-radius: 16px; background: rgba(255,255,255,.96); color: var(--ink); font-size: 12.5px; line-height: 1.45; box-shadow: 0 8px 20px rgba(80,64,50,.14); border: 1px solid rgba(236,230,220,.9); transform: translate(-50%,-50%); text-align:center; word-break:keep-all; overflow-wrap:anywhere; will-change: transform, opacity; }
+.bubble::after{ content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; background:rgba(255,255,255,.96); border-right:1px solid rgba(236,230,220,.9); border-bottom:1px solid rgba(236,230,220,.9); transform: translateX(-50%) rotate(45deg); border-radius:0 0 3px 0; }
+.bubble span{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.wind{ position:absolute; z-index:9; left:14%; top:24%; width:72%; height:40%; border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.8), rgba(255,255,255,0) 70%); opacity:0; pointer-events:none; }
+.room.breath .wind{ animation: windSweep 1.6s ease-out forwards; }
+@keyframes windSweep{ 0%{ opacity:0; transform: translateX(30%) scale(.7) } 30%{ opacity:.85 } 100%{ opacity:0; transform: translateX(-40%) scale(1.25) } }
+.zzz{ position:absolute; left: 29%; top: 44%; z-index:11; pointer-events:none; opacity:0; transition: opacity .8s ease; font-family: var(--serif); color:#FFF6E0; text-shadow: 0 2px 10px rgba(30,36,72,.55); }
+.room.sleeping .zzz{ opacity:1; }
+.zzz span{ position:absolute; left:0; bottom:0; font-weight:600; opacity:0; animation: zfloat 3s ease-in-out infinite; }
+.zzz span:nth-child(1){ font-size:22px; animation-delay:0s; }
+.zzz span:nth-child(2){ font-size:15px; animation-delay:.9s; left: 17px; }
+.zzz span:nth-child(3){ font-size:12px; animation-delay:1.7s; left: 31px; }
+@keyframes zfloat{ 0%{ transform: translate(0, 0) rotate(-6deg) scale(.85); opacity:0 } 25%{ opacity:.95 } 100%{ transform: translate(8px, -36px) rotate(8deg) scale(1.1); opacity:0 } }
+.pillow-tap{ position:absolute; left: 9%; top: 46.5%; width: 26%; height: 20%; z-index:20; border-radius: 34px; background: transparent; display:none; }
+.room[data-step="0"] .pillow-tap.show{ display:block; }
+.pillow-tap.show::after{ content:''; position:absolute; inset: 6% 2%; border-radius: 32px; background: radial-gradient(60% 60% at 50% 52%, rgba(255,208,130,.30), rgba(255,208,130,0) 78%); box-shadow: 0 0 0 2px rgba(255,255,255,.95), 0 0 0 5px rgba(255,192,110,.62), 0 0 26px 10px rgba(255,196,116,.62); animation: pillowGlow 2.2s ease-in-out infinite; }
+@keyframes pillowGlow{ 0%,100%{ opacity:.35 } 50%{ opacity:1 } }
+
+.worry-note{ margin-top: 14px; padding: 10px 16px; border-radius: 20px; background: rgba(255,255,255,.78); border: 1px solid rgba(236,230,220,.9); box-shadow: var(--shadow-soft); display:flex; align-items:center; gap: 10px; flex:none; }
+.wn-feather{ flex:none; width: 14px; height: 23px; display:block; }
+.wn-feather svg{ width:100%; height:100%; display:block; }
+.wn-text{ font-family: var(--serif); font-size: 14.5px; line-height: 1.5; color: var(--ink); word-break:keep-all; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+.ritual-status{ display:flex; flex-direction:column; align-items:center; gap:8px; padding-top: 14px; min-height: 62px; flex:none; }
+.dots{ display:flex; gap:6px; align-items:center; }
+.dots i{ width:6px; height:6px; border-radius:50%; background:#DDD5C9; transition: all .3s; }
+.dots i.on{ background:#8FA98D; width: 18px; border-radius: 3px; }
+.caption{ font-size: 14.5px; color: var(--sub); text-align:center; min-height: 44px; line-height:1.55; padding: 0 6px; font-family: var(--serif); letter-spacing:-.01em; word-break:keep-all; }
+.ritual-action-holder{ margin-top: auto; padding-top: 14px; min-height: 54px; display:flex; flex:none; }
+.ritual-action-holder .btn{ width:100%; }
+
+/* quiet BGM on/off (44px touch target, stays on every screen) */
+.sound-toggle{ position:absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); right: 10px; width: 44px; height: 44px; border-radius: 50%; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,.74); border: 1px solid rgba(236,230,220,.95); box-shadow: 0 4px 12px rgba(98,80,60,.08); z-index: 60; color: var(--ink); transition: background .2s ease, color .2s ease, transform .15s ease; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sound-toggle:active{ transform: scale(.94); }
+.sound-toggle svg{ width: 21px; height: 21px; display:block; }
+.sound-toggle .st-off{ display:none; }
+.sound-toggle.off{ color: var(--faint); }
+.sound-toggle.off .st-on{ display:none; }
+.sound-toggle.off .st-off{ display:block; }
+
+/* ── 6. Morning ───────────────────────────── */
+#screen-morning{ background: linear-gradient(180deg, #FFF9EE 0%, #FAF9F6 46%, #FAF9F6 100%); }
+.morning-pane{ align-items:center; text-align:center; justify-content:center; padding-top: calc(env(safe-area-inset-top, 0px) + 26px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); }
+.m-feather-wrap{ height: 96px; width: 88px; position:relative; margin-bottom: 6px; }
+.m-feather{ width:44px; height:66px; position:absolute; left:22px; top:0; opacity:0; filter: drop-shadow(0 6px 8px rgba(120,96,70,.14)); }
+.morning-show .m-feather{ animation: mFeather 4.2s cubic-bezier(.3,.4,.4,1) .15s forwards; }
+@keyframes mFeather{
+  0%{ opacity:0; transform: translate(46px, -46px) rotate(-30deg); }
+  15%{ opacity:1; }
+  45%{ transform: translate(-6px, 22px) rotate(14deg); }
+  75%{ transform: translate(10px, 34px) rotate(-6deg); }
+  100%{ opacity:1; transform: translate(0px, 26px) rotate(4deg); }
+}
+.poem{ font-family: var(--serif); font-weight:600; font-size: 22px; line-height: 1.64; color: var(--ink); word-break:keep-all; letter-spacing:-.005em; opacity:0; }
+.morning-show .poem.p1{ animation: fadeUp 1.4s .8s cubic-bezier(.2,.7,.3,1) both; }
+.poem.p2{ font-size: 17.5px; font-weight:500; color: var(--sub); margin-top: 14px; }
+.morning-show .poem.p2{ animation: fadeUp 1.4s 1.8s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes fadeUp{ from{ opacity:0; transform: translateY(12px) } to{ opacity:1; transform:none } }
+.morning-ctrl{ width:100%; margin-top: 30px; display:flex; flex-direction:column; align-items:center; opacity:0; }
+.morning-show .morning-ctrl{ animation: fadeUp 1.2s 2.5s cubic-bezier(.2,.7,.3,1) both; }
+.record-toggle{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding: 0 18px; border-radius:999px; background:#FFFFFF; border:1.5px solid var(--line); box-shadow: var(--shadow-soft); font-size:14px; font-weight:600; color:var(--sub); }
+.rec-count{ font-size: 12px; color: var(--faint); font-weight:500; }
+.record-toggle .chev{ display:inline-block; transition: transform .3s ease; font-size:11px; }
+.record-toggle[aria-expanded="true"] .chev{ transform: rotate(180deg); }
+.record-wrap{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3,.8,.3,1); width:100%; }
+.record-wrap.open{ grid-template-rows: 1fr; }
+.record-inner{ overflow:hidden; min-height:0; }
+.record-panel{ margin-top: 12px; background:#FFFFFF; border-radius: 22px; border:1px solid rgba(236,230,220,.8); box-shadow: var(--shadow-soft); padding: 4px 16px; text-align:left; }
+.rec-list{ list-style:none; margin:0; padding:0; }
+.rec-item{ padding: 12px 0; border-bottom: 1px solid #F1ECE3; }
+.rec-item:last-child{ border-bottom:0; }
+.rec-date{ font-size: 11.5px; color: var(--faint); letter-spacing:.02em; margin-bottom: 3px; }
+.rec-text{ font-family: var(--serif); font-size: 15px; color: var(--ink); line-height: 1.55; word-break: keep-all; overflow-wrap:anywhere; }
+.rec-empty{ padding: 18px 0; text-align:center; font-size: 13.5px; color: var(--faint); }
+.rec-foot{ display:flex; justify-content:center; padding: 4px 0 8px; border-top: 1px solid #F1ECE3; }
+.link-soft{ min-height:44px; padding: 0 14px; font-size: 13.5px; color: var(--sub); border-radius: 999px; }
+.link-soft.armed{ color: #B4715F; font-weight:600; }
+.cta-wrap{ width:100%; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. 인트로 -->
+  <section class="screen active" id="screen-intro" aria-label="걱정인형 시작">
+    <button id="introStart" class="intro-btn" type="button" aria-label="걱정인형 시작하기">
+      <span class="feather-layer" aria-hidden="true">
+        <svg class="feather-intro" viewBox="0 0 80 120" width="72" height="108">
+          <defs>
+            <linearGradient id="fgIntro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE3D3"/>
+            </linearGradient>
+          </defs>
+          <path d="M44 10 C62 30 64 62 46 96 C42 104 39 108 38 112 C35 100 20 62 24 38 C27 20 36 12 44 10Z" fill="url(#fgIntro)" stroke="#DCCFBD" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M42 112 C41 92 42 66 44 44" stroke="#C9B9A3" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M43 34 C52 40 56 48 56 58 M43 50 C52 56 54 64 52 74 M42 68 C48 72 50 78 48 86 M34 40 C28 46 26 54 26 62 M36 58 C30 64 28 72 30 80" stroke="#E2D6C5" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </span>
+      <span class="intro-copy">
+        <span class="intro-orn" aria-hidden="true"><i></i>
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M13 3 C18 7 18 14 13 21 C11 17 8 11 9 7 C10 4 11 3 13 3Z" fill="#FFFDF8" stroke="#D8CBB8" stroke-width="1.3"/><path d="M12.6 21 C12.4 16 12.6 11 13.2 6" stroke="#C9B9A3" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        <i></i></span>
+        <span class="intro-title" role="heading" aria-level="1">걱정인형</span>
+        <span class="intro-sub">오늘의 걱정을 작은 인형에게 맡겨 보세요</span>
+      </span>
+      <span class="intro-hint"><span class="hint-dot" aria-hidden="true"></span>탭하여 시작하기</span>
+    </button>
+  </section>
+
+  <!-- 2. 고민 적기 -->
+  <section class="screen" id="screen-write" aria-label="고민 적기">
+    <div class="pane write-pane">
+      <button class="link-back" id="writeBack" type="button">‹ 처음으로</button>
+      <div class="write-head">
+        <span class="mini-feather" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24"><path d="M13 3 C18 7 18 14 13 21 C11 17 8 11 9 7 C10 4 11 3 13 3Z" fill="#FFFDF8" stroke="#D8CBB8" stroke-width="1.2"/><path d="M12.6 21 C12.4 16 12.6 11 13.2 6" stroke="#C9B9A3" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <h2 class="h-serif" id="writeTitle">당신의 고민은 무엇입니까?</h2>
+        <p class="sub">짧아도 길어도 괜찮아요.<br>인형이 조용히 들어 줄 거예요.</p>
+      </div>
+      <div class="write-card" id="writeCard">
+        <textarea id="worryInput" rows="4" maxlength="200" placeholder="내일 발표가 잘 될지 걱정돼요" aria-label="당신의 고민"></textarea>
+        <div class="write-meta"><span id="worryHint" class="worry-hint" role="status">먼저 걱정을 한 줄 적어 주세요</span><span class="char-count" id="charCount">0 / 200</span></div>
+      </div>
+      <div class="gender-pick">
+        <div class="gender-label" id="genderLabel">어떤 인형으로 만들어 드릴까요?</div>
+        <div class="gender-seg" id="genderSeg" role="radiogroup" aria-labelledby="genderLabel">
+          <button class="gender-btn" type="button" role="radio" aria-checked="false" data-gender="male">남자</button>
+          <button class="gender-btn" type="button" role="radio" aria-checked="false" data-gender="female">여자</button>
+          <button class="gender-btn" type="button" role="radio" aria-checked="false" data-gender="free">자유</button>
+        </div>
+        <p class="gender-note" id="genderNote" role="status">고르지 않으셔도 괜찮아요 · 자유롭게 만들어 드릴게요</p>
+      </div>
+      <button id="btnToDiy" class="btn primary wide" type="button">인형 만들기</button>
+    </div>
+  </section>
+
+  <!-- 3. DIY 커스터마이저 -->
+  <section class="screen" id="screen-diy" aria-label="나만의 걱정인형 만들기">
+    <div class="pane diy-pane">
+      <header class="diy-head">
+        <button class="link-back" id="diyBack" type="button">‹ 고민으로</button>
+        <h2 class="h-serif small">나만의 걱정인형</h2>
+        <span aria-hidden="true"></span>
+      </header>
+      <div class="preview-card">
+        <div class="preview-glow" aria-hidden="true"></div>
+        <div class="doll-stage" id="dollStage" aria-label="만드는 중인 인형 미리보기" role="img"></div>
+        <div class="doll-shadow" aria-hidden="true"></div>
+      </div>
+      <div class="preset-row" id="presetRow" role="group" aria-label="인형 프리셋">
+        <button class="preset-btn" type="button" data-preset="male" aria-pressed="false">남자</button>
+        <button class="preset-btn" type="button" data-preset="female" aria-pressed="false">여자</button>
+        <button class="preset-btn" type="button" data-preset="free" aria-pressed="false">자유</button>
+      </div>
+      <div class="tab-row" role="tablist" aria-label="인형 꾸미기 항목" id="tabRow"></div>
+      <div class="panel" id="optionPanel" role="tabpanel"></div>
+      <div class="diy-actions">
+        <button class="btn soft" id="btnRandom" type="button"><span aria-hidden="true">🎲</span> 우연히 만나기</button>
+        <button class="btn primary" id="btnToRitual" type="button">이 인형으로 재우기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4·5. 수면 의식 -->
+  <section class="screen" id="screen-ritual" aria-label="수면 의식">
+    <div class="pane ritual-pane">
+      <header class="ritual-head">
+        <h2 class="h-serif small">수면 의식</h2>
+        <div class="seg" role="group" aria-label="진행 방식">
+          <button id="modeStep" class="seg-btn on" type="button" aria-pressed="true">한 단계씩</button>
+          <button id="modeAuto" class="seg-btn" type="button" aria-pressed="false">자동으로</button>
+        </div>
+      </header>
+      <div class="room" id="room" data-step="0">
+        <img class="room-bg bg-day" src="bedroom-day.jpg" alt="" draggable="false">
+        <img class="room-bg bg-night" src="bedroom-night.jpg" alt="" draggable="false">
+        <div class="dim" aria-hidden="true"></div>
+        <div class="sun-glow" aria-hidden="true"></div>
+
+        <div class="breath-bump" aria-hidden="true"></div>
+
+        <div class="room-doll" id="roomDoll" aria-hidden="true"></div>
+
+        <svg class="room-shadow" id="shadow" viewBox="0 0 120 220" aria-hidden="true">
+          <g class="sh-arm-l"><path d="M46 86 Q32 106 30 138" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></g>
+          <g class="sh-arm-r"><path d="M74 86 Q88 106 90 138" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></g>
+          <g class="sh-leg-l"><rect x="43" y="136" width="14" height="78" rx="7" fill="currentColor"/></g>
+          <g class="sh-leg-r"><rect x="63" y="136" width="14" height="78" rx="7" fill="currentColor"/></g>
+          <path d="M36 78 Q60 62 84 78 L88 142 Q60 154 32 142 Z" fill="currentColor"/>
+          <circle cx="60" cy="38" r="23" fill="currentColor"/>
+        </svg>
+
+        <div class="pillow-aura" aria-hidden="true"></div>
+        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+        <div class="wind" id="windFx" aria-hidden="true"></div>
+        <div class="bubble-layer" id="bubbleLayer" aria-hidden="true"></div>
+        <div class="zzz" aria-hidden="true"><span>Z</span><span>z</span><span>z</span></div>
+        <button class="pillow-tap" id="pillowTap" type="button" aria-label="베개 들추기"></button>
+      </div>
+      <div class="worry-note" id="worryNote" hidden>
+        <span class="wn-feather" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.3"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></span>
+        <span class="wn-text" id="worryNoteText"></span>
+      </div>
+      <div class="ritual-status">
+        <div class="dots" id="ritualDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="caption" id="ritualCaption" role="status"></p>
+      </div>
+      <div class="ritual-action-holder">
+        <button class="btn primary" id="ritualAction" type="button">베개 들추기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 아침 인사 카드 -->
+  <section class="screen" id="screen-morning" aria-label="아침 인사">
+    <div class="pane morning-pane">
+      <div class="m-feather-wrap" aria-hidden="true">
+        <svg class="m-feather" viewBox="0 0 80 120">
+          <path d="M44 10 C62 30 64 62 46 96 C42 104 39 108 38 112 C35 100 20 62 24 38 C27 20 36 12 44 10Z" fill="#FFFFFF" stroke="#DCCFBD" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M42 112 C41 92 42 66 44 44" stroke="#C9B9A3" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M43 34 C52 40 56 48 56 58 M43 50 C52 56 54 64 52 74 M34 40 C28 46 26 54 26 62" stroke="#E2D6C5" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </div>
+      <p class="poem p1" id="poem1">밤사이, 인형이 당신의 걱정을<br>조용히 품어 두었어요.</p>
+      <p class="poem p2" id="poem2">오늘은 조금 더 가볍게<br>시작하셔도 됩니다.</p>
+      <div class="morning-ctrl">
+        <button class="record-toggle" id="recordToggle" type="button" aria-expanded="false" aria-controls="recordWrap">
+          <span>지난 밤의 기록</span><span class="rec-count" id="recCount"></span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="record-wrap" id="recordWrap">
+          <div class="record-inner">
+            <div class="record-panel">
+              <ul class="rec-list" id="recordList"></ul>
+              <div class="rec-foot" id="recFoot"><button class="link-soft" id="recordClear" type="button">기록 비우기</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="cta-wrap">
+          <button class="btn primary wide" id="btnNewWorry" type="button">새 걱정 맡기기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기">
+    <svg class="st-on" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9.2 17.6V6.6l8-1.7v10.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="7" cy="17.8" r="2.3" fill="currentColor"/>
+      <circle cx="15" cy="15.7" r="2.3" fill="currentColor"/>
+      <path d="M20.2 7.4c.9.9 1.4 2 1.4 3.3 0 1.3-.5 2.4-1.4 3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <svg class="st-off" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9.2 17.6V6.6l8-1.7v10.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="7" cy="17.8" r="2.3" fill="currentColor"/>
+      <circle cx="15" cy="15.7" r="2.3" fill="currentColor"/>
+      <path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+</div>
+
+<audio id="sfx-sharak" src="sharak.mp3" preload="auto"></audio>
+<audio id="sfx-sigh" src="sigh.mp3" preload="auto"></audio>
+<audio id="sfx-morning" src="morning.mp3" preload="auto"></audio>
+<audio id="bgm-audio" src="bgm.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── helpers ───────────────────────── */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hexToRgb(h){ h = h.replace('#',''); if(h.length===3) h = h.split('').map(c=>c+c).join(''); const n = parseInt(h,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+function shade(hex, amt){
+  const rgb = hexToRgb(hex);
+  const f = v => Math.max(0, Math.min(255, Math.round(amt >= 0 ? v + (255 - v) * amt : v * (1 + amt))));
+  return '#' + rgb.map(v => f(v).toString(16).padStart(2,'0')).join('');
+}
+
+/* ───────────────────────── sound: real audio files first, WebAudio synth fallback ───────────────────────── */
+let ac = null;
+function getAC(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!ac) ac = new AC();
+    if(ac.state === 'suspended'){ ac.resume().catch(function(){}); }
+    return ac;
+  }catch(e){ return null; }
+}
+function envTone(ctx, freq, start, dur, peak, type){
+  try{
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(peak, start + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(start); o.stop(start + dur + 0.06);
+  }catch(e){}
+}
+function synthChime(kind){
+  const ctx = getAC(); if(!ctx) return;
+  try{
+    const t = ctx.currentTime;
+    if(kind === 'sharak'){
+      envTone(ctx, 698.5, t, 1.0, 0.07);
+      envTone(ctx, 880, t + 0.085, 0.95, 0.055);
+      envTone(ctx, 1046.5, t + 0.17, 0.9, 0.05);
+    } else if(kind === 'morning'){
+      envTone(ctx, 523.3, t, 1.4, 0.05);
+      envTone(ctx, 659.3, t + 0.09, 1.4, 0.045);
+      envTone(ctx, 784, t + 0.18, 1.4, 0.04);
+      envTone(ctx, 1046.5, t + 0.27, 1.5, 0.035);
+    } else if(kind === 'tick'){
+      envTone(ctx, 880, t, 0.09, 0.016, 'triangle');
+    }
+  }catch(e){}
+}
+function synthWhoosh(){
+  const ctx = getAC(); if(!ctx) return;
+  try{
+    const dur = 1.4;
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for(let i = 0; i < d.length; i++){
+      const w = Math.random() * 2 - 1;
+      last = (last + 0.03 * w) / 1.03;
+      d[i] = last * 3.2;
+    }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1;
+    const t = ctx.currentTime;
+    f.frequency.setValueAtTime(420, t);
+    f.frequency.exponentialRampToValueAtTime(1200, t + 0.3);
+    f.frequency.exponentialRampToValueAtTime(420, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.08, t + 0.24);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.start(t); src.stop(t + dur + 0.05);
+  }catch(e){}
+}
+const SFX = {
+  sharak: document.getElementById('sfx-sharak'),
+  sigh: document.getElementById('sfx-sigh'),
+  morning: document.getElementById('sfx-morning')
+};
+function playFile(el, fallback){
+  if(!el){ if(fallback) fallback(); return; }
+  try{
+    el.currentTime = 0;
+    const p = el.play();
+    if(p && typeof p.catch === 'function') p.catch(function(){ if(fallback) fallback(); });
+  }catch(e){ if(fallback) fallback(); }
+}
+function chime(kind){
+  if(kind === 'sharak'){ playFile(SFX.sharak, function(){ synthChime('sharak'); }); return; }
+  if(kind === 'sigh'){ playFile(SFX.sigh, synthWhoosh); return; }
+  if(kind === 'morning'){ playFile(SFX.morning, function(){ synthChime('morning'); }); return; }
+  synthChime(kind);
+}
+function whoosh(){ chime('sigh'); }
+
+/* ───────────────────────── BGM: 58s music-box loop, volume .35, remembered in wd_sound ───────────────────────── */
+const bgmEl = document.getElementById('bgm-audio');
+let bgmStarted = false;
+if(bgmEl){ try{ bgmEl.volume = 0.35; }catch(e){} }
+function soundOn(){
+  try{ return localStorage.getItem('wd_sound') !== 'off'; }catch(e){ return true; }
+}
+function paintSound(){
+  const b = document.getElementById('soundToggle'); if(!b) return;
+  const on = soundOn();
+  b.classList.toggle('off', !on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.setAttribute('aria-label', on ? '배경 음악 끄기' : '배경 음악 켜기');
+  b.title = on ? '배경 음악 끄기' : '배경 음악 켜기';
+}
+function startBgm(){
+  if(!bgmEl || bgmStarted || !soundOn()) return;
+  try{
+    bgmEl.volume = 0.35;
+    bgmStarted = true;
+    const p = bgmEl.play();
+    if(p && typeof p.catch === 'function') p.catch(function(){ bgmStarted = false; });
+  }catch(e){ bgmStarted = false; }
+}
+function toggleSound(){
+  const next = !soundOn();
+  try{ localStorage.setItem('wd_sound', next ? 'on' : 'off'); }catch(e){}
+  if(next){ bgmStarted = false; startBgm(); }
+  else if(bgmEl){ try{ bgmEl.pause(); }catch(e){} }
+  paintSound();
+  synthChime('tick');
+}
+(function(){
+  const b = document.getElementById('soundToggle');
+  if(b) b.addEventListener('click', toggleSound);
+  paintSound();
+})();
+
+/* ───────────────────────── doll data ───────────────────────── */
+const TONES = {
+  porcelain: { base:'#F5E8CC', shade:'#DFC9A0' },
+  peach:     { base:'#F0D6A8', shade:'#D3B076' },
+  honey:     { base:'#E6C686', shade:'#C29E5C' },
+  sand:      { base:'#D6AB6A', shade:'#AE8548' },
+  caramel:   { base:'#BD8C54', shade:'#946536' },
+  cocoa:     { base:'#906943', shade:'#6B4A2C' }
+};
+const HAIRC = { espresso:'#4D3C33', chestnut:'#7B5B45', caramel:'#A67C55', milktea:'#C4A484', rose:'#B08A84', silver:'#BDB7B1' };
+const CLOTH = { cream:'#F2E8D5', oat:'#E5D4B6', sage:'#C2D1B2', sky:'#B8CEDD', peach:'#F2C9AE', butter:'#EEDFA0', rose:'#ECBFBD', lilac:'#D5CAE1' };
+const SHOEC = { cream:'#F3ECE0', sage:'#BDD0B9', sky:'#B9CFDE', rose:'#EDC2C1', butter:'#EFE0A8', cocoa:'#B18A6B' };
+const INK_F = '#3B3129';
+
+const CLOTH_OPTS = [['cream','크림'],['oat','오트밀'],['sage','세이지'],['sky','하늘'],['peach','복숭아'],['butter','버터'],['rose','로즈'],['lilac','라일락']];
+const PARTS = {
+  face:      { key:'wd_face', def:'round', opts:[['round','둥근형'],['oval','타원형'],['square','둥근 사각형'],['heart','복숭아형']] },
+  tone:      { key:'wd_tone', def:'peach', opts:[['porcelain','미색 한지'],['peach','복숭아빛'],['honey','꿀빛'],['sand','햇살빛'],['caramel','황토빛'],['cocoa','호두빛']], colors:TONES },
+  hair:      { key:'wd_hair', def:'bob', opts:[['bob','단발'],['long','장발'],['short','숏컷'],['bun','동그란 번'],['ponytail','포니테일'],['twin','양갈래'],['curly','곱슬곱슬'],['none','민머리']] },
+  haircolor: { key:'wd_haircolor', def:'chestnut', opts:[['espresso','에스프레소'],['chestnut','밤갈색'],['caramel','카라멜'],['milktea','밀크티'],['rose','로즈브라운'],['silver','은발']], colors:HAIRC },
+  eyes:      { key:'wd_eyes', def:'smile', opts:[['dot','점눈'],['smile','반달 웃음'],['round','동그란 눈'],['sleepy','졸린 눈'],['sparkle','초롱눈'],['wink','윙크'],['star','별눈'],['closed','감은 눈']] },
+  brow:      { key:'wd_brow', def:'soft', opts:[['none','없음'],['soft','부드럽게'],['straight','일자'],['arched','아치형'],['worried','걱정'],['short','짧게']] },
+  nose:      { key:'wd_nose', def:'dot', opts:[['none','없음'],['dot','점'],['line','작은 선'],['round','둥근 코'],['cat','고양이 코']] },
+  mouth:     { key:'wd_mouth', def:'smile', opts:[['smile','미소'],['flat','무표정'],['o','작은 O'],['shy','수줍은 웃음'],['cat','고양이 입'],['big','활짝 웃음']] },
+  blush:     { key:'wd_blush', def:'pink', opts:[['none','없음'],['pink','분홍'],['coral','코랄'],['freckle','주근깨']] },
+  acc:       { key:'wd_acc', def:'ribbon', opts:[['none','없음'],['glasses','둥근 안경'],['ribbon','리본'],['beanie','비니'],['beret','베레모'],['flower','꽃 한 송이'],['headband','머리띠'],['star','별 머리핀']] },
+  top:       { key:'wd_top', def:'dress', opts:[['knit','니트'],['tee','티셔츠'],['hood','후드'],['dress','원피스'],['shirt','셔츠'],['cardigan','가디건'],['stripe','맨투맨']] },
+  topcolor:  { key:'wd_topcolor', def:'peach', opts:CLOTH_OPTS, colors:CLOTH },
+  bottom:    { key:'wd_bottom', def:'skirt', opts:[['pants','긴바지'],['wide','와이드'],['pajama','파자마'],['shorts','반바지'],['skirt','치마'],['pleated','주름 치마']] },
+  bottomcolor:{ key:'wd_bottomcolor', def:'oat', opts:CLOTH_OPTS, colors:CLOTH },
+  shoes:     { key:'wd_shoes', def:'slipper', opts:[['slipper','슬리퍼'],['sneakers','스니커즈'],['boots','부츠'],['socks','양말'],['sandals','샌들'],['bare','맨발']] },
+  shoecolor: { key:'wd_shoecolor', def:'rose', opts:[['cream','크림'],['sage','세이지'],['sky','하늘'],['rose','로즈'],['butter','버터'],['cocoa','코코아']], colors:SHOEC }
+};
+const PART_ORDER = ['face','tone','hair','haircolor','eyes','brow','nose','mouth','blush','acc','top','topcolor','bottom','bottomcolor','shoes','shoecolor'];
+
+const TABS = [
+  { id:'face', label:'얼굴', sections:[ { title:'얼굴형', part:'face', type:'thumb', crop:'26 6 188 164', mut:{ hair:'none', acc:'none' } }, { title:'피부톤', part:'tone', type:'swatch' } ] },
+  { id:'hair', label:'머리', sections:[ { title:'헤어스타일', part:'hair', type:'thumb', crop:'4 0 232 186', mut:{ acc:'none' } }, { title:'헤어컬러', part:'haircolor', type:'swatch', mut:{ acc:'none' } } ] },
+  { id:'eyes', label:'눈', sections:[ { part:'eyes', type:'thumb', crop:'74 78 92 42', mut:{ acc:'none' } } ] },
+  { id:'brow', label:'눈썹', sections:[ { part:'brow', type:'thumb', crop:'72 66 96 38', mut:{ acc:'none' } } ] },
+  { id:'nose', label:'코', sections:[ { part:'nose', type:'thumb', crop:'96 96 48 36', mut:{ acc:'none' } } ] },
+  { id:'mouth', label:'입', sections:[ { part:'mouth', type:'thumb', crop:'92 114 56 32', mut:{ acc:'none' } } ] },
+  { id:'blush', label:'볼터치', sections:[ { part:'blush', type:'thumb', crop:'62 98 116 42', mut:{ acc:'none' } } ] },
+  { id:'acc', label:'소품', sections:[ { part:'acc', type:'thumb', crop:'6 0 228 202' } ] },
+  { id:'top', label:'상의', sections:[ { title:'상의 스타일', part:'top', type:'thumb', crop:'40 132 160 114', mut:{ bottom:'pants', bottomcolor:'oat' } }, { title:'상의 색상', part:'topcolor', type:'swatch' } ] },
+  { id:'bottom', label:'하의', sections:[ { title:'하의 스타일', part:'bottom', type:'thumb', crop:'54 192 132 94', mut:{ top:'tee' } }, { title:'하의 색상', part:'bottomcolor', type:'swatch', mut:{ top:'tee' } } ] },
+  { id:'shoes', label:'신발', sections:[ { title:'신발 스타일', part:'shoes', type:'thumb', crop:'78 230 84 54', mut:{ bottom:'pants', bottomcolor:'oat' } }, { title:'신발 색상', part:'shoecolor', type:'swatch' } ] }
+];
+
+/* ───────────────────────── doll renderer (handmade straw-and-yarn worry doll) ───────────────────────── */
+let __dollUid = 0;
+const OUT = 'rgba(98,68,40,.55)';   // warm brown stitch outline
+const TH = '#47301F';                // dark embroidery thread
+const TH2 = '#63432B';               // lighter brown thread
+const TIE = '#C4885A';               // hemp/thread tie
+const SAEK = ['#E8A98C', '#EFD28C', '#9CC0A4', '#9DBDD6'];
+
+function dollDefs(uid, skin){
+  const hi = shade(skin, .40), lo = shade(skin, -.22);
+  return `<defs>`
+    + `<radialGradient id="${uid}f" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="${hi}"/><stop offset=".6" stop-color="${skin}"/><stop offset="1" stop-color="${lo}"/></radialGradient>`
+    + `<pattern id="${uid}st" width="9" height="4.6" patternUnits="userSpaceOnUse"><path d="M0 1.2 H9 M0 3.3 H9" stroke="rgba(122,82,34,.30)" stroke-width=".9"/><path d="M0 .4 H9 M0 4.4 H9" stroke="rgba(255,246,220,.42)" stroke-width=".65"/><path d="M1.5 0 L4.5 4.6 M6 0 L8.5 4.6" stroke="rgba(122,82,34,.13)" stroke-width=".55"/></pattern>`
+    + `<pattern id="${uid}cl" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2 H4 M2 0 V4" stroke="rgba(70,48,26,.11)" stroke-width=".6"/></pattern>`
+    + `<pattern id="${uid}yr" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(16)"><path d="M0 2.2 H7 M0 6.4 H7" stroke="rgba(255,250,235,.17)" stroke-width="1"/><path d="M0 4.3 H7 M0 8.5 H7" stroke="rgba(30,18,8,.16)" stroke-width="1"/></pattern>`
+    + `<pattern id="${uid}br" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M-1 5 L3 0 M2 5 L6 0" stroke="rgba(120,84,40,.38)" stroke-width="1.1" stroke-linecap="round"/><path d="M1 0 L5 5" stroke="rgba(255,240,205,.5)" stroke-width=".9" stroke-linecap="round"/></pattern>`
+    + `</defs>`;
+}
+function cloth(d, c, uid, attrs){
+  attrs = attrs || '';
+  return `<path d="${d}" fill="${c}" stroke="${OUT}" stroke-width="1.5" stroke-linejoin="round" ${attrs}/><path d="${d}" fill="url(#${uid}cl)" ${attrs}/>`;
+}
+function limb(d, w, skin, uid){
+  return `<path d="${d}" stroke="${OUT}" stroke-width="${(w + 2.4).toFixed(1)}" fill="none" stroke-linecap="round"/>`
+    + `<path d="${d}" stroke="${skin}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+    + `<path d="${d}" stroke="url(#${uid}st)" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+}
+function armSleeve(d, c, uid, w){
+  return `<path d="${d}" stroke="${OUT}" stroke-width="${(w + 2.4).toFixed(1)}" fill="none" stroke-linecap="round"/>`
+    + `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+    + `<path d="${d}" stroke="url(#${uid}cl)" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+}
+function st(d, w, col){
+  col = col || TH;
+  return `<path d="${d}" stroke="rgba(255,232,198,.38)" stroke-width="${(w + 1.5).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function knotHand(x, y, uid){
+  return `<circle cx="${x}" cy="${y}" r="8.6" fill="url(#${uid}f)" stroke="${OUT}" stroke-width="1.3"/>`
+    + `<path d="M${x - 5.4} ${y - 1.6} q5.4 3 10.8 0 M${x - 4.4} ${y + 2.2} q4.4 2.6 8.8 0" stroke="rgba(122,82,34,.42)" stroke-width="1" fill="none" stroke-linecap="round"/>`
+    + `<path d="M${x - 3.6} ${y + 6.2} l-1.4 4.2 M${x} ${y + 6.8} l0 4.8 M${x + 3.6} ${y + 6.2} l1.4 4.2" stroke="${TIE}" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>`;
+}
+function rope(d, uid, w){
+  w = w || 5;
+  return `<path d="${d}" stroke="rgba(98,68,40,.45)" stroke-width="${w + 1.8}" fill="none" stroke-linecap="round"/>`
+    + `<path d="${d}" stroke="#C99B5E" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+    + `<path d="${d}" stroke="url(#${uid}br)" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+}
+function fringe(x0, x1, y, col, len, step){
+  step = step || 5; len = len || 5;
+  let s = '';
+  for(let x = x0; x <= x1; x += step){
+    s += `<path d="M${x} ${y} l${(Math.round(x) % 10 === 0) ? 0.7 : -0.7} ${len}" stroke="${col}" stroke-width="1.9" stroke-linecap="round" opacity=".85"/>`;
+  }
+  return s;
+}
+function fringeCurve(x0, x1, y0, cy, col, len, n){
+  n = n || 14; len = len || 5;
+  let s = '';
+  for(let i = 0; i <= n; i++){
+    const t = i / n;
+    const x = x0 + (x1 - x0) * t;
+    const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y0;
+    s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} l0 ${len}" stroke="${col}" stroke-width="1.9" stroke-linecap="round" opacity=".85"/>`;
+  }
+  return s;
+}
+function zigzag(x0, x1, y, amp, step, col, w){
+  let d = `M${x0} ${y}`, up = true;
+  for(let x = x0 + step; x <= x1 + 0.01; x += step){
+    d += ` L${x.toFixed(1)} ${(y + (up ? -amp : amp)).toFixed(1)}`;
+    up = !up;
+  }
+  return `<path d="${d}" stroke="${col}" stroke-width="${w || 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function diamondRow(cx, cy, n, gap, r, col, col2){
+  let s = '';
+  for(let i = 0; i < n; i++){
+    const x = cx + (i - (n - 1) / 2) * gap;
+    s += `<path d="M${x} ${cy - r} L${x + r} ${cy} L${x} ${cy + r} L${x - r} ${cy} Z" fill="${(i % 2 && col2) ? col2 : col}" opacity=".9"/>`;
+  }
+  return s;
+}
+
+function hairPath(d, h, uid, stroke){
+  const s = stroke === false ? '' : `stroke="rgba(70,45,25,.42)" stroke-width="1.2" stroke-linejoin="round"`;
+  return `<path d="${d}" fill="${h}" ${s}/><path d="${d}" fill="url(#${uid}yr)" ${s}/>`;
+}
+function hairParts(style, h, hl, uid, skin){
+  const P = d => hairPath(d, h, uid);
+  let back = '', front = '';
+  switch(style){
+    case 'bob':
+      back = P('M50 92 C48 42 80 22 120 22 C160 22 192 42 190 92 L192 138 C184 152 168 154 154 146 L154 98 L86 98 L86 146 C72 154 56 152 48 138 Z');
+      front = P('M62 94 C60 48 88 28 120 28 C152 28 180 48 178 94 C174 78 160 70 148 74 C136 66 104 66 92 74 C80 70 66 78 62 94 Z')
+        + `<path d="M84 52 C98 42 112 38 128 38" stroke="${hl}" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".6"/>`
+        + `<path d="M72 102 C70 118 72 132 76 144 M168 102 C170 118 168 132 164 144" stroke="${hl}" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".5"/>`
+        + `<path d="M60 143 H84 M156 143 H180" stroke="${TIE}" stroke-width="4" stroke-linecap="round" opacity=".9"/>`;
+      break;
+    case 'long':
+      back = P('M48 96 C46 38 78 20 120 20 C162 20 194 38 192 96 L198 178 C190 192 172 194 158 182 L162 128 L78 128 L82 182 C68 194 50 192 42 178 Z');
+      front = P('M62 94 C60 48 88 28 120 28 C152 28 180 48 178 94 C170 74 150 62 136 60 C112 78 82 82 62 94 Z')
+        + P('M64 88 C60 118 64 148 72 164 C82 166 90 158 88 148 C84 124 84 104 86 86 Z')
+        + P('M176 88 C180 118 176 148 168 164 C158 166 150 158 152 148 C156 124 156 104 154 86 Z')
+        + `<path d="M84 52 C98 42 112 38 128 38" stroke="${hl}" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".6"/>`
+        + `<path d="M68 104 C64 126 66 148 74 162 M172 104 C176 126 174 148 166 162" stroke="${hl}" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".5"/>`
+        + `<path d="M61 166 H89 M151 166 H179" stroke="${TIE}" stroke-width="4" stroke-linecap="round" opacity=".9"/>`;
+      break;
+    case 'short':
+      back = P('M60 88 C58 44 86 26 120 26 C154 26 182 44 180 88 L178 104 C172 98 168 86 166 76 L74 76 C72 86 68 98 62 104 Z');
+      front = P('M64 92 C62 52 88 32 120 32 C152 32 178 52 176 92 C168 70 146 60 120 60 C94 60 72 70 64 92 Z')
+        + P('M112 34 C110 22 126 15 140 21 C132 24 128 30 130 38 Z')
+        + `<path d="M86 54 C98 44 112 40 126 40" stroke="${hl}" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".6"/>`
+        + `<path d="M78 70 C86 62 96 57 106 55 M162 70 C154 62 144 57 134 55" stroke="${hl}" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".45"/>`;
+      break;
+    case 'bun':
+      back = P('M60 90 C58 46 86 26 120 26 C154 26 182 46 180 90 L178 108 L62 108 Z');
+      front = P('M62 92 C60 50 86 30 120 30 C154 30 180 50 178 92 C170 72 148 62 120 62 C92 62 70 72 62 92 Z')
+        + hairPath('M120 3 a21 21 0 1 0 .1 0 Z', h, uid)
+        + `<path d="M104 25 C110 15 128 12 138 22" stroke="${hl}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>`
+        + `<rect x="102" y="36" width="36" height="9" rx="4.5" fill="${TIE}"/><path d="M108 36 v9 M114 36 v9 M120 36 v9 M126 36 v9 M132 36 v9" stroke="rgba(255,240,210,.45)" stroke-width="1.2"/>`;
+      break;
+    case 'ponytail':
+      back = P('M62 90 C60 46 86 28 120 28 C154 28 180 46 178 90 L176 106 L64 106 Z')
+        + P('M156 52 C192 52 212 88 202 132 C196 156 176 164 166 148 C180 120 172 84 148 68 Z')
+        + `<path d="M168 80 C184 98 186 124 176 144" stroke="${hl}" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".55"/>`;
+      front = P('M62 92 C60 50 86 30 120 30 C154 30 180 50 178 92 C170 70 148 60 124 64 C98 68 74 76 62 92 Z')
+        + `<circle cx="160" cy="60" r="8" fill="${TIE}"/><path d="M153 58 h14 M153 62 h14" stroke="rgba(90,60,30,.35)" stroke-width="1.1"/>`;
+      break;
+    case 'twin':
+      back = P('M62 90 C60 46 86 28 120 28 C154 28 180 46 178 90 L176 106 L64 106 Z')
+        + P('M66 96 C34 98 22 134 34 168 C44 178 60 168 58 150 C52 132 58 116 78 108 Z')
+        + P('M174 96 C206 98 218 134 206 168 C196 178 180 168 182 150 C188 132 182 116 162 108 Z');
+      front = P('M62 92 C60 50 86 30 120 30 C154 30 180 50 178 92 C170 70 148 62 120 62 C92 62 70 70 62 92 Z')
+        + `<circle cx="68" cy="98" r="6.8" fill="${TIE}"/><circle cx="172" cy="98" r="6.8" fill="${TIE}"/>`
+        + `<path d="M62 96 h12 M166 96 h12" stroke="rgba(90,60,30,.35)" stroke-width="1.1"/>`;
+      break;
+    case 'curly':
+      back = ['M70 62 a28 28 0 1 0 .1 0 Z', 'M170 62 a28 28 0 1 0 .1 0 Z', 'M120 34 a32 32 0 1 0 .1 0 Z', 'M50 98 a22 22 0 1 0 .1 0 Z', 'M190 98 a22 22 0 1 0 .1 0 Z', 'M62 124 a18 18 0 1 0 .1 0 Z', 'M178 124 a18 18 0 1 0 .1 0 Z'].map(P).join('');
+      front = ['M84 58 a18 18 0 1 0 .1 0 Z', 'M110 44 a20 20 0 1 0 .1 0 Z', 'M138 46 a19 19 0 1 0 .1 0 Z', 'M162 64 a17 17 0 1 0 .1 0 Z'].map(P).join('')
+        + `<path d="M96 40 C104 32 116 28 126 28" stroke="${hl}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>`;
+      break;
+    default:
+      // 민머리: a small tied bundle of straw on the crown (제웅 knot)
+      back = '';
+      front = `<path d="M113 40 Q110 26 106 16 M120 40 Q120 24 120 12 M127 40 Q130 26 134 16" stroke="${shade(skin, -.18)}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+        + `<path d="M113 40 Q110 26 106 16 M120 40 Q120 24 120 12 M127 40 Q130 26 134 16" stroke="url(#${uid}st)" stroke-width="3" fill="none" stroke-linecap="round"/>`
+        + `<rect x="110" y="37" width="20" height="6" rx="3" fill="${TIE}"/><path d="M114 37 v6 M120 37 v6 M126 37 v6" stroke="rgba(255,240,210,.5)" stroke-width="1.1"/>`;
+  }
+  return { back: back, front: front };
+}
+
+function ears(face, skin, skinS, outline, uid){
+  const map = { round:[63,177,98,10], oval:[73,167,96,9], square:[66,174,96,9.5], heart:[62,178,94,9.5] };
+  const e = map[face] || map.round; const lx = e[0], rx = e[1], cy = e[2], r = e[3];
+  return `<circle cx="${lx}" cy="${cy}" r="${r}" fill="${skin}" stroke="${OUT}" stroke-width="1.4"/><circle cx="${rx}" cy="${cy}" r="${r}" fill="${skin}" stroke="${OUT}" stroke-width="1.4"/>`
+    + `<circle cx="${lx}" cy="${cy}" r="${r}" fill="url(#${uid}cl)"/><circle cx="${rx}" cy="${cy}" r="${r}" fill="url(#${uid}cl)"/>`
+    + `<path d="M${lx - 3} ${cy - 1} q3 4 1 6" stroke="${skinS}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${rx + 3} ${cy - 1} q-3 4 -1 6" stroke="${skinS}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+}
+
+function headShape(face, skin, outline, uid){
+  let body;
+  switch(face){
+    case 'oval': body = `<ellipse cx="120" cy="90" rx="47" ry="59"/>`; break;
+    case 'square': body = `<rect x="66" y="40" width="108" height="102" rx="34"/>`; break;
+    case 'heart': body = `<path d="M120 36 C152 36 178 58 178 88 C178 122 152 148 120 150 C88 148 62 122 62 88 C62 58 88 36 120 36Z"/>`; break;
+    default: body = `<ellipse cx="120" cy="90" rx="56" ry="52"/>`;
+  }
+  // warm wooden-bead / cotton face: gradient + weave, soft bead shine, tiny sewn stitches
+  return `<g fill="url(#${uid}f)" stroke="${OUT}" stroke-width="1.6">${body}</g>`
+    + `<g fill="url(#${uid}cl)" stroke="none">${body}</g>`
+    + `<ellipse cx="94" cy="62" rx="19" ry="10" fill="rgba(255,252,240,.34)" transform="rotate(-18 94 62)"/>`
+    + `<g stroke="${shade(skin, -.30)}" stroke-width="1.5" stroke-linecap="round" opacity=".55"><path d="M70 128 l4 -4 M74 128 l-4 -4"/><path d="M166 128 l4 -4 M170 128 l-4 -4"/><path d="M116 144 l4 -4 M120 144 l-4 -4"/></g>`;
+}
+
+function eyePair(style){
+  const m = s => `<g>${s}</g><g transform="translate(240 0) scale(-1 1)">${s}</g>`;
+  const dot = (r) => `<circle cx="98" cy="100" r="${r}" fill="${TH}"/><path d="M95.4 98.2 q2.6 -2 5.2 0" stroke="rgba(255,232,200,.55)" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  switch(style){
+    case 'smile': return m(st('M88 103 Q98 90 108 103', 4.2));
+    case 'round': return m(`<ellipse cx="98" cy="100" rx="6.5" ry="7.7" fill="${TH}"/><circle cx="100.4" cy="96.8" r="2.2" fill="#FFF6E4"/>`);
+    case 'sleepy': return m(st('M88 100 Q98 97 108 100', 4) + `<circle cx="98" cy="104.5" r="2.5" fill="${TH}"/>`);
+    case 'sparkle': return m(`<circle cx="98" cy="100" r="7.7" fill="${TH}"/><circle cx="100.5" cy="96.5" r="2.8" fill="#FFF6E4"/><circle cx="95" cy="104" r="1.4" fill="#FFF6E4"/>`);
+    case 'wink': return `<circle cx="98" cy="100" r="6.4" fill="${TH}"/><circle cx="100" cy="97.5" r="2" fill="#FFF6E4"/>` + st('M132 103 Q142 90 152 103', 4.2);
+    case 'star': return m(`<path d="M98 88.5 L101.4 96.6 L109.5 100 L101.4 103.4 L98 111.5 L94.6 103.4 L86.5 100 L94.6 96.6 Z" fill="${TH}" stroke="${TH}" stroke-width="1.4" stroke-linejoin="round"/>`);
+    case 'closed': return m(st('M88 99 Q98 107 108 99', 3.8));
+    default: return m(dot(4.6));
+  }
+}
+function browPair(style){
+  const w = 3.1;
+  const m = s => `<g>${s}</g><g transform="translate(240 0) scale(-1 1)">${s}</g>`;
+  switch(style){
+    case 'soft': return m(st('M88 85 Q98 79 108 83', w, TH2));
+    case 'straight': return m(st('M88 84 L108 84', w, TH2));
+    case 'arched': return m(st('M87 87 Q98 76 109 84', w, TH2));
+    case 'worried': return m(st('M88 88 Q97 84 108 80', w, TH2));
+    case 'short': return m(st('M91 85 L105 84', w + .3, TH2));
+    default: return '';
+  }
+}
+function noseOne(style){
+  switch(style){
+    case 'dot': return `<circle cx="120" cy="114" r="2.6" fill="${TH}" opacity=".85"/><path d="M118 113 q2 -1.2 4 0" stroke="rgba(255,232,200,.5)" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
+    case 'line': return st('M119 108 Q117 115 122 118', 2.5);
+    case 'round': return st('M114 112 Q120 121 126 112', 2.5);
+    case 'cat': return `<path d="M116 114 L120 111 L124 114 L120 118 Z" fill="${TH}" opacity=".85" stroke="${TH}" stroke-width="1.2" stroke-linejoin="round"/>`;
+    default: return '';
+  }
+}
+function mouthOne(style){
+  switch(style){
+    case 'flat': return st('M112 130 L128 130', 3.4);
+    case 'o': return `<ellipse cx="120" cy="130" rx="4.6" ry="5.6" fill="#4A3528" stroke="${TH}" stroke-width="1.6"/>`;
+    case 'shy': return st('M113 129 Q118 133 120 129 Q122 133 127 129', 3);
+    case 'cat': return st('M110 128 Q115 134 120 128 Q125 134 130 128', 3.2);
+    case 'big': return `<path d="M108 125 Q120 140 132 125 Z" fill="#5C4136" stroke="${TH}" stroke-width="2.2" stroke-linejoin="round"/><path d="M114 131 Q120 135 126 131 Q120 133 114 131Z" fill="#E8A3A0"/>`;
+    default: return st('M109 126 Q120 135 131 126', 3.4);
+  }
+}
+function features(cfg){
+  const out = [];
+  const b = cfg.blush;
+  if(b === 'pink' || b === 'freckle') out.push(`<ellipse cx="86" cy="118" rx="10.5" ry="5.8" fill="#EF9E92" opacity=".30"/><path d="M80 120.5 l3.6 -3.6 M85.5 121.5 l3.6 -3.6 M91 120.5 l3 -3" stroke="#DE8478" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><ellipse cx="154" cy="118" rx="10.5" ry="5.8" fill="#EF9E92" opacity=".30"/><path d="M148 120.5 l3.6 -3.6 M153.5 121.5 l3.6 -3.6 M159 120.5 l3 -3" stroke="#DE8478" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`);
+  if(b === 'coral') out.push(`<ellipse cx="86" cy="118" rx="10.5" ry="5.8" fill="#EE8E74" opacity=".34"/><path d="M80 120.5 l3.6 -3.6 M85.5 121.5 l3.6 -3.6 M91 120.5 l3 -3" stroke="#D9775D" stroke-width="1.6" stroke-linecap="round" opacity=".65"/><ellipse cx="154" cy="118" rx="10.5" ry="5.8" fill="#EE8E74" opacity=".34"/><path d="M148 120.5 l3.6 -3.6 M153.5 121.5 l3.6 -3.6 M159 120.5 l3 -3" stroke="#D9775D" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>`);
+  if(b === 'freckle') out.push(`<g fill="rgba(112,74,48,.6)"><circle cx="82" cy="114" r="1.4"/><circle cx="89" cy="118" r="1.2"/><circle cx="79" cy="120" r="1.1"/><circle cx="86" cy="111" r="1.1"/><circle cx="158" cy="114" r="1.4"/><circle cx="151" cy="118" r="1.2"/><circle cx="161" cy="120" r="1.1"/><circle cx="154" cy="111" r="1.1"/></g>`);
+  out.push(eyePair(cfg.eyes));
+  out.push(browPair(cfg.brow));
+  out.push(noseOne(cfg.nose));
+  out.push(mouthOne(cfg.mouth));
+  return out.join('');
+}
+function accParts(acc, uid){
+  const PINK = '#E3A29C', PINK_D = '#C87F78', GOLD = '#EBCB78', BERRY = '#C56B6B';
+  switch(acc){
+    case 'glasses':
+      return `<g fill="rgba(255,255,255,.18)" stroke="#6B4B2E" stroke-width="2.8"><circle cx="97" cy="100" r="18"/><circle cx="143" cy="100" r="18"/></g>`
+        + `<path d="M115 100 Q120 96 125 100 M79 97 L65 94 M161 97 L175 94" stroke="#6B4B2E" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        + `<path d="M113 99 h4 M123 99 h4 M81 97 l-4 -1 M159 97 l4 -1" stroke="${TIE}" stroke-width="2.2" stroke-linecap="round"/>`;
+    case 'ribbon':
+      return `<g transform="translate(156 40)"><path d="M0 0 C-13 -13 -25 -8 -23 3 C-21 12 -8 10 0 2 Z" fill="${PINK}" stroke="rgba(120,70,60,.3)" stroke-width="1.2"/><path d="M0 0 C13 -13 25 -8 23 3 C21 12 8 10 0 2 Z" fill="${PINK}" stroke="rgba(120,70,60,.3)" stroke-width="1.2"/>`
+        + `<path d="M-16 -4 C-12 0 -10 4 -8 6 M16 -4 C12 0 10 4 8 6" stroke="${PINK_D}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/>`
+        + `<path d="M-2 4 l-5 12 M2 4 l5 12" stroke="${PINK_D}" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="1" r="5.4" fill="${PINK_D}" stroke="rgba(120,60,50,.35)" stroke-width="1.2"/><path d="M-3 -1 h6 M-3 2 h6" stroke="rgba(255,235,220,.5)" stroke-width="1"/></g>`;
+    case 'beanie':
+      return `<path d="M62 70 C62 32 88 12 120 12 C152 12 178 32 178 70 Z" fill="#C3D3DE" stroke="rgba(70,70,90,.28)" stroke-width="1.5"/><path d="M62 70 C62 32 88 12 120 12 C152 12 178 32 178 70 Z" fill="url(#${uid}cl)"/>`
+        + `<path d="M72 22 Q120 42 168 22 M66 40 Q120 60 174 40 M62 56 Q120 74 178 56" stroke="rgba(60,75,95,.16)" stroke-width="2" fill="none"/>`
+        + `<rect x="56" y="58" width="128" height="18" rx="9" fill="#A9C1D2" stroke="rgba(70,70,90,.25)" stroke-width="1.4"/>`
+        + `<path d="M64 67 H176" stroke="${SAEK[0]}" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" opacity=".85"/>`
+        + `<path d="M72 58 v18 M86 58 v18 M100 58 v18 M114 58 v18 M128 58 v18 M142 58 v18 M156 58 v18 M168 58 v18" stroke="rgba(60,75,95,.18)" stroke-width="2" stroke-linecap="round"/>`
+        + `<circle cx="120" cy="10" r="11" fill="#F5EEDF" stroke="#DFD3C0" stroke-width="1.3"/><path d="M113 8 q7 -5 14 0 M112 13 q8 4 16 0 M120 2 v14" stroke="rgba(150,125,95,.3)" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+    case 'beret':
+      return `<path d="M68 58 C60 24 98 8 132 12 C168 16 186 38 172 62 C154 78 90 78 68 58 Z" fill="#E3B4AE" stroke="rgba(100,60,60,.28)" stroke-width="1.5"/><path d="M68 58 C60 24 98 8 132 12 C168 16 186 38 172 62 C154 78 90 78 68 58 Z" fill="url(#${uid}cl)"/>`
+        + `<path d="M70 58 C92 74 148 74 170 60" stroke="rgba(100,60,60,.22)" stroke-width="2.5" fill="none"/><path d="M74 57 C94 70 144 70 166 59" stroke="${SAEK[1]}" stroke-width="3" stroke-dasharray="2 6" fill="none" opacity=".8"/>`
+        + `<ellipse cx="134" cy="12" rx="4" ry="5.5" fill="${PINK_D}"/>`;
+    case 'flower':
+      return `<g><path d="M84 62 q10 -2 14 8" stroke="#7C9A72" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M86 66 q6 -6 12 -3 q-5 5 -12 3z" fill="#9DBB8F" stroke="rgba(70,100,60,.3)" stroke-width="1"/>`
+        + `<circle cx="72" cy="34" r="8" fill="#F4D4CC" stroke="rgba(150,90,85,.25)" stroke-width="1"/><circle cx="81" cy="41" r="8" fill="#F4D4CC" stroke="rgba(150,90,85,.25)" stroke-width="1"/><circle cx="78" cy="52" r="8" fill="#F4D4CC" stroke="rgba(150,90,85,.25)" stroke-width="1"/><circle cx="66" cy="52" r="8" fill="#F4D4CC" stroke="rgba(150,90,85,.25)" stroke-width="1"/><circle cx="63" cy="41" r="8" fill="#F4D4CC" stroke="rgba(150,90,85,.25)" stroke-width="1"/>`
+        + `<circle cx="72" cy="44" r="5.8" fill="${GOLD}" stroke="rgba(150,110,40,.4)" stroke-width="1.1"/><circle cx="70.4" cy="42.4" r="1.6" fill="rgba(255,250,220,.8)"/></g>`;
+    case 'headband': {
+      const band = 'M62 92 C66 42 90 22 120 22 C150 22 174 42 178 92';
+      return `<path d="${band}" stroke="rgba(98,68,40,.4)" stroke-width="12" fill="none" stroke-linecap="round"/>`
+        + `<path d="${band}" stroke="#D2896B" stroke-width="9" fill="none" stroke-linecap="round"/>`
+        + `<path d="${band}" stroke="${SAEK[1]}" stroke-width="9" fill="none" stroke-dasharray="2.4 11" stroke-linecap="round"/>`
+        + `<path d="${band}" stroke="${SAEK[2]}" stroke-width="9" fill="none" stroke-dasharray="2.4 11" stroke-dashoffset="4.5" stroke-linecap="round"/>`
+        + `<path d="${band}" stroke="#F7ECDA" stroke-width="9" fill="none" stroke-dasharray="1.6 11" stroke-dashoffset="8.6" stroke-linecap="round" opacity=".9"/>`
+        + `<g transform="translate(170 62)"><path d="M0 0 l10 14 M0 0 l-2 16" stroke="#C97C5E" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="6" fill="#D2896B" stroke="rgba(98,68,40,.4)" stroke-width="1.2"/><path d="M-3 -1 h6 M-3 2 h6" stroke="rgba(255,240,215,.55)" stroke-width="1"/></g>`;
+    }
+    case 'star':
+      return `<path d="M154 42 L158.6 52.8 L170.2 53.8 L161.5 61.4 L164.2 72.8 L154 66.6 L143.8 72.8 L146.5 61.4 L137.8 53.8 L149.4 52.8 Z" fill="${GOLD}" stroke="#C9A452" stroke-width="1.5" stroke-linejoin="round"/>`
+        + `<path d="M154 48 L156.4 54.4 L163 55 L158 59.2 L159.6 65.8 L154 62.4 L148.4 65.8 L150 59.2 L145 55 L151.6 54.4 Z" fill="rgba(255,248,220,.5)"/>`
+        + `<path d="M154 73 l-2 8 M154 73 l0 9 M154 73 l2 8" stroke="${BERRY}" stroke-width="1.7" stroke-linecap="round"/>`;
+    default: return '';
+  }
+}
+
+function topParts(style, c, skin, outline, uid){
+  const cd = shade(c, -.14), cl = shade(c, .34);
+  const handL = knotHand(65, 214, uid), handR = knotHand(175, 214, uid);
+  const armLongL = armSleeve('M92 168 Q74 180 67 205', c, uid, 15) + handL;
+  const armLongR = armSleeve('M148 168 Q166 180 173 205', c, uid, 15) + handR;
+  const armShortL = armSleeve('M92 168 Q82 178 78 188', c, uid, 17) + limb('M78 188 Q70 199 67 207', 11.5, skin, uid) + handL;
+  const armShortR = armSleeve('M148 168 Q158 178 162 188', c, uid, 17) + limb('M162 188 Q170 199 173 207', 11.5, skin, uid) + handR;
+  const baseTorsoD = 'M92 156 Q120 148 148 156 L154 170 L152 210 Q120 218 88 210 L86 170 Z';
+  const baseTorso = cloth(baseTorsoD, c, uid);
+  const waistTie = rope('M88 211 Q120 218 152 211', uid, 5) + `<circle cx="88" cy="211" r="3.8" fill="${TIE}" stroke="rgba(98,68,40,.4)" stroke-width="1"/><path d="M86.6 214 l-2 6 M89.6 214 l2 6" stroke="${TIE}" stroke-width="2" stroke-linecap="round"/>`;
+  switch(style){
+    case 'tee':
+      return { pre: '',
+        torso: cloth('M92 156 Q120 150 148 156 L156 172 L154 208 Q120 214 86 208 L84 172 Z', c, uid)
+          + `<ellipse cx="120" cy="156" rx="11" ry="5.5" fill="${skin}"/>` + st('M108 156 Q120 164 132 156', 2.2)
+          + `<path d="M86 185 Q120 191 154 185" stroke="${SAEK[1]}" stroke-width="4.5" fill="none" opacity=".85"/>`
+          + `<path d="M86 191 Q120 197 154 191" stroke="${SAEK[0]}" stroke-width="2.4" fill="none" opacity=".8"/>`
+          + zigzag(94, 146, 199, 2.4, 6.5, cl, 1.8)
+          + `<path d="M136 170 l3.6 -4.4 3.6 4.4 -3.6 4.4 z" fill="${SAEK[2]}" opacity=".85"/>`
+          + waistTie + fringe(90, 150, 209, cd, 5, 6),
+        arms: armShortL + armShortR };
+    case 'hood':
+      return { pre: cloth('M92 158 C86 122 104 112 120 112 C136 112 154 122 148 158 Q120 172 92 158Z', cd, uid),
+        torso: baseTorso
+          + cloth('M100 188 Q120 184 140 188 L144 203 Q120 207 96 203 Z', cd, uid)
+          + zigzag(104, 136, 196, 2.2, 5.5, cl, 1.8)
+          + st('M112 160 V178', 2.4, '#FBF6EC') + st('M128 160 V178', 2.4, '#FBF6EC')
+          + `<circle cx="112" cy="181" r="2.4" fill="${TIE}"/><circle cx="128" cy="181" r="2.4" fill="${TIE}"/><path d="M111 183 l-1 4 M129 183 l1 4" stroke="${TIE}" stroke-width="1.6" stroke-linecap="round"/>`
+          + `<path d="M104 154 Q120 168 136 154" stroke="${cd}" stroke-width="6" fill="none" stroke-linecap="round"/>`
+          + waistTie + fringe(90, 150, 209, cd, 5, 6),
+        arms: armLongL + armLongR };
+    case 'dress':
+      return { pre: '',
+        torso: cloth('M98 156 Q120 148 142 156 L146 172 L144 200 L96 200 L94 172 Z', c, uid)
+          + cloth('M96 198 Q120 194 144 198 L172 250 Q120 264 68 250 Z', c, uid)
+          + `<path d="M95 199 Q120 195 145 199" stroke="${SAEK[1]}" stroke-width="6" fill="none"/>`
+          + `<path d="M96 203 Q120 199 144 203" stroke="${SAEK[0]}" stroke-width="2.6" fill="none" opacity=".9"/>`
+          + `<path d="M97 207 Q120 203 143 207" stroke="${SAEK[2]}" stroke-width="2.2" fill="none" opacity=".85"/>`
+          + zigzag(84, 156, 226, 3, 8, cl, 2)
+          + diamondRow(120, 238, 5, 13, 4, SAEK[3], SAEK[0])
+          + `<path d="M72 246 Q120 258 168 246" stroke="${TIE}" stroke-width="2" fill="none" opacity=".65"/>`
+          + fringeCurve(76, 164, 248, 261, cd, 6, 14)
+          + `<ellipse cx="120" cy="156" rx="11" ry="5.5" fill="${skin}"/>` + st('M108 156 Q120 164 132 156', 2.2),
+        arms: `<circle cx="88" cy="170" r="11" fill="${c}" stroke="${OUT}" stroke-width="1.4"/><circle cx="88" cy="170" r="11" fill="url(#${uid}cl)"/><path d="M79 168 q9 6 18 0 M80 173 q8 5 16 0" stroke="${cl}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`
+          + limb('M88 176 Q74 194 67 207', 12, skin, uid) + handL
+          + `<circle cx="152" cy="170" r="11" fill="${c}" stroke="${OUT}" stroke-width="1.4"/><circle cx="152" cy="170" r="11" fill="url(#${uid}cl)"/><path d="M143 168 q9 6 18 0 M144 173 q8 5 16 0" stroke="${cl}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`
+          + limb('M152 176 Q166 194 173 207', 12, skin, uid) + handR };
+    case 'shirt':
+      return { pre: '',
+        torso: baseTorso
+          + `<path d="M120 162 V208" stroke="rgba(70,48,26,.3)" stroke-width="1.5"/>`
+          + `<g fill="${TIE}" stroke="rgba(88,58,30,.5)" stroke-width=".9"><circle cx="120" cy="174" r="2.6"/><circle cx="120" cy="188" r="2.6"/><circle cx="120" cy="201" r="2.6"/></g>`
+          + `<path d="M108 152 L120 163 L112 171 Z" fill="${shade(c, .36)}" stroke="${OUT}" stroke-width="1.3" stroke-linejoin="round"/><path d="M132 152 L120 163 L128 171 Z" fill="${shade(c, .36)}" stroke="${OUT}" stroke-width="1.3" stroke-linejoin="round"/>`
+          + `<path d="M89 196 Q120 202 151 196" stroke="${SAEK[2]}" stroke-width="3" fill="none" opacity=".8"/>`
+          + waistTie + fringe(90, 150, 209, cd, 5, 6),
+        arms: armLongL + armLongR };
+    case 'cardigan':
+      return { pre: '',
+        torso: baseTorso
+          + `<path d="M104 154 L120 180 L136 154 Z" fill="#FBF5E8"/>`
+          + `<path d="M104 154 L120 180 L136 154" stroke="${OUT}" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`
+          + `<path d="M120 180 V214" stroke="rgba(70,48,26,.22)" stroke-width="1.4"/>`
+          + `<circle cx="123" cy="190" r="2.6" fill="${TIE}"/><circle cx="123" cy="202" r="2.6" fill="${TIE}"/>`
+          + cloth('M93 192 h15 v14 h-15 z', cd, uid) + cloth('M132 192 h15 v14 h-15 z', cd, uid)
+          + `<path d="M95 194 h11 M134 194 h11" stroke="rgba(255,245,225,.5)" stroke-width="1.4" stroke-dasharray="2 3" stroke-linecap="round"/>`
+          + waistTie + fringe(90, 150, 209, cd, 5, 6),
+        arms: armLongL + armLongR };
+    case 'stripe':
+      return { pre: '',
+        torso: baseTorso
+          + `<path d="M87 172 Q120 178 153 172" stroke="${SAEK[1]}" stroke-width="6" fill="none" opacity=".9"/>`
+          + `<path d="M87 180 Q120 186 153 180" stroke="${SAEK[0]}" stroke-width="5" fill="none" opacity=".85"/>`
+          + `<path d="M87 187 Q120 193 153 187" stroke="${SAEK[2]}" stroke-width="5" fill="none" opacity=".85"/>`
+          + `<path d="M88 194 Q120 200 152 194" stroke="${SAEK[3]}" stroke-width="3" fill="none" opacity=".8"/>`
+          + zigzag(92, 148, 202, 2.2, 6, cl, 1.8)
+          + `<path d="M106 154 Q120 166 134 154" stroke="${cd}" stroke-width="6" fill="none" stroke-linecap="round"/>`
+          + waistTie + fringe(90, 150, 209, cd, 5, 6),
+        arms: armLongL + armLongR };
+    default: // knit
+      return { pre: '',
+        torso: baseTorso
+          + `<path d="M103 153 q17 13 34 0" stroke="${cd}" stroke-width="7" fill="none" stroke-linecap="round"/>`
+          + `<path d="M103 152 q17 12 34 0" stroke="${cl}" stroke-width="1.8" fill="none" stroke-dasharray="2 4" opacity=".8"/>`
+          + `<path d="M104 172 q3.4 5 0 10 q-3.4 5 0 10 q3.4 5 0 10 M136 172 q-3.4 5 0 10 q3.4 5 0 10 q-3.4 5 0 10" stroke="${cd}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+          + `<path d="M96 177 H144 M95 191 H145" stroke="rgba(70,48,26,.14)" stroke-width="2" stroke-linecap="round"/>`
+          + `<rect x="88" y="203" width="64" height="12" rx="5" fill="${cd}" stroke="${OUT}" stroke-width="1.2"/>`
+          + `<path d="M94 204 v10 M101 204 v10 M108 204 v10 M115 204 v10 M122 204 v10 M129 204 v10 M136 204 v10 M143 204 v10" stroke="rgba(70,48,26,.16)" stroke-width="1.4"/>`
+          + waistTie + fringe(90, 150, 216, cd, 5.5, 6),
+        arms: armLongL + armLongR };
+  }
+}
+
+function bottomParts(style, c, outline, uid){
+  const d = shade(c, -.14), cl = shade(c, .34);
+  switch(style){
+    case 'wide':
+      return cloth('M86 204 H154 L164 258 Q162 268 150 268 H130 Q121 268 121 258 V228 H119 V258 Q119 268 110 268 H90 Q78 268 76 258 Z', c, uid)
+        + `<path d="M78 250 Q98 256 119 250 M121 250 Q142 256 162 250" stroke="${SAEK[1]}" stroke-width="4" fill="none" opacity=".85"/>`
+        + zigzag(82, 116, 258, 2.4, 5.5, d, 1.8) + zigzag(124, 158, 258, 2.4, 5.5, d, 1.8)
+        + fringe(82, 114, 266, d, 4.5, 5) + fringe(126, 158, 266, d, 4.5, 5);
+    case 'pajama':
+      return cloth('M88 204 H152 V250 Q152 264 140 264 H131 Q122 264 122 254 V226 H118 V254 Q118 264 109 264 H100 Q88 264 88 250 Z', c, uid)
+        + `<path d="M93 238 H116 M125 238 H148 M93 251 H116 M125 251 H148" stroke="#FBF5EA" stroke-width="3.4" opacity=".9" stroke-linecap="round"/>`
+        + `<path d="M93 244 H116 M125 244 H148" stroke="${SAEK[0]}" stroke-width="1.8" opacity=".8" stroke-linecap="round"/>`
+        + rope('M88 208 Q120 214 152 208', uid, 4.4) + `<circle cx="152" cy="208" r="3.2" fill="${TIE}"/><path d="M151 210 l2 5 M153.5 210 l-1 5" stroke="${TIE}" stroke-width="1.8" stroke-linecap="round"/>`;
+    case 'shorts':
+      return cloth('M88 204 H152 V224 Q152 238 140 238 H130 Q122 238 122 228 V216 H118 V228 Q118 238 110 238 H100 Q88 238 88 224 Z', c, uid)
+        + `<path d="M90 231 Q104 236 118 231 M122 231 Q136 236 150 231" stroke="${SAEK[1]}" stroke-width="3.6" fill="none" opacity=".85"/>`
+        + fringe(92, 116, 236, d, 4.5, 5) + fringe(124, 148, 236, d, 4.5, 5);
+    case 'skirt':
+      return cloth('M92 204 H148 L166 246 Q120 258 74 246 Z', c, uid)
+        + `<path d="M88 224 Q120 232 152 224" stroke="${SAEK[1]}" stroke-width="4.5" fill="none" opacity=".85"/>`
+        + `<path d="M86 230 Q120 238 154 230" stroke="${SAEK[0]}" stroke-width="2.6" fill="none" opacity=".8"/>`
+        + zigzag(80, 160, 240, 2.6, 7, d, 1.9)
+        + fringeCurve(76, 164, 246, 257, d, 5.5, 15);
+    case 'pleated':
+      return cloth('M92 204 H148 L168 248 Q120 260 72 248 Z', c, uid)
+        + `<path d="M102 206 L90 249 M113 206 L108 253 M120 206 L120 254 M127 206 L132 253 M138 206 L150 249" stroke="${d}" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round"/>`
+        + `<path d="M74 243 Q120 255 166 243" stroke="${SAEK[2]}" stroke-width="3" fill="none" opacity=".8" stroke-dasharray="6 5"/>`
+        + fringeCurve(76, 164, 249, 259, d, 5, 15);
+    default: // pants
+      return cloth('M88 204 H152 V250 Q152 264 140 264 H131 Q122 264 122 254 V226 H118 V254 Q118 264 109 264 H100 Q88 264 88 250 Z', c, uid)
+        + `<path d="M120 212 V226" stroke="${OUT}" stroke-width="1.4"/>`
+        + `<path d="M92 250 H116 M124 250 H148" stroke="${SAEK[1]}" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>`
+        + `<path d="M93 257 H115 M125 257 H147" stroke="${d}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`
+        + rope('M88 208 Q120 214 152 208', uid, 4.4) + `<circle cx="152" cy="208" r="3.2" fill="${TIE}"/><path d="M151 210 l2 5 M153.5 210 l-1 5" stroke="${TIE}" stroke-width="1.8" stroke-linecap="round"/>`;
+  }
+}
+
+function shoesParts(style, sc, skin, outline, uid){
+  const d = shade(sc, -.16);
+  let one = '';
+  switch(style){
+    case 'sneakers':
+      one = `<rect x="95" y="261" width="26" height="17" rx="8.5" fill="#FCF6E8" stroke="${OUT}" stroke-width="1.4"/><path d="M95 273 H121" stroke="${sc}" stroke-width="4"/><path d="M103 264 H109 M102 268 H110" stroke="#C9B79B" stroke-width="1.6" stroke-linecap="round"/><path d="M96 276 H120" stroke="rgba(98,68,40,.3)" stroke-width="1.3" stroke-dasharray="2 2"/>`;
+      break;
+    case 'boots':
+      one = `<rect x="95" y="240" width="26" height="38" rx="8" fill="${sc}" stroke="${OUT}" stroke-width="1.4"/><rect x="95" y="240" width="26" height="38" rx="8" fill="url(#${uid}cl)"/><rect x="94" y="238" width="28" height="9" rx="4.5" fill="${d}" stroke="${OUT}" stroke-width="1"/><path d="M96 254 H120 M96 260 H120" stroke="rgba(255,245,225,.45)" stroke-width="1.5" stroke-linecap="round"/><path d="M95 270 H121" stroke="${d}" stroke-width="4"/>`;
+      break;
+    case 'socks':
+      one = `<rect x="96" y="252" width="24" height="26" rx="9" fill="${sc}" stroke="${OUT}" stroke-width="1.3"/><path d="M96 252 h24 v26 h-24 z" fill="url(#${uid}cl)" rx="9"/><path d="M99 258 H117 M99 263 H117" stroke="${d}" stroke-width="2" opacity=".7" stroke-linecap="round"/><path d="M99 268 H117" stroke="${SAEK[0]}" stroke-width="2" opacity=".8" stroke-linecap="round"/>`;
+      break;
+    case 'sandals':
+      one = `<ellipse cx="108" cy="271" rx="13" ry="8.4" fill="${skin}" stroke="${OUT}" stroke-width="1.2"/><ellipse cx="108" cy="273" rx="13" ry="6.4" fill="url(#${uid}br)" opacity=".85"/><path d="M96 266 Q108 256 120 266" stroke="${sc}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M108 264 V276" stroke="${sc}" stroke-width="4" stroke-linecap="round"/>`;
+      break;
+    case 'bare':
+      one = `<ellipse cx="108" cy="271" rx="12.5" ry="8" fill="${skin}" stroke="${OUT}" stroke-width="1.2"/><ellipse cx="108" cy="271" rx="12.5" ry="8" fill="url(#${uid}st)"/><path d="M110 273 v4 M114 272 v4 M106 273 v4" stroke="rgba(98,68,40,.4)" stroke-width="1.3" stroke-linecap="round"/>`;
+      break;
+    default: // slipper
+      one = `<rect x="96" y="262" width="24" height="16" rx="8" fill="${sc}" stroke="${OUT}" stroke-width="1.3"/><rect x="96" y="262" width="24" height="16" rx="8" fill="url(#${uid}cl)"/><rect x="96" y="257" width="24" height="9" rx="4.5" fill="#FBF4E4" stroke="${OUT}" stroke-width="1"/><path d="M100 261.5 H116" stroke="${SAEK[0]}" stroke-width="2.2" stroke-dasharray="2 3" stroke-linecap="round"/>`;
+  }
+  return one + `<g transform="translate(24 0)">${one}</g>`;
+}
+
+function dollInner(cfg){
+  const uid = 'w' + (++__dollUid);
+  const tone = TONES[cfg.tone] || TONES.porcelain;
+  const skin = tone.base, skinS = tone.shade;
+  const outline = OUT;
+  const hc = HAIRC[cfg.haircolor] || HAIRC.chestnut;
+  const hp = hairParts(cfg.hair, hc, shade(hc, .24), uid, skin);
+  const top = topParts(cfg.top, CLOTH[cfg.topcolor] || CLOTH.sage, skin, outline, uid);
+  const L = [];
+  L.push(dollDefs(uid, skin));
+  L.push(hp.back);
+  const showLegs = (cfg.top === 'dress') || ['shorts','skirt','pleated'].indexOf(cfg.bottom) >= 0;
+  if(showLegs){
+    L.push(limb('M108 200 V258', 17, skin, uid) + limb('M132 200 V258', 17, skin, uid));
+    L.push(`<path d="M100 246 H117 M124 246 H141" stroke="${TIE}" stroke-width="3.6" stroke-linecap="round"/>`);
+  }
+  if(cfg.top !== 'dress') L.push(bottomParts(cfg.bottom, CLOTH[cfg.bottomcolor] || CLOTH.cream, outline, uid));
+  L.push(shoesParts(cfg.shoes, SHOEC[cfg.shoecolor] || SHOEC.cream, skin, outline, uid));
+  if(top.pre) L.push(top.pre);
+  L.push(top.torso, top.arms);
+  // straw-wrapped neck
+  L.push(`<rect x="107" y="130" width="26" height="32" rx="11" fill="${skin}" stroke="${OUT}" stroke-width="1.3"/>`
+    + `<rect x="107" y="130" width="26" height="32" rx="11" fill="url(#${uid}st)"/>`
+    + `<path d="M108 141 Q120 145 132 141 M108 151 Q120 155 132 151" stroke="${TIE}" stroke-width="2.6" fill="none" opacity=".75"/>`);
+  L.push(ears(cfg.face, skin, skinS, outline, uid));
+  L.push(headShape(cfg.face, skin, outline, uid));
+  L.push(features(cfg));
+  L.push(hp.front);
+  L.push(accParts(cfg.acc, uid));
+  return L.join('');
+}
+function dollSVG(cfg){
+  return `<svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${dollInner(cfg)}</svg>`;
+}
+
+/* ───────────────────────── state & storage ───────────────────────── */
+const config = {};
+function loadConfig(){
+  for(const k of PART_ORDER){
+    let v = null;
+    try{ v = localStorage.getItem(PARTS[k].key); }catch(e){}
+    const ok = PARTS[k].opts.some(o => o[0] === v);
+    config[k] = ok ? v : PARTS[k].def;
+  }
+}
+function saveKey(k, v){ try{ localStorage.setItem(PARTS[k].key, v); }catch(e){} }
+function getSwatch(partDef, val){
+  const c = partDef.colors ? partDef.colors[val] : null;
+  return c ? (c.base || c) : '#EEE';
+}
+
+/* ── 인형의 모습 선택 (write screen) ── */
+const GENDER_KEY = 'wd_gender';
+const GENDER_APPLIED_KEY = 'wd_gender_applied';
+const GENDER_SIG_KEY = 'wd_gender_applied_sig';
+const GENDER_NOTES = {
+  '': '고르지 않으셔도 괜찮아요 · 자유롭게 만들어 드릴게요',
+  male: '숏컷 · 점눈 · 티셔츠 차림으로 열려요',
+  female: '단발 · 리본 · 원피스 차림으로 열려요',
+  free: '우연히 만난 조합으로 열려요'
+};
+let gender = '';
+let genderApplied = '';
+let genderAppliedSig = '';
+function isGender(v){ return v === 'male' || v === 'female' || v === 'free'; }
+function loadGender(){
+  try{
+    const g = localStorage.getItem(GENDER_KEY);
+    gender = isGender(g) ? g : '';
+    const a = localStorage.getItem(GENDER_APPLIED_KEY);
+    genderApplied = isGender(a) ? a : '';
+    genderAppliedSig = genderApplied ? (localStorage.getItem(GENDER_SIG_KEY) || '') : '';
+  }catch(e){ gender = ''; genderApplied = ''; genderAppliedSig = ''; }
+}
+function configSig(){
+  const out = [];
+  for(const k of PART_ORDER) out.push(config[k]);
+  return out.join('|');
+}
+function defaultConfigSig(){
+  const out = [];
+  for(const k of PART_ORDER) out.push(PARTS[k].def);
+  return out.join('|');
+}
+function markGenderApplied(kind){
+  genderApplied = kind;
+  genderAppliedSig = configSig();
+  try{
+    localStorage.setItem(GENDER_APPLIED_KEY, kind);
+    localStorage.setItem(GENDER_SIG_KEY, genderAppliedSig);
+  }catch(e){}
+}
+function paintGender(){
+  const btns = $$('#genderSeg .gender-btn');
+  let focusIdx = 0;
+  btns.forEach(function(b, i){
+    const on = b.getAttribute('data-gender') === gender;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    if(on) focusIdx = i;
+  });
+  btns.forEach(function(b, i){ b.tabIndex = i === focusIdx ? 0 : -1; });
+  const note = $('#genderNote');
+  if(note) note.textContent = GENDER_NOTES[gender] || GENDER_NOTES[''];
+}
+function setGender(g){
+  if(!isGender(g) || g === gender) return;
+  gender = g;
+  try{ localStorage.setItem(GENDER_KEY, gender); }catch(e){}
+  paintGender();
+  chime('tick');
+}
+
+let currentScreen = 'intro';
+let activeTab = 'face';
+let worryText = '';
+let mode = 'step';
+let ritualStep = 0;
+let actionReady = false;
+let blown = false;
+let currentRunSaved = false;
+let recordOpen = false;
+let clearArmed = false;
+let clearTimer = null;
+
+/* ───────────────────────── screen switching ───────────────────────── */
+function showScreen(name){
+  currentScreen = name;
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+  if(name === 'diy'){ renderPreview(false); renderTabs(); renderPanel(); }
+  if(name === 'ritual'){ enterRitual(); }
+  if(name === 'morning'){ initMorning(); }
+}
+
+/* ───────────────────────── 2. write ───────────────────────── */
+const worryInput = $('#worryInput');
+const worryHint = $('#worryHint');
+const charCount = $('#charCount');
+function updateCharCount(){
+  charCount.textContent = worryInput.value.length + ' / 200';
+  if(worryInput.value.trim()){ worryHint.classList.remove('show'); }
+}
+worryInput.addEventListener('input', updateCharCount);
+$('#genderSeg').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('.gender-btn') : null;
+  if(!b) return;
+  startBgm();
+  setGender(b.getAttribute('data-gender'));
+});
+$('#genderSeg').addEventListener('keydown', function(e){
+  const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+  if(keys.indexOf(e.key) < 0) return;
+  e.preventDefault();
+  const btns = $$('#genderSeg .gender-btn');
+  let i = btns.indexOf(document.activeElement);
+  if(i < 0) i = 0;
+  const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+  const next = btns[(i + dir + btns.length) % btns.length];
+  next.focus();
+  startBgm();
+  setGender(next.getAttribute('data-gender'));
+});
+$('#writeBack').addEventListener('click', function(){ chime('tick'); showScreen('intro'); });
+$('#btnToDiy').addEventListener('click', function(){
+  startBgm();
+  const v = worryInput.value.trim();
+  if(!v){
+    worryHint.classList.add('show');
+    const card = $('#writeCard');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    return;
+  }
+  worryText = v;
+  chime('tick');
+  const appliedNow = applyGenderOnEnter();
+  showScreen('diy');
+  paintPreset();
+  if(appliedNow) renderPreview(true);
+});
+
+/* ───────────────────────── 3. DIY ───────────────────────── */
+function renderPreview(pop){
+  const stage = $('#dollStage');
+  stage.innerHTML = dollSVG(config);
+  if(pop){ stage.classList.remove('pop'); void stage.offsetWidth; stage.classList.add('pop'); }
+}
+function renderTabs(){
+  $('#tabRow').innerHTML = TABS.map(t =>
+    `<button type="button" role="tab" class="tab${t.id === activeTab ? ' on' : ''}" data-tab="${t.id}" aria-selected="${t.id === activeTab}">${t.label}</button>`
+  ).join('');
+}
+function thumbSVG(part, val, crop, mut){
+  const mini = Object.assign({}, config, mut || {});
+  mini[part] = val;
+  return `<svg viewBox="${crop}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${dollInner(mini)}</svg>`;
+}
+function renderPanel(){
+  const tab = TABS.filter(t => t.id === activeTab)[0];
+  let html = '';
+  if(tab.id === 'bottom' && config.top === 'dress'){
+    html += `<span class="panel-note">원피스를 입고 있어 하의는 가려져요.</span>`;
+  }
+  for(const sec of tab.sections){
+    const part = PARTS[sec.part];
+    html += `<div class="sec">` + (sec.title ? `<div class="sec-title">${sec.title}</div>` : '');
+    html += `<div class="opt-grid${sec.type === 'swatch' ? ' swatch-grid' : ''}">`;
+    for(const o of part.opts){
+      const val = o[0], label = o[1];
+      const sel = config[sec.part] === val;
+      if(sec.type === 'swatch'){
+        html += `<button type="button" class="opt swatch-opt${sel ? ' sel' : ''}" data-part="${sec.part}" data-val="${val}" aria-pressed="${sel}" aria-label="${label}"><span class="swatch" style="background:${getSwatch(part, val)}"></span><span class="opt-label">${label}</span></button>`;
+      } else {
+        html += `<button type="button" class="opt${sel ? ' sel' : ''}" data-part="${sec.part}" data-val="${val}" aria-pressed="${sel}" aria-label="${label}"><span class="opt-thumb">${thumbSVG(sec.part, val, sec.crop, sec.mut)}</span><span class="opt-label">${label}</span></button>`;
+      }
+    }
+    html += `</div></div>`;
+  }
+  $('#optionPanel').innerHTML = html;
+}
+function setPart(part, val){
+  const changed = config[part] !== val;
+  config[part] = val;
+  saveKey(part, val);
+  if(!changed) return false;
+  renderPreview(true);
+  // update selection visual for this part in current panel
+  $$('#optionPanel .opt[data-part="' + part + '"]').forEach(b => {
+    const on = b.getAttribute('data-val') === val;
+    b.classList.toggle('sel', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if(part === 'top' && activeTab === 'bottom') renderPanel();
+  paintPreset();
+  chime('tick');
+  return true;
+}
+$('#tabRow').addEventListener('click', function(e){
+  const btn = e.target.closest('.tab'); if(!btn) return;
+  activeTab = btn.getAttribute('data-tab');
+  renderTabs(); renderPanel();
+  const row = $('#tabRow'); const cur = row.querySelector('.tab.on');
+  if(cur){ row.scrollLeft = Math.max(0, cur.offsetLeft - row.clientWidth / 2 + cur.offsetWidth / 2); }
+});
+$('#optionPanel').addEventListener('click', function(e){
+  const btn = e.target.closest('.opt'); if(!btn) return;
+  setPart(btn.getAttribute('data-part'), btn.getAttribute('data-val'));
+});
+/* ── presets: 남자 / 여자 / 자유 ── */
+const PRESETS = {
+  male:   { face:'round', hair:'short', eyes:'dot', brow:'straight', nose:'dot', mouth:'smile', blush:'none', acc:'none', top:'tee', topcolor:'sky', bottom:'pants', bottomcolor:'oat', shoes:'sneakers', shoecolor:'cream' },
+  female: { face:'round', hair:'bob', eyes:'smile', brow:'soft', nose:'dot', mouth:'smile', blush:'pink', acc:'ribbon', top:'dress', topcolor:'peach', bottom:'skirt', bottomcolor:'oat', shoes:'slipper', shoecolor:'rose' }
+};
+function presetMatch(kind){
+  const p = PRESETS[kind];
+  for(const k in p){ if(config[k] !== p[k]) return false; }
+  return true;
+}
+function activePreset(){
+  if(presetMatch('male')) return 'male';
+  if(presetMatch('female')) return 'female';
+  return 'free';
+}
+function paintPreset(){
+  const a = activePreset();
+  $$('#presetRow .preset-btn').forEach(function(b){
+    const on = b.getAttribute('data-preset') === a;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function setPresetValues(kind){
+  const p = PRESETS[kind]; if(!p) return false;
+  for(const k in p){
+    if(config[k] !== p[k]){ config[k] = p[k]; saveKey(k, p[k]); }
+  }
+  return true;
+}
+function randomizeConfig(){
+  for(const k of PART_ORDER){
+    const opts = PARTS[k].opts; let v = config[k], guard = 0;
+    while(opts.length > 1 && v === config[k] && guard < 10){ v = opts[Math.floor(Math.random() * opts.length)][0]; guard++; }
+    if(v !== config[k]){ config[k] = v; saveKey(k, v); }
+  }
+}
+function randomizeDoll(){
+  randomizeConfig();
+  renderPreview(true); renderPanel(); paintPreset(); chime('tick');
+}
+function applyPreset(kind){
+  if(kind === 'free'){ randomizeDoll(); return; }
+  if(!setPresetValues(kind)) return;
+  renderPreview(true); renderPanel(); paintPreset(); chime('tick');
+}
+/* 고민 화면의 선택(남자 · 여자 · 자유) → 인형.
+   - 성별을 새로 바꿔 들어올 때만 프리셋/랜덤을 적용한다.
+   - 같은 성별에서 다시 들어오면 DIY에서 직접 꾸민 모습을 그대로 지킨다.
+   - 아직 고르지 않았으면 '자유'로 안내하되, 예전에 직접 꾸며 둔 인형은 덮어쓰지 않는다. */
+function applyGenderOnEnter(){
+  const curSig = configSig();
+  if(!genderApplied){
+    if(!gender){
+      if(curSig === defaultConfigSig()){ randomizeConfig(); markGenderApplied('free'); return true; }
+      return false;
+    }
+    if(gender === 'free') randomizeConfig(); else setPresetValues(gender);
+    markGenderApplied(gender);
+    return true;
+  }
+  const target = gender || 'free';
+  if(target === genderApplied) return false;
+  if(target === 'free') randomizeConfig(); else setPresetValues(target);
+  markGenderApplied(target);
+  return true;
+}
+$('#presetRow').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('.preset-btn') : null;
+  if(!b) return;
+  startBgm();
+  applyPreset(b.getAttribute('data-preset'));
+});
+$('#btnRandom').addEventListener('click', randomizeDoll);
+$('#diyBack').addEventListener('click', function(){ chime('tick'); showScreen('write'); });
+$('#btnToRitual').addEventListener('click', function(){ startBgm(); chime('sharak'); showScreen('ritual'); });
+
+/* ───────────────────────── 4·5. ritual ───────────────────────── */
+const room = $('#room');
+let flowTimers = [];
+let autoTimer = null;
+function later(fn, ms){ const id = setTimeout(fn, ms); flowTimers.push(id); return id; }
+function clearFlow(){ flowTimers.forEach(clearTimeout); flowTimers = []; clearAuto(); }
+function clearAuto(){ if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; } }
+
+function setCaption(t){ $('#ritualCaption').textContent = t; }
+function setDots(n){
+  $$('#ritualDots i').forEach((d, i) => d.classList.toggle('on', i < n));
+}
+function setAction(text, gone, disabled){
+  const b = $('#ritualAction');
+  if(text !== null) b.textContent = text;
+  b.hidden = !!gone;
+  b.disabled = !!disabled;
+}
+function updatePillowTap(){
+  const t = $('#pillowTap');
+  const on = (ritualStep === 0 && mode === 'step');
+  t.classList.toggle('show', on);
+  t.setAttribute('aria-hidden', on ? 'false' : 'true');
+  t.tabIndex = on ? 0 : -1;
+}
+function enterRitual(){
+  clearFlow();
+  ritualStep = 0; actionReady = false; blown = false; currentRunSaved = false;
+  room.className = 'room';
+  room.setAttribute('data-step', '0');
+  $('#bubbleLayer').innerHTML = '';
+  $('#fxLayer').innerHTML = '';
+  const wn = $('#worryNote'), wt = $('#worryNoteText');
+  if(wt) wt.textContent = worryText || '';
+  if(wn) wn.hidden = !worryText;
+  const rd = $('#roomDoll');
+  rd.innerHTML = '<span class="doll-shadow" aria-hidden="true"></span><div class="doll-bob">' + dollSVG(config) + '</div>';
+  rd.classList.remove('in-bed', 'strolling');
+  rd.classList.add('enter');
+  void rd.offsetWidth;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    rd.classList.remove('enter');
+    rd.classList.add('strolling');
+    later(function(){ rd.classList.remove('strolling'); }, 1600);
+  }); });
+  setCaption('인형이 침대 곁으로 걸어왔어요.');
+  setDots(1);
+  setAction('베개 들추기', mode === 'auto', false);
+  updatePillowTap();
+  if(mode === 'auto'){
+    autoTimer = setTimeout(function(){ if(ritualStep === 0) doStep1(); }, 1200);
+  }
+}
+function doStep1(){
+  if(ritualStep !== 0) return;
+  ritualStep = 1;
+  room.setAttribute('data-step', '1');
+  room.classList.add('lift');
+  setCaption('베개가 스르륵 들려 올라가요.');
+  setDots(2);
+  actionReady = false;
+  setAction('인형을 넣어 주기', mode === 'auto', false);
+  updatePillowTap();
+  chime('tick');
+  liftFeathers();
+  if(mode === 'auto') autoTimer = setTimeout(function(){ if(ritualStep === 1) doStep2(); }, 1600);
+}
+function doStep2(){
+  if(ritualStep !== 1) return;
+  ritualStep = 2;
+  room.setAttribute('data-step', '2');
+  setCaption('인형이 작아지며 베개 위로 쏙—');
+  setDots(3);
+  actionReady = false;
+  setAction('인형이 자리 잡는 중…', mode === 'auto', true);
+  updatePillowTap();
+  const rd = $('#roomDoll');
+  rd.classList.remove('strolling');
+  rd.classList.add('in-bed');
+  later(function(){ room.classList.remove('lift'); }, 950);
+  later(pillowSparkle, 1150);
+  later(function(){
+    actionReady = true;
+    setCaption('이제, 걱정을 한숨에 담아 불어넣어 주세요.');
+    if(mode === 'step') setAction('한숨 불어넣기 (후우—)', false, false);
+    if(mode === 'auto') autoTimer = setTimeout(function(){ if(ritualStep === 2 && !blown) doBlow(); }, 1100);
+  }, 1900);
+}
+/* drifting feather particles inside the bedroom plate */
+const FEATHER_SVG = '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.1"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M12.6 11 C15 13 16 16 16 19 M12.4 19 C15 21 15.6 24 15 27 M10 13 C8 15 7.6 18 8 21" stroke="#E2D6C5" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".9"/></svg>';
+function spawnFeather(x, y, o){
+  const layer = $('#fxLayer'); if(!layer) return;
+  o = o || {};
+  const size = o.size || 18;
+  const el = document.createElement('div');
+  el.className = 'feather-p';
+  el.style.left = (x - size / 2) + 'px';
+  el.style.top = (y - size * 0.83) + 'px';
+  el.style.width = size + 'px';
+  el.style.height = (size * 40 / 24) + 'px';
+  el.innerHTML = FEATHER_SVG;
+  layer.appendChild(el);
+  const dx = o.dx || 0, dy = o.dy != null ? o.dy : -60;
+  const rot = o.rot != null ? o.rot : (Math.random() * 40 - 20);
+  const dur = o.dur || 1800, delay = o.delay || 0;
+  const from = o.from || 0.25, to = o.to || 0.25;
+  try{
+    const a = el.animate([
+      { transform: 'translate(0px,0px) rotate(0deg) scale(' + from + ')', opacity: 0 },
+      { transform: 'translate(' + (dx*0.35) + 'px,' + (dy*0.35) + 'px) rotate(' + (rot*0.5) + 'deg) scale(1)', opacity: 1, offset: 0.3 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg) scale(' + to + ')', opacity: 0 }
+    ], { duration: dur, delay: delay, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards' });
+    a.onfinish = function(){ if(el.parentNode) el.parentNode.removeChild(el); };
+  }catch(e){ if(el.parentNode) el.parentNode.removeChild(el); }
+}
+function liftFeathers(){
+  const rw = room.clientWidth, rh = room.clientHeight;
+  for(let i = 0; i < 8; i++){
+    spawnFeather((0.10 + Math.random() * 0.24) * rw, (0.50 + Math.random() * 0.16) * rh, {
+      size: 14 + Math.random() * 10,
+      dx: (Math.random() - 0.35) * 42,
+      dy: -(34 + Math.random() * 46),
+      rot: Math.random() * 90 - 45,
+      dur: 1500 + Math.random() * 700,
+      delay: i * 70
+    });
+  }
+}
+function pillowSparkle(){
+  const rw = room.clientWidth, rh = room.clientHeight;
+  sparkleAt(rw * 0.223, rh * 0.57);
+  for(let i = 0; i < 5; i++){
+    spawnFeather((0.12 + Math.random() * 0.20) * rw, (0.50 + Math.random() * 0.08) * rh, {
+      size: 12 + Math.random() * 8,
+      dx: (Math.random() - 0.5) * 36,
+      dy: -(18 + Math.random() * 30),
+      rot: Math.random() * 80 - 40,
+      dur: 1400 + Math.random() * 600,
+      delay: i * 90
+    });
+  }
+}
+function launchBubble(){
+  const layer = $('#bubbleLayer'); layer.innerHTML = '';
+  const rw = room.clientWidth, rh = room.clientHeight;
+  const b = document.createElement('div'); b.className = 'bubble';
+  const sp = document.createElement('span'); sp.textContent = worryText || '오늘의 걱정';
+  b.appendChild(sp);
+  b.style.left = (rw * 0.60) + 'px';
+  b.style.top = (rh * 0.80) + 'px';
+  layer.appendChild(b);
+  // rises from the bed foot, then curls in an S ("소로록") and melts into the pillow
+  const keys = [
+    { transform: 'translate(-50%,-50%) translate(0px, 12px) scale(.70) rotate(-5deg)', opacity: 0, offset: 0 },
+    { transform: 'translate(-50%,-50%) translate(' + (rw*0.035) + 'px, ' + (-rh*0.05) + 'px) scale(.98) rotate(4deg)', opacity: 1, offset: 0.12 },
+    { transform: 'translate(-50%,-50%) translate(' + (rw*0.06) + 'px, ' + (-rh*0.16) + 'px) scale(.96) rotate(-3deg)', opacity: 1, offset: 0.34 },
+    { transform: 'translate(-50%,-50%) translate(' + (rw*0.015) + 'px, ' + (-rh*0.245) + 'px) scale(.86) rotate(5deg)', opacity: 0.96, offset: 0.52 },
+    { transform: 'translate(-50%,-50%) translate(' + (-rw*0.10) + 'px, ' + (-rh*0.26) + 'px) scale(.70) rotate(-2deg)', opacity: 0.9, offset: 0.68 },
+    { transform: 'translate(-50%,-50%) translate(' + (-rw*0.235) + 'px, ' + (-rh*0.21) + 'px) scale(.50) rotate(3deg)', opacity: 0.8, offset: 0.84 },
+    { transform: 'translate(-50%,-50%) translate(' + (-rw*0.315) + 'px, ' + (-rh*0.235) + 'px) scale(.28) rotate(0deg)', opacity: 0.55, offset: 0.95 },
+    { transform: 'translate(-50%,-50%) translate(' + (-rw*0.36) + 'px, ' + (-rh*0.24) + 'px) scale(.06) rotate(0deg)', opacity: 0, offset: 1 }
+  ];
+  let started = false;
+  const spark = function(){ if(started) return; started = true; sparkleAt(rw * 0.24, rh * 0.565); };
+  try{
+    const anim = b.animate(keys, { duration: 3000, easing: 'linear', fill: 'forwards' });
+    anim.onfinish = spark;
+  }catch(e){ later(spark, 2900); }
+}
+function sparkleAt(cx, cy){
+  const layer = $('#bubbleLayer'); if(!layer) return;
+  const ring = document.createElement('div');
+  ring.className = 'particle';
+  ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
+  ring.style.width = '18px'; ring.style.height = '18px';
+  ring.style.marginLeft = '-9px'; ring.style.marginTop = '-9px';
+  ring.style.border = '2px solid rgba(255,255,255,.9)';
+  ring.style.background = 'transparent';
+  layer.appendChild(ring);
+  try{
+    const ra = ring.animate([{ transform:'scale(.4)', opacity:.9 }, { transform:'scale(3.4)', opacity:0 }], { duration:900, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards' });
+    ra.onfinish = function(){ if(ring.parentNode) ring.parentNode.removeChild(ring); };
+  }catch(e){ if(ring.parentNode) ring.parentNode.removeChild(ring); }
+  const colors = ['#FFF6DC','#FFFFFF','#F3DFB8','#DCE8D8'];
+  for(let i = 0; i < 16; i++){
+    const p = document.createElement('div'); p.className = 'particle';
+    const size = 4 + Math.random() * 5;
+    p.style.width = size + 'px'; p.style.height = size + 'px';
+    p.style.left = cx + 'px'; p.style.top = cy + 'px';
+    p.style.marginLeft = (-size/2) + 'px'; p.style.marginTop = (-size/2) + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.boxShadow = '0 0 8px rgba(255,240,205,.9)';
+    layer.appendChild(p);
+    const ang = Math.random() * Math.PI * 2, dist = 24 + Math.random() * 54;
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 12;
+    try{
+      const a = p.animate([
+        { transform:'translate(0px,0px) scale(.6)', opacity:0 },
+        { transform:'translate(' + (dx*.4) + 'px, ' + (dy*.4) + 'px) scale(1)', opacity:1, offset:.3 },
+        { transform:'translate(' + dx + 'px, ' + dy + 'px) scale(.2)', opacity:0 }
+      ], { duration: 900 + Math.random() * 600, delay: 80 + Math.random() * 260, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards' });
+      a.onfinish = function(){ if(p.parentNode) p.parentNode.removeChild(p); };
+    }catch(e){ if(p.parentNode) p.parentNode.removeChild(p); }
+  }
+}
+function doBlow(){
+  if(blown || ritualStep !== 2 || !actionReady) return;
+  blown = true;
+  ritualStep = 3;
+  room.setAttribute('data-step', '3');
+  setCaption('후우— 걱정이 인형 곁으로 소르르 스며들어요.');
+  setDots(3);
+  setAction('한숨 불어넣기 (후우—)', true, false);
+  updatePillowTap();
+  clearAuto();
+  whoosh();
+  room.classList.remove('breath'); void room.offsetWidth; room.classList.add('breath');
+  launchBubble();
+  later(function(){ room.classList.remove('breath'); }, 1700);
+  later(nightStart, 3050);
+}
+function nightStart(){
+  ritualStep = 4;
+  room.setAttribute('data-step', '4');
+  room.classList.add('night');
+  setCaption('그림자가 뚜벅뚜벅 걸어와요.');
+  setDots(4);
+  setAction(null, true, false);
+  later(function(){ room.classList.add('walking'); }, 500);
+  later(function(){
+    room.classList.remove('walking');
+    room.classList.add('tucking');
+  }, 2500);
+  later(function(){
+    room.classList.remove('tucking');
+    room.classList.add('sleeping');
+    setCaption('잘 자요. 달님이 창가에서 지켜보고 있어요.');
+  }, 3800);
+  later(function(){ $('#bubbleLayer').innerHTML = ''; }, 2200);
+  later(morningStart, 6600);
+}
+function morningStart(){
+  ritualStep = 5;
+  room.setAttribute('data-step', '5');
+  room.classList.remove('night', 'sleeping');
+  room.classList.add('morning', 'waking');
+  setCaption('새벽이 지나고, 따뜻한 아침이 찾아왔어요.');
+  setAction(null, true, false);
+  later(function(){ room.classList.remove('waking'); room.classList.add('stretch'); setCaption('그림자가 기지개를 켜고 상쾌하게 일어나요.'); }, 1250);
+  later(finishRitual, 3200);
+}
+function finishRitual(){
+  clearFlow();
+  room.classList.remove('night', 'morning', 'waking', 'stretch', 'walking', 'tucking', 'sleeping', 'breath', 'lift');
+  saveRecord();
+  showScreen('morning');
+}
+function onPrimary(){
+  startBgm();
+  if(ritualStep === 0) doStep1();
+  else if(ritualStep === 1) doStep2();
+  else if(ritualStep === 2 && actionReady && !blown) doBlow();
+}
+$('#ritualAction').addEventListener('click', onPrimary);
+$('#pillowTap').addEventListener('click', function(){ startBgm(); if(ritualStep === 0) doStep1(); });
+
+function setMode(m){
+  if(m === mode) return;
+  mode = m;
+  $('#modeStep').classList.toggle('on', m === 'step');
+  $('#modeStep').setAttribute('aria-pressed', m === 'step' ? 'true' : 'false');
+  $('#modeAuto').classList.toggle('on', m === 'auto');
+  $('#modeAuto').setAttribute('aria-pressed', m === 'auto' ? 'true' : 'false');
+  clearAuto();
+  updatePillowTap();
+  if(m === 'auto'){
+    if(ritualStep === 0){ setAction(null, true, false); autoTimer = setTimeout(function(){ if(ritualStep === 0) doStep1(); }, 900); }
+    else if(ritualStep === 1){ setAction(null, true, false); autoTimer = setTimeout(function(){ if(ritualStep === 1) doStep2(); }, 900); }
+    else if(ritualStep === 2){ setAction(null, true, false); if(actionReady && !blown) autoTimer = setTimeout(function(){ if(ritualStep === 2 && !blown) doBlow(); }, 900); }
+    else { setAction(null, true, false); }
+  } else {
+    if(ritualStep === 0){ setAction('베개 들추기', false, false); }
+    else if(ritualStep === 1){ setAction('인형을 넣어 주기', false, false); }
+    else if(ritualStep === 2){ if(actionReady) setAction('한숨 불어넣기 (후우—)', false, false); else setAction('인형이 자리 잡는 중…', false, true); }
+    else { setAction(null, true, false); }
+  }
+  chime('tick');
+}
+$('#modeStep').addEventListener('click', function(){ startBgm(); setMode('step'); });
+$('#modeAuto').addEventListener('click', function(){ startBgm(); setMode('auto'); });
+
+/* ───────────────────────── 6. morning & records ───────────────────────── */
+function loadRecords(){
+  const list = [];
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.indexOf('wd_record_') === 0){
+        try{
+          const o = JSON.parse(localStorage.getItem(k) || 'null');
+          if(o && typeof o.worry === 'string') list.push({ key:k, worry:o.worry, at: +o.at || 0 });
+        }catch(e){}
+      }
+    }
+  }catch(e){}
+  list.sort(function(a, b){ return b.at - a.at; });
+  return list;
+}
+function fmtDate(ts){
+  const d = new Date(ts);
+  const wd = ['일','월','화','수','목','금','토'][d.getDay()];
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ') ' + hh + ':' + mm;
+}
+function renderRecords(){
+  const list = loadRecords();
+  const ul = $('#recordList');
+  if(!list.length){
+    ul.innerHTML = `<li class="rec-empty">아직 맡겨 둔 걱정이 없어요.</li>`;
+  } else {
+    ul.innerHTML = list.map(function(r){
+      return `<li class="rec-item"><div class="rec-date">${esc(fmtDate(r.at))}</div><div class="rec-text">${esc(r.worry)}</div></li>`;
+    }).join('');
+  }
+  $('#recCount').textContent = list.length ? String(list.length) : '';
+  const foot = $('#recFoot');
+  if(foot) foot.hidden = !list.length;
+  return list;
+}
+function saveRecord(){
+  if(currentRunSaved || !worryText) return;
+  const at = Date.now();
+  try{ localStorage.setItem('wd_record_' + at, JSON.stringify({ worry: worryText, at: at })); }catch(e){}
+  currentRunSaved = true;
+}
+function clearAllRecords(){
+  try{
+    const keys = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.indexOf('wd_record_') === 0) keys.push(k);
+    }
+    keys.forEach(function(k){ localStorage.removeItem(k); });
+  }catch(e){}
+  renderRecords();
+}
+function disarmClear(){
+  clearArmed = false;
+  if(clearTimer){ clearTimeout(clearTimer); clearTimer = null; }
+  const b = $('#recordClear');
+  if(b){ b.classList.remove('armed'); b.textContent = '기록 비우기'; }
+}
+$('#recordToggle').addEventListener('click', function(){
+  recordOpen = !recordOpen;
+  $('#recordToggle').setAttribute('aria-expanded', recordOpen ? 'true' : 'false');
+  $('#recordWrap').classList.toggle('open', recordOpen);
+  chime('tick');
+});
+$('#recordClear').addEventListener('click', function(){
+  const b = $('#recordClear');
+  if(!clearArmed){
+    clearArmed = true;
+    b.classList.add('armed');
+    b.textContent = '정말 비울까요? 다시 눌러 주세요';
+    clearTimer = setTimeout(disarmClear, 4000);
+  } else {
+    clearAllRecords();
+    disarmClear();
+    chime('tick');
+  }
+});
+$('#btnNewWorry').addEventListener('click', function(){
+  worryText = '';
+  worryInput.value = '';
+  updateCharCount();
+  worryHint.classList.remove('show');
+  chime('tick');
+  showScreen('write');
+});
+
+function initMorning(){
+  const sec = $('#screen-morning');
+  sec.classList.remove('morning-show');
+  recordOpen = false;
+  $('#recordToggle').setAttribute('aria-expanded', 'false');
+  $('#recordWrap').classList.remove('open');
+  disarmClear();
+  renderRecords();
+  void sec.offsetWidth;
+  sec.classList.add('morning-show');
+  chime('morning');
+}
+
+/* ───────────────────────── boot ───────────────────────── */
+loadConfig();
+loadGender();
+paintGender();
+updateCharCount();
+paintPreset();
+$('#introStart').addEventListener('click', function(){
+  startBgm();
+  chime('sharak');
+  showScreen('write');
+});
+
+// tiny test hook (read-only state)
+window.__wd = {
+  getConfig: function(){ return Object.assign({}, config); },
+  preset: activePreset,
+  sound: function(){ return { on: soundOn(), bgmPaused: bgmEl ? bgmEl.paused : null, bgmTime: bgmEl ? bgmEl.currentTime : null, bgmVolume: bgmEl ? bgmEl.volume : null, sharakPaused: SFX.sharak ? SFX.sharak.paused : null }; },
+  getState: function(){
+    return {
+      screen: currentScreen, activeTab: activeTab, step: ritualStep, mode: mode,
+      actionReady: actionReady, blown: blown, worry: worryText, recordOpen: recordOpen,
+      roomClass: room.className, actionText: $('#ritualAction').textContent,
+      actionHidden: $('#ritualAction').hidden, actionDisabled: $('#ritualAction').disabled,
+      pillowTapVisible: $('#pillowTap').classList.contains('show'),
+      gender: gender, genderApplied: genderApplied
+    };
+  },
+  records: loadRecords,
+  dollSVG: function(over){ return dollSVG(Object.assign({}, config, over || {})); }
+};
+})();
+</script>
+</body>
+</html>
