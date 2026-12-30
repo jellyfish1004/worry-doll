@@ -340,6 +340,109 @@ h1,h2,p{ margin:0; }
 .rec-thumb svg{ width:100%; height:100%; display:block; filter: drop-shadow(0 2px 2px rgba(100,78,55,.14)); }
 .rec-main{ flex:1; min-width:0; }
 .rec-name{ font-family:var(--serif); font-weight:600; font-size:13px; color:var(--sub); margin-bottom:1px; letter-spacing:.01em; overflow-wrap:anywhere; }
+
+/* ── 🎁 선물하기 · 선물 도착 카드 · 아침 영원히 보관 CTA ───────────── */
+.intro-gift{ position:absolute; left:50%; transform:translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 152px); z-index:6; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 15px; border-radius:999px; background: rgba(255,255,255,.8); border:1px solid rgba(236,230,220,.95); box-shadow:0 4px 12px rgba(98,80,60,.08); font-family: var(--serif); font-size:12.5px; font-weight:600; color:var(--sub); letter-spacing:.005em; white-space:nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .15s ease, color .2s ease; }
+.intro-gift:active{ transform:translateX(-50%) scale(.96); color:var(--ink); }
+.intro-gift .ig-ic{ width:14px; height:14px; flex:none; display:block; color:#B08A58; }
+.diy-gift{ position:absolute; top:10px; right:10px; z-index:3; display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 13px; border-radius:999px; background: rgba(255,255,255,.84); border:1px solid rgba(232,222,206,.95); box-shadow:0 4px 12px rgba(98,80,60,.08); font-family: var(--serif); font-size:12.5px; font-weight:600; color:var(--sub); white-space:nowrap; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .15s ease, color .2s ease; }
+.diy-gift:active{ transform: scale(.96); color:var(--ink); }
+.diy-gift .dg-ic{ width:13px; height:13px; flex:none; display:block; color:#B08A58; }
+.gift-link-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; align-self:center; min-height:44px; padding:0 14px; border-radius:999px; font-family: var(--serif); font-size:13.5px; font-weight:500; color: var(--sub); text-decoration:underline; text-decoration-color: rgba(111,103,94,.35); text-underline-offset:3px; }
+.gift-link-btn:active{ color: var(--ink); }
+.gift-link-btn .gl-ic{ width:14px; height:14px; flex:none; display:block; color:#B08A58; }
+
+.btn.keep{ width:100%; min-height:56px; padding:0 16px; border-radius:20px; background: linear-gradient(180deg, #FFFDF7 0%, #FFF4E0 100%); color:#4A3A26; border:1.5px solid #EAD5B2; box-shadow: 0 10px 22px rgba(160,118,60,.14), inset 0 1px 0 rgba(255,255,255,.9); font-family: var(--serif); font-size:15.5px; font-weight:600; letter-spacing:-.005em; gap:8px; }
+.btn.keep:active{ transform: scale(.98); }
+.btn.keep .kf-ic{ flex:none; width:18px; height:18px; display:block; color:#A9824E; }
+.btn.keep .kf-price{ font-family: var(--sans); font-size:12px; font-weight:700; color:#8A6D43; letter-spacing:.01em; }
+.cta-wrap{ display:flex; flex-direction:column; gap:10px; }
+.cta-wrap .btn.keep{ margin-top:2px; }
+
+.gift-cheer{ width:100%; margin-top:14px; padding:12px 16px 13px; border-radius:20px; background: linear-gradient(165deg, #FFF9EE 0%, #FCEFDC 100%); border:1px solid #EFDDBF; box-shadow:0 6px 18px rgba(150,110,60,.09); text-align:left; opacity:0; }
+.morning-show .gift-cheer{ animation: fadeUp 1.3s 2.35s cubic-bezier(.2,.7,.3,1) both; }
+.gc-head{ display:flex; align-items:center; gap:6px; font-family: var(--serif); font-size:12px; font-weight:600; letter-spacing:.01em; color:#96744A; margin-bottom:5px; word-break:keep-all; }
+.gc-ic{ width:14px; height:14px; flex:none; display:block; color:#C79A5D; }
+.gc-text{ margin:0; font-family: var(--serif); font-size:15.5px; line-height:1.6; color: var(--ink); word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.005em; }
+
+/* 바텀 시트 (선물하기 · 곧 App Store) */
+.wg-backdrop{ position:fixed; inset:0; z-index:240; background: rgba(46,42,38,.36); display:flex; align-items:flex-end; justify-content:center; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.wg-sheet{ width:100%; max-width:480px; max-height: 90dvh; background: linear-gradient(180deg, #FFFEFA 0%, #FAF9F6 100%); border-radius:28px 28px 0 0; box-shadow: 0 -12px 40px rgba(60,45,30,.2); display:flex; flex-direction:column; overflow:hidden; padding-bottom: env(safe-area-inset-bottom, 0px); animation: wgSheetUp .34s cubic-bezier(.25,.8,.3,1); }
+@keyframes wgSheetUp{ from{ transform: translateY(26px); opacity:.4 } to{ transform:none; opacity:1 } }
+.wg-head{ flex:none; display:flex; align-items:center; justify-content:space-between; padding: 14px 12px 6px 22px; gap:8px; }
+.wg-title{ font-family: var(--serif); font-weight:600; font-size:20px; color: var(--ink); letter-spacing:.005em; word-break:keep-all; }
+.wg-close{ flex:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; color: var(--sub); background: rgba(255,255,255,.7); border:1px solid rgba(236,230,220,.9); }
+.wg-close svg{ width:18px; height:18px; display:block; }
+.wg-body{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding: 2px 20px 20px; display:flex; flex-direction:column; gap:12px; }
+
+.gs-identity{ text-align:center; display:flex; flex-direction:column; gap:3px; padding: 0 2px; }
+.gs-quote{ font-family: var(--serif); font-size:14px; color:#8A7761; letter-spacing:.01em; word-break:keep-all; }
+.gs-pledge{ font-family: var(--serif); font-size:18px; font-weight:600; color: var(--ink); letter-spacing:-.005em; word-break:keep-all; }
+.gs-preview{ display:flex; align-items:center; gap:12px; padding:10px 14px 10px 12px; border-radius:22px; background: linear-gradient(160deg, #F8F2E7 0%, #F0F3EC 55%, #E9F0F4 100%); border:1px solid rgba(232,222,206,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.gs-doll{ flex:none; width:62px; height:77px; filter: drop-shadow(0 4px 5px rgba(100,78,55,.16)); }
+.gs-doll svg{ width:100%; height:100%; display:block; }
+.gs-preview-text{ min-width:0; display:flex; flex-direction:column; gap:2px; text-align:left; }
+.gs-name{ font-family: var(--serif); font-size:15.5px; font-weight:600; color: var(--ink); overflow-wrap:anywhere; }
+.gs-sub{ font-size:12px; color: var(--sub); line-height:1.5; word-break:keep-all; }
+.gs-field{ display:flex; flex-direction:column; gap:6px; }
+.gs-label{ font-size:12.5px; font-weight:600; color: var(--sub); letter-spacing:.01em; padding: 0 2px; }
+.gs-input{ width:100%; min-height:48px; padding:10px 14px; border-radius:16px; border:1.5px solid var(--line); background:#FFFFFF; font-family: var(--serif); font-size:16px; font-weight:500; color: var(--ink); outline:none; box-shadow: 0 2px 8px rgba(98,80,60,.05); -webkit-appearance:none; appearance:none; transition: border-color .2s ease, box-shadow .25s ease; }
+.gs-input::placeholder{ font-family: var(--sans); font-weight:400; font-size:14px; color:#9A9187; letter-spacing:-.01em; }
+.gs-input:focus{ border-color:#C9D8C6; box-shadow: 0 0 0 2px rgba(201,216,198,.55), 0 2px 8px rgba(98,80,60,.05); }
+.gs-actions{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
+.gs-ic{ width:18px; height:18px; flex:none; display:block; }
+.gs-privacy{ display:flex; align-items:flex-start; justify-content:center; gap:6px; font-size:12px; line-height:1.55; color: var(--sub); word-break:keep-all; text-align:left; padding: 0 2px; }
+.gs-privacy svg{ flex:none; width:14px; height:14px; margin-top:2px; color:#8FA98D; display:block; }
+
+.ks-body{ align-items:center; text-align:center; gap:14px; }
+.ks-hero{ display:flex; flex-direction:column; align-items:center; gap:6px; padding: 2px 4px 0; }
+.ks-hero svg{ width:30px; height:30px; display:block; color:#A9824E; margin-bottom:2px; }
+.ks-title{ font-family: var(--serif); font-size:20px; font-weight:600; color: var(--ink); letter-spacing:-.005em; word-break:keep-all; }
+.ks-desc{ font-size:14px; line-height:1.65; color: var(--sub); word-break:keep-all; }
+.ks-list{ list-style:none; margin:0; padding:4px 14px; background:#FFFFFF; border-radius:18px; border:1px solid rgba(236,230,220,.9); box-shadow: var(--shadow-soft); width:100%; text-align:left; }
+.ks-list li{ position:relative; padding:10px 0 10px 16px; font-size:13.5px; color: var(--ink); border-bottom:1px solid #F1ECE3; word-break:keep-all; }
+.ks-list li:last-child{ border-bottom:0; }
+.ks-list li::before{ content:''; position:absolute; left:2px; top:18px; width:6px; height:6px; border-radius:50%; background:#D8B67F; }
+.ks-foot{ font-size:12px; color: var(--faint); text-align:center; word-break:keep-all; }
+
+/* 선물 도착 카드 (받는 사람) */
+.gift-arrive{ position:fixed; inset:0; z-index:340; display:flex; overflow-y:auto; -webkit-overflow-scrolling:touch; padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 22px); background: radial-gradient(120% 70% at 50% 0%, #FFFEFA 0%, #FAF7F0 50%, #F4EADC 100%); animation: originIn .6s cubic-bezier(.2,.7,.3,1) both; }
+.ga-card{ width:100%; max-width:420px; margin:auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.ga-kicker{ display:inline-flex; align-items:center; gap:7px; font-family: var(--serif); font-size:12px; font-weight:600; letter-spacing:.16em; color:#96744A; }
+.ga-kicker svg{ width:14px; height:14px; display:block; color:#C79A5D; }
+.ga-title{ margin-top:8px; font-family: var(--serif); font-weight:600; font-size:22px; line-height:1.5; color: var(--ink); letter-spacing:-.005em; word-break:keep-all; }
+.ga-gift{ width:100%; margin-top:16px; padding:16px 18px; border-radius:28px; background: linear-gradient(170deg, #FFFBF3 0%, #FBF3E6 52%, #F3EEE3 100%); border:1px solid #EFE2CD; box-shadow: 0 18px 40px rgba(120,92,56,.13), inset 0 1px 0 rgba(255,255,255,.9); display:flex; flex-direction:column; align-items:center; position:relative; overflow:hidden; }
+.ga-gift::before{ content:''; position:absolute; left:50%; top:70px; width:200px; height:200px; transform: translate(-50%,-50%); border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); pointer-events:none; }
+.ga-doll{ position:relative; width:132px; height:165px; filter: drop-shadow(0 10px 12px rgba(100,78,55,.16)); animation: gaDoll 1s cubic-bezier(.3,1.3,.5,1) .2s both; }
+.ga-doll svg{ width:100%; height:100%; display:block; }
+@keyframes gaDoll{ 0%{ opacity:0; transform: translateY(16px) scale(.9) } 100%{ opacity:1; transform:none } }
+.ga-name{ position:relative; margin-top:4px; font-family: var(--serif); font-size:16px; font-weight:600; color: var(--sub); letter-spacing:.01em; }
+.ga-rule{ position:relative; display:flex; align-items:center; gap:8px; margin: 9px 0 7px; color:#C9B48F; }
+.ga-rule i{ display:block; width:26px; height:1px; background: linear-gradient(to right, rgba(190,160,110,0), rgba(190,160,110,.6)); }
+.ga-rule i:last-child{ transform: scaleX(-1); }
+.ga-rule svg{ width:12px; height:12px; display:block; }
+.ga-cheer-label{ position:relative; font-family: var(--serif); font-size:11.5px; font-weight:600; letter-spacing:.04em; color:#96744A; }
+.ga-cheer{ position:relative; margin: 5px 0 0; font-family: var(--serif); font-size:17px; font-weight:600; line-height:1.6; color: var(--ink); word-break:keep-all; overflow-wrap:anywhere; }
+.ga-privacy{ margin-top:14px; display:flex; align-items:flex-start; justify-content:center; gap:6px; font-size:12.5px; line-height:1.55; color: var(--sub); word-break:keep-all; text-align:left; }
+.ga-privacy svg{ flex:none; width:14px; height:14px; margin-top:2px; color:#8FA98D; display:block; }
+.ga-actions{ width:100%; margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.ga-try{ width:100%; min-height:56px; font-size:15.5px; padding: 0 14px; }
+.ga-dismiss{ min-height:44px; padding: 0 16px; font-size:13.5px; color: var(--sub); text-decoration:underline; text-decoration-color: rgba(111,103,94,.35); text-underline-offset:3px; }
+
+.wg-toast{ position:fixed; left:50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); transform: translateX(-50%) translateY(8px); z-index:360; max-width: min(340px, calc(100vw - 40px)); width: max-content; padding:12px 18px; border-radius:18px; background: rgba(46,42,38,.94); color:#FFFDF8; font-size:13.5px; line-height:1.5; text-align:center; box-shadow: 0 12px 30px rgba(40,30,20,.25); opacity:0; visibility:hidden; transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s; pointer-events:none; word-break:keep-all; }
+.wg-toast.show{ opacity:1; visibility:visible; transform: translateX(-50%) translateY(0); transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+
+/* English (iOS lang-en) 다듬기 */
+.lang-en .ga-title{ font-size:19px; letter-spacing:0; }
+.lang-en .ga-cheer{ font-size:16px; }
+.lang-en .ga-kicker{ letter-spacing:.1em; }
+.lang-en .gs-pledge{ font-size:16px; }
+.lang-en .gs-quote{ font-size:13px; }
+.lang-en .wg-title{ font-size:18px; }
+.lang-en .gs-input{ font-family: var(--sans); font-weight:500; }
+.lang-en .gs-input::placeholder{ font-size:13.5px; }
+.lang-en .btn.keep{ font-size:14px; }
+.lang-en .ks-title{ font-size:18.5px; }
 </style>
 </head>
 <body>
@@ -388,6 +491,7 @@ h1,h2,p{ margin:0; }
       </span>
       <span class="intro-hint"><span class="hint-dot" aria-hidden="true"></span>탭하여 시작하기</span>
     </button>
+    <button class="intro-gift" id="introGift" type="button"><svg class="ig-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6h15v9.2a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V9.6ZM3.5 6.3h17v3.3h-17zM12 6.3v14.2M12 6.3c-1.1-2.9-4.8-3.1-4.8-1 0 1.5 2.4 1 4.8 1Zm0 0c1.1-2.9 4.8-3.1 4.8-1 0 1.5-2.4 1-4.8 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gift.btnLong">친구에게 인형 선물하기</span></button>
     <button class="origin-link" id="originOpen" type="button">인형의 유래 보기</button>
   </section>
 
@@ -433,6 +537,7 @@ h1,h2,p{ margin:0; }
       </header>
       <div class="preview-card">
         <div class="preview-glow" aria-hidden="true"></div>
+        <button class="diy-gift" id="btnGiftDiy" type="button" aria-label="친구에게 인형 선물하기" data-i18n-aria="gift.btnLong"><svg class="dg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6h15v9.2a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V9.6ZM3.5 6.3h17v3.3h-17zM12 6.3v14.2M12 6.3c-1.1-2.9-4.8-3.1-4.8-1 0 1.5 2.4 1 4.8 1Zm0 0c1.1-2.9 4.8-3.1 4.8-1 0 1.5-2.4 1-4.8 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gift.short">선물</span></button>
         <div class="doll-stage" id="dollStage" aria-label="만드는 중인 인형 미리보기" role="img"></div>
         <div class="doll-shadow" aria-hidden="true"></div>
       </div>
@@ -522,6 +627,10 @@ h1,h2,p{ margin:0; }
         <div class="dn-head"><svg class="dn-ic" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.6"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="dn-who"><span id="dollNoteName">걱정인형</span>의 한마디</span></div>
         <p class="dn-text" id="dollNoteText"></p>
       </div>
+      <div class="gift-cheer" id="giftCheerCard" hidden>
+        <div class="gc-head"><svg class="gc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6h15v9.2a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V9.6ZM3.5 6.3h17v3.3h-17zM12 6.3v14.2M12 6.3c-1.1-2.9-4.8-3.1-4.8-1 0 1.5 2.4 1 4.8 1Zm0 0c1.1-2.9 4.8-3.1 4.8-1 0 1.5-2.4 1-4.8 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="giftCheerHead"></span></div>
+        <p class="gc-text" id="giftCheerLine"></p>
+      </div>
       <div class="morning-ctrl">
         <div class="night-count" id="nightCount" hidden>
           <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.5"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
@@ -539,7 +648,9 @@ h1,h2,p{ margin:0; }
           </div>
         </div>
         <div class="cta-wrap">
+          <button class="btn keep" id="btnKeepForever" type="button"><svg class="kf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.4h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.2c1.5 1.2 2.1 2.2 2.1 3.4a2.1 2.1 0 0 1-4.2 0c0-1.2.6-2.2 2.1-3.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n-html="morning.keep">이 인형 내 폰에 영원히 보관하기 <span class="kf-price">(₩3,300)</span></span></button>
           <button class="btn primary wide" id="btnNewWorry" type="button">새 걱정 맡기기</button>
+          <button class="gift-link-btn" id="btnGiftMorning" type="button"><svg class="gl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6h15v9.2a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V9.6ZM3.5 6.3h17v3.3h-17zM12 6.3v14.2M12 6.3c-1.1-2.9-4.8-3.1-4.8-1 0 1.5 2.4 1 4.8 1Zm0 0c1.1-2.9 4.8-3.1 4.8-1 0 1.5-2.4 1-4.8 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gift.btnLong">친구에게 인형 선물하기</span></button>
         </div>
       </div>
     </div>
@@ -561,6 +672,87 @@ h1,h2,p{ margin:0; }
   </button>
 
 </div>
+
+<!-- 🎁 선물 도착 카드 (받는 사람이 #gift=... 링크로 열었을 때) -->
+<div class="gift-arrive" id="giftArrive" role="dialog" aria-modal="true" aria-labelledby="giftArriveTitle" hidden>
+  <div class="ga-card">
+    <span class="ga-kicker"><svg class="ga-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6h15v9.2a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V9.6ZM3.5 6.3h17v3.3h-17zM12 6.3v14.2M12 6.3c-1.1-2.9-4.8-3.1-4.8-1 0 1.5 2.4 1 4.8 1Zm0 0c1.1-2.9 4.8-3.1 4.8-1 0 1.5-2.4 1-4.8 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gift.arriveKicker">걱정인형 선물이 도착했어요</span></span>
+    <h1 class="ga-title" id="giftArriveTitle">누군가 당신에게 따뜻한 걱정인형을 보냈어요</h1>
+    <div class="ga-gift">
+      <div class="ga-doll" id="gaDoll" role="img" aria-label="선물받은 걱정인형"></div>
+      <div class="ga-name" id="gaName" hidden></div>
+      <div class="ga-rule" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M13 3 C18 7 18 14 13 21 C11 17 8 11 9 7 C10 4 11 3 13 3Z" fill="#FFFDF8" stroke="#D8CBB8" stroke-width="1.3"/><path d="M12.6 21 C12.4 16 12.6 11 13.2 6" stroke="#C9B9A3" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><i></i></div>
+      <div class="ga-cheer-label" id="gaCheerLabel">따뜻한 한마디</div>
+      <p class="ga-cheer" id="gaCheer"></p>
+    </div>
+    <p class="ga-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor"/></svg><span data-i18n="gift.arrivePrivacy">고민 내용은 전달되지 않았어요. 인형만 따뜻하게 도착했어요.</span></p>
+    <div class="ga-actions">
+      <button class="btn primary ga-try" id="giftTryBtn" type="button" data-i18n="gift.tryBtn">이 인형으로 내 걱정 맡겨보기 (무료 체험)</button>
+      <button class="ga-dismiss" id="giftDismissBtn" type="button" data-i18n="gift.dismiss">그냥 구경할게요</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎁 친구에게 인형 선물하기 시트 -->
+<div class="wg-backdrop" id="giftSheetBackdrop" hidden>
+  <div class="wg-sheet" id="giftSheet" role="dialog" aria-modal="true" aria-labelledby="giftSheetTitle">
+    <div class="wg-head">
+      <h2 class="wg-title" id="giftSheetTitle" data-i18n="gift.sheetTitle">친구에게 인형 선물하기</h2>
+      <button class="wg-close" id="giftSheetClose" type="button" aria-label="닫기" data-i18n-aria="gift.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="wg-body">
+      <div class="gs-identity">
+        <p class="gs-quote" data-i18n="gift.quote">“고민은 철저히 비밀, 선물은 따뜻하게.”</p>
+        <p class="gs-pledge" data-i18n="gift.pledge">친구에게는 따뜻한 인형만 보낼게.</p>
+      </div>
+      <div class="gs-preview">
+        <div class="gs-doll" id="gsDoll" role="img" aria-label="선물할 인형 미리보기" data-i18n-aria="gift.previewAria"></div>
+        <div class="gs-preview-text">
+          <span class="gs-name" id="gsName">나의 걱정인형</span>
+          <span class="gs-sub" data-i18n="gift.previewNote">인형의 모습과 이름만 담겨요 · 고민은 담기지 않아요</span>
+        </div>
+      </div>
+      <label class="gs-field">
+        <span class="gs-label" data-i18n="gift.fromLabel">보내는 분 (선택)</span>
+        <input class="gs-input" id="giftFrom" type="text" maxlength="12" autocomplete="off" enterkeyhint="next" placeholder="예: 민지" aria-label="보내는 분 이름 (선택)" data-i18n-ph="gift.fromPh" data-i18n-aria="gift.fromAria">
+      </label>
+      <label class="gs-field">
+        <span class="gs-label" data-i18n="gift.cheerLabel">응원 한 줄 (선택)</span>
+        <input class="gs-input" id="giftCheer" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="오늘도 잘 자, 늘 응원해" aria-label="응원 한 줄 (선택)" data-i18n-ph="gift.cheerPh" data-i18n-aria="gift.cheerAria">
+      </label>
+      <div class="gs-actions">
+        <button class="btn primary wide" id="giftSendBtn" type="button"><svg class="gs-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13.5v4.2A1.8 1.8 0 0 0 6.8 19.5h10.4a1.8 1.8 0 0 0 1.8-1.8v-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gift.sendBtn">선물 링크 보내기</span></button>
+        <button class="btn soft wide" id="giftCopyBtn" type="button"><svg class="gs-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 8.5V6.8a2 2 0 0 0-2-2H6.2a2 2 0 0 0-2 2V15a2 2 0 0 0 2 2h2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-i18n="gift.copyBtn">링크 복사하기</span></button>
+      </div>
+      <p class="gs-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor"/></svg><span data-i18n="gift.privacy">적으신 고민은 절대 담기지 않아요. 인형의 모습·이름·응원 한 줄만 전해져요.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- 아침: 이 인형 내 폰에 영원히 보관하기 — 곧 App Store 안내 시트 -->
+<div class="wg-backdrop" id="keepBackdrop" hidden>
+  <div class="wg-sheet" id="keepSheet" role="dialog" aria-modal="true" aria-labelledby="keepTitle">
+    <div class="wg-head">
+      <h2 class="wg-title" id="keepTitle" data-i18n="keep.sheetTitle">영원히 보관하기</h2>
+      <button class="wg-close" id="keepClose" type="button" aria-label="닫기" data-i18n-aria="gift.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="wg-body ks-body">
+      <div class="ks-hero">
+        <svg class="kf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.4h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.2c1.5 1.2 2.1 2.2 2.1 3.4a2.1 2.1 0 0 1-4.2 0c0-1.2.6-2.2 2.1-3.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <h3 class="ks-title" data-i18n="keep.title">곧 App Store에서 만나요</h3>
+        <p class="ks-desc" data-i18n="keep.body">이 인형을 내 폰에 영원히 간직하는 건, 곧 출시되는 걱정인형 iPhone 앱에서 할 수 있어요.</p>
+      </div>
+      <ul class="ks-list">
+        <li data-i18n="keep.p1">지금 만든 인형과 기록, 그대로 간직해요</li>
+        <li data-i18n="keep.p2">한 번 결제 ₩3,300 · 구독 아님</li>
+      </ul>
+      <p class="ks-foot" data-i18n="keep.foot">지금은 이 브라우저에 소중히 모셔 둘게요.</p>
+      <button class="btn primary wide" id="keepOk" type="button" data-i18n="keep.ok">알겠어요</button>
+    </div>
+  </div>
+</div>
+
+<div class="wg-toast" id="wgToast" role="status" aria-live="polite"></div>
 
 <audio id="sfx-sharak" src="sharak.mp3" preload="auto"></audio>
 <audio id="sfx-sigh" src="sigh.mp3" preload="auto"></audio>
@@ -2014,11 +2206,342 @@ function initMorning(){
   $('#recordWrap').classList.remove('open');
   disarmClear();
   paintMorningText();
+  paintGiftCheer();
   renderRecords();
   void sec.offsetWidth;
   sec.classList.add('morning-show');
   chime('morning');
 }
+
+
+/* ───────────────────────── 🎁 선물하기 · 선물 받기 (고민 0% 전송) ───────────────────────── */
+/*  고민 원문(worryText · wd_record_*)은 선물 데이터에 절대 들어가지 않는다.
+    선물 링크에는 '인형 외형(PART_ORDER 값) · 인형 이름 · 보내는 분 · 응원 한 줄'만 담긴다. */
+const GIFT_KEY = 'wd_gift';
+const GIFT_DEFAULT_CHEER = '오늘 하루도 참 수고했어. 좋은 꿈 꿔.';
+const GIFT_WEB_BASE = 'https://jellyfish1004.github.io/worry-doll/';
+/* App Store에 올라가면 이 주소만 채우면 아침 버튼이 곧바로 App Store로 연결된다. */
+const KEEP_FOREVER_URL = '';
+let giftSheetOpen = false;
+let keepSheetOpen = false;
+let giftSheetOpener = null;
+let incomingGift = null;
+let lastGiftUrl = '';
+let wgToastTimer = null;
+
+function gt(key, koText, vars){
+  try{
+    if(typeof window.__wdT === 'function'){
+      const s = window.__wdT(key, vars);
+      if(s != null && s !== key) return s;
+    }
+  }catch(e){}
+  let out = koText;
+  if(vars) out = out.replace(/\{(\w+)\}/g, function(m, k){ return vars[k] != null ? vars[k] : m; });
+  return out;
+}
+function giftCleanText(s, n){
+  if(typeof s !== 'string') return '';
+  return s.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+}
+function b64uFromUtf8(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for(let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function utf8FromB64u(tok){
+  let s = String(tok).replace(/-/g, '+').replace(/_/g, '/');
+  while(s.length % 4) s += '=';
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* 화이트리스트 payload — 고민 값은 아예 읽지 않는다 */
+function buildGiftPayload(fromName, cheerLine){
+  const d = {};
+  for(const k of PART_ORDER) d[k] = config[k];
+  const p = { v: 1, d: d };
+  const n = giftCleanText(getDollName(), 12);
+  const f = giftCleanText(fromName, 12);
+  const c = giftCleanText(cheerLine, 40);
+  if(n) p.n = n;
+  if(f) p.f = f;
+  if(c) p.c = c;
+  return p;
+}
+function encodeGift(payload){ return b64uFromUtf8(JSON.stringify(payload)); }
+function decodeGiftToken(tok){
+  if(typeof tok !== 'string' || !tok || tok.length > 2400) return null;
+  if(!/^[A-Za-z0-9_-]+$/.test(tok)) return null;
+  let raw = null;
+  try{ raw = JSON.parse(utf8FromB64u(tok)); }catch(e){ return null; }
+  if(!raw || typeof raw !== 'object' || raw.v !== 1) return null;
+  return {
+    v: 1,
+    d: normalizeDollConfig(raw.d),
+    n: giftCleanText(raw.n, 12),
+    f: giftCleanText(raw.f, 12),
+    c: giftCleanText(raw.c, 40)
+  };
+}
+function giftBaseUrl(){
+  try{
+    if(location.protocol === 'http:' || location.protocol === 'https:') return location.origin + location.pathname;
+  }catch(e){}
+  return GIFT_WEB_BASE;
+}
+function buildGiftUrl(payload){ return giftBaseUrl() + '#gift=' + encodeGift(payload); }
+function giftFromHash(hash){
+  const h = String(hash == null ? location.hash : hash || '');
+  const m = /^#gift=([A-Za-z0-9_-]+)$/.exec(h);
+  if(!m) return null;
+  return decodeGiftToken(m[1]);
+}
+function giftCheerOf(g){ return (g && g.c) ? g.c : gt('gift.defaultCheer', GIFT_DEFAULT_CHEER); }
+
+function wgToast(msg){
+  const el = $('#wgToast'); if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if(wgToastTimer) clearTimeout(wgToastTimer);
+  wgToastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+}
+
+/* ── 선물하기 시트 ── */
+function openGiftSheet(){
+  const bd = $('#giftSheetBackdrop'); if(!bd || giftSheetOpen) return;
+  const gsDoll = $('#gsDoll');
+  if(gsDoll) gsDoll.innerHTML = dollSVG(config);
+  const nm = getDollName();
+  const nameEl = $('#gsName');
+  if(nameEl) nameEl.textContent = nm || gt('gift.dollUnnamed', '나의 걱정인형');
+  const fromEl = $('#giftFrom'), cheerEl = $('#giftCheer');
+  if(fromEl) fromEl.value = '';
+  if(cheerEl) cheerEl.value = '';
+  giftSheetOpener = document.activeElement;
+  bd.hidden = false;
+  giftSheetOpen = true;
+  chime('tick');
+  const c = $('#giftSheetClose'); if(c){ try{ c.focus({ preventScroll: true }); }catch(e){} }
+}
+function closeGiftSheet(){
+  const bd = $('#giftSheetBackdrop'); if(!bd || !giftSheetOpen) return;
+  bd.hidden = true;
+  giftSheetOpen = false;
+  chime('tick');
+  if(giftSheetOpener && giftSheetOpener.focus){ try{ giftSheetOpener.focus({ preventScroll: true }); }catch(e){} }
+  giftSheetOpener = null;
+}
+function giftUrlFromSheet(){
+  const fromEl = $('#giftFrom'), cheerEl = $('#giftCheer');
+  return buildGiftUrl(buildGiftPayload(fromEl ? fromEl.value : '', cheerEl ? cheerEl.value : ''));
+}
+function copyGiftUrl(url){
+  url = url || lastGiftUrl;
+  if(!url) return;
+  const okMsg = gt('gift.copied', '선물 링크를 복사했어요. 카톡에 붙여넣어 보내 보세요.');
+  const failMsg = gt('gift.copyFail', '복사가 잘 안 됐어요. 링크를 길게 눌러 복사해 주세요.');
+  function legacyCopy(){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, url.length);
+      const done = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      wgToast(done ? okMsg : failMsg);
+    }catch(e){ wgToast(failMsg); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{
+      navigator.clipboard.writeText(url).then(function(){ wgToast(okMsg); }, legacyCopy);
+      return;
+    }catch(e){}
+  }
+  legacyCopy();
+}
+function doGiftShare(){
+  const url = giftUrlFromSheet();      // ← 담기는 건 화이트리스트 payload 뿐
+  lastGiftUrl = url;
+  /* (확장 지점) 카카오톡 JavaScript SDK를 쓰게 되면 여기서 Kakao.Share.sendDefault({...}) 로 분기하면 된다. */
+  const title = gt('gift.shareTitle', '걱정인형 선물');
+  const text = gt('gift.shareText', '친구에게는 따뜻한 인형만 보낼게.');
+  if(navigator.share){
+    try{
+      const pr = navigator.share({ title: title, text: text, url: url });
+      if(pr && pr.catch){
+        pr.catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyGiftUrl(url);
+        });
+      }
+      return;
+    }catch(e){}
+  }
+  copyGiftUrl(url);
+}
+
+/* ── 선물 도착 카드 (받는 사람) ── */
+function paintGiftArrival(){
+  const g = incomingGift; if(!g) return;
+  const from = g.f;
+  const tEl = $('#giftArriveTitle');
+  if(tEl) tEl.textContent = from
+    ? gt('gift.arriveFrom', '{from}님이 당신에게 따뜻한 걱정인형을 보냈어요', { from: from })
+    : gt('gift.arriveSome', '누군가 당신에게 따뜻한 걱정인형을 보냈어요');
+  const doll = $('#gaDoll');
+  if(doll){
+    doll.innerHTML = dollSVG(g.d);
+    doll.setAttribute('aria-label', gt('gift.dollAlt', '선물받은 걱정인형'));
+  }
+  const nm = $('#gaName');
+  if(nm){ nm.textContent = g.n ? ('‘' + g.n + '’') : ''; nm.hidden = !g.n; }
+  const cl = $('#gaCheerLabel');
+  if(cl) cl.textContent = from
+    ? gt('gift.cheerFrom', '{from}님이 남긴 한마디', { from: from })
+    : gt('gift.cheerPlain', '따뜻한 한마디');
+  const ch = $('#gaCheer');
+  if(ch) ch.textContent = '“' + giftCheerOf(g) + '”';
+}
+function showGiftArrival(g){
+  const ov = $('#giftArrive'); if(!ov || !g) return;
+  incomingGift = g;
+  paintGiftArrival();
+  ov.hidden = false;
+  chime('sharak');
+}
+function hideGiftArrival(){
+  const ov = $('#giftArrive'); if(!ov) return;
+  ov.hidden = true;
+}
+/* 무료 체험: 선물받은 인형을 내 것으로 두고 바로 수면 의식을 시작한다 */
+function claimGift(){
+  const g = incomingGift; if(!g) return;
+  const cfg = normalizeDollConfig(g.d);
+  for(const k of PART_ORDER){ config[k] = cfg[k]; saveKey(k, cfg[k]); }
+  try{
+    if(g.n) localStorage.setItem(NAME_KEY, g.n); else localStorage.removeItem(NAME_KEY);
+  }catch(e){}
+  const nameInp = $('#dollName'); if(nameInp) nameInp.value = g.n || '';
+  gender = 'free';
+  try{ localStorage.setItem(GENDER_KEY, gender); }catch(e){}
+  markGenderApplied('free');
+  paintGender();
+  try{
+    localStorage.setItem(GIFT_KEY, JSON.stringify({ f: g.f, c: g.c, n: g.n, sig: configSig(), at: Date.now() }));
+  }catch(e){}
+  try{ if(history && history.replaceState) history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  incomingGift = null;
+  hideGiftArrival();
+  const card = $('#originCard'); if(card){ card.hidden = true; card.classList.remove('closing'); }
+  worryText = '';
+  worryInput.value = ''; updateCharCount(); worryHint.classList.remove('show');
+  renderPreview(false);
+  paintPreset();
+  chime('tick');
+  startBgm();
+  showScreen('ritual');
+}
+function getGiftRecord(){
+  try{
+    const o = JSON.parse(localStorage.getItem(GIFT_KEY) || 'null');
+    if(!o || typeof o !== 'object') return null;
+    return o;
+  }catch(e){ return null; }
+}
+function activeGift(){
+  const g = getGiftRecord(); if(!g) return null;
+  if(g.sig !== configSig()) return null;
+  return g;
+}
+function paintGiftCheer(){
+  const card = $('#giftCheerCard'); if(!card) return;
+  const g = activeGift();
+  if(!g){ card.hidden = true; return; }
+  const from = giftCleanText(g.f, 12);
+  const head = $('#giftCheerHead');
+  if(head) head.textContent = from
+    ? gt('gift.morningHeadFrom', '{from}님이 보낸 인형이 오늘 밤도 지켜 줬어요', { from: from })
+    : gt('gift.morningHeadPlain', '선물받은 인형이 오늘 밤도 지켜 줬어요');
+  const line = $('#giftCheerLine');
+  if(line) line.textContent = '“' + (g.c ? g.c : gt('gift.defaultCheer', GIFT_DEFAULT_CHEER)) + '”';
+  card.hidden = false;
+}
+
+/* ── 아침: 이 인형 내 폰에 영원히 보관하기 ── */
+function openKeepSheet(){
+  const bd = $('#keepBackdrop'); if(!bd || keepSheetOpen) return;
+  bd.hidden = false; keepSheetOpen = true;
+  const c = $('#keepClose'); if(c){ try{ c.focus({ preventScroll: true }); }catch(e){} }
+}
+function closeKeepSheet(){
+  const bd = $('#keepBackdrop'); if(!bd || !keepSheetOpen) return;
+  bd.hidden = true; keepSheetOpen = false;
+  chime('tick');
+}
+function onKeepForever(){
+  chime('tick');
+  if(KEEP_FOREVER_URL){
+    try{ window.location.href = KEEP_FOREVER_URL; return; }catch(e){}
+  }
+  openKeepSheet();
+}
+
+function bindGiftUi(){
+  ['btnGiftDiy', 'btnGiftMorning', 'introGift'].forEach(function(id){
+    const b = document.getElementById(id);
+    if(b && !b.getAttribute('data-gift-bound')){
+      b.setAttribute('data-gift-bound', '1');
+      b.addEventListener('click', function(e){ if(e && e.stopPropagation) e.stopPropagation(); openGiftSheet(); });
+    }
+  });
+  const gsClose = $('#giftSheetClose'); if(gsClose) gsClose.addEventListener('click', closeGiftSheet);
+  const gsBd = $('#giftSheetBackdrop');
+  if(gsBd) gsBd.addEventListener('click', function(e){ if(e.target === gsBd) closeGiftSheet(); });
+  const send = $('#giftSendBtn'); if(send) send.addEventListener('click', doGiftShare);
+  const copy = $('#giftCopyBtn'); if(copy) copy.addEventListener('click', function(){
+    const url = giftUrlFromSheet(); lastGiftUrl = url; copyGiftUrl(url);
+  });
+  const tryB = $('#giftTryBtn'); if(tryB) tryB.addEventListener('click', claimGift);
+  const disB = $('#giftDismissBtn'); if(disB) disB.addEventListener('click', function(){ chime('tick'); hideGiftArrival(); });
+  const keepBtn = $('#btnKeepForever'); if(keepBtn) keepBtn.addEventListener('click', onKeepForever);
+  const kClose = $('#keepClose'); if(kClose) kClose.addEventListener('click', closeKeepSheet);
+  const kOk = $('#keepOk'); if(kOk) kOk.addEventListener('click', closeKeepSheet);
+  const kBd = $('#keepBackdrop');
+  if(kBd) kBd.addEventListener('click', function(e){ if(e.target === kBd) closeKeepSheet(); });
+  const fIn = $('#giftFrom'), cIn = $('#giftCheer');
+  if(fIn) fIn.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(cIn) cIn.focus(); } });
+  if(cIn) cIn.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); cIn.blur(); doGiftShare(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(keepSheetOpen) closeKeepSheet();
+      else if(giftSheetOpen) closeGiftSheet();
+    }
+  });
+  if(!bindGiftUi.hashBound){
+    bindGiftUi.hashBound = true;
+    window.addEventListener('hashchange', function(){
+      const g = giftFromHash();
+      if(g) showGiftArrival(g);
+    });
+  }
+}
+window.__wdGiftRepaint = function(){
+  if(incomingGift) paintGiftArrival();
+  if(giftSheetOpen){
+    const nameEl = $('#gsName');
+    const nm = getDollName();
+    if(nameEl) nameEl.textContent = nm || gt('gift.dollUnnamed', '나의 걱정인형');
+  }
+  paintGiftCheer();
+};
+bindGiftUi();
+setTimeout(function(){ const g0 = giftFromHash(); if(g0) showGiftArrival(g0); }, 0);
 
 /* ───────────────────────── boot ───────────────────────── */
 loadConfig();
@@ -2064,6 +2587,21 @@ window.__wd = {
   dollName: getDollName,
   dollSVG: function(over){ return dollSVG(Object.assign({}, config, over || {})); }
 };
+window.__wd.gift = {
+  buildPayload: buildGiftPayload,
+  encode: encodeGift,
+  decode: decodeGiftToken,
+  parseHash: giftFromHash,
+  base: giftBaseUrl,
+  url: function(fromName, cheerLine){ return buildGiftUrl(buildGiftPayload(fromName, cheerLine)); },
+  lastUrl: function(){ return lastGiftUrl; },
+  incoming: function(){ return incomingGift; },
+  active: activeGift,
+  openSheet: openGiftSheet,
+  sheetOpen: function(){ return giftSheetOpen; },
+  keepSheetOpen: function(){ return keepSheetOpen; }
+};
+
 })();
 </script>
 </body>
