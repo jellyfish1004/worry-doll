@@ -297,6 +297,40 @@ h1,h2,p{ margin:0; }
 .link-soft{ min-height:44px; padding: 0 14px; font-size: 13.5px; color: var(--sub); border-radius: 999px; }
 .link-soft.armed{ color: #B4715F; font-weight:600; }
 .cta-wrap{ width:100%; margin-top: 18px; }
+
+/* ── 이름 짓기 (DIY) ─────────────────────── */
+.name-field{ display:flex; align-items:center; gap:8px; margin-top: 10px; padding: 0 14px; min-height: 48px; background:#FFFFFF; border:1.5px solid var(--line); border-radius:16px; box-shadow: 0 2px 8px rgba(98,80,60,.05); flex:none; transition: border-color .2s ease, box-shadow .25s ease; }
+.name-field:focus-within{ border-color:#C9D8C6; box-shadow: 0 0 0 2px rgba(201,216,198,.55), 0 2px 8px rgba(98,80,60,.05); }
+.name-ic{ flex:none; width:12px; height:20px; display:block; opacity:.85; }
+.name-ic svg{ width:100%; height:100%; display:block; }
+.name-input{ flex:1; min-width:0; min-height:44px; border:0; outline:none; background:transparent; padding: 10px 0; font-family: var(--serif); font-size:15.5px; font-weight:500; color:var(--ink); letter-spacing:.005em; }
+.name-input::placeholder{ font-family: var(--sans); font-weight:400; font-size:13px; color:#9A9187; letter-spacing:-.01em; }
+
+/* ── 개인정보 보호 안내 (write) ───────────────── */
+.privacy-note{ margin-top: 10px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:12.5px; line-height:1.5; color:var(--sub); word-break:keep-all; }
+.privacy-note .pn-ic{ flex:none; width:14px; height:14px; color:#8FA98D; display:block; }
+
+/* ── 함께한 밤 카운터 ────────────────────────── */
+.night-count{ display:inline-flex; align-items:center; gap:7px; margin-bottom: 12px; padding: 7px 15px 7px 12px; border-radius:999px; background: rgba(255,255,255,.78); border:1px solid rgba(236,230,220,.9); box-shadow: 0 2px 8px rgba(98,80,60,.05); font-family: var(--serif); font-size:13px; font-weight:500; color:var(--sub); letter-spacing:.01em; }
+.night-count svg{ width:11px; height:18px; display:block; flex:none; opacity:.95; }
+
+/* ── 지난 밤의 기록: 이름 · 썸네일 · 상태 배지 ────── */
+.rec-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px; }
+.rec-date{ margin-bottom:0; }
+.rec-status{ display:inline-flex; align-items:center; gap:5px; min-height:44px; padding: 0 11px; border-radius:999px; font-size:12.5px; font-weight:600; letter-spacing:.005em; white-space:nowrap; border:1.5px solid transparent; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .15s ease; }
+.rec-status:active{ transform: scale(.95); }
+.rec-status .st-dot{ width:6px; height:6px; border-radius:50%; background: currentColor; opacity:.8; flex:none; }
+.rec-status .st-cyc{ width:11px; height:11px; opacity:.55; flex:none; }
+.rec-status.st-kept{ background:#F6F1E8; color:#665E55; border-color:#E7DECD; }
+.rec-status.st-light{ background:#EEF3EB; color:#4A6847; border-color:#D2E0CD; }
+.rec-status.st-gone{ background:#FAEFE3; color:#875637; border-color:#EFD7BF; }
+.rec-status.pop{ animation: stPop .32s cubic-bezier(.34,1.56,.64,1); }
+@keyframes stPop{ 0%{ transform: scale(.93) } 60%{ transform: scale(1.035) } 100%{ transform: scale(1) } }
+.rec-body{ display:flex; align-items:flex-start; gap:10px; }
+.rec-thumb{ flex:none; width:38px; height:46px; margin-top:1px; padding:3px; border-radius:12px; background: linear-gradient(160deg,#F6F0E6 0%,#EFF2EA 55%,#E8EFF3 100%); box-shadow: inset 0 0 0 1px rgba(236,230,220,.85); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.rec-thumb svg{ width:100%; height:100%; display:block; filter: drop-shadow(0 2px 2px rgba(100,78,55,.14)); }
+.rec-main{ flex:1; min-width:0; }
+.rec-name{ font-family:var(--serif); font-weight:600; font-size:13px; color:var(--sub); margin-bottom:1px; letter-spacing:.01em; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -343,6 +377,10 @@ h1,h2,p{ margin:0; }
         <textarea id="worryInput" rows="4" maxlength="200" placeholder="내일 발표가 잘 될지 걱정돼요" aria-label="당신의 고민"></textarea>
         <div class="write-meta"><span id="worryHint" class="worry-hint" role="status">먼저 걱정을 한 줄 적어 주세요</span><span class="char-count" id="charCount">0 / 200</span></div>
       </div>
+      <p class="privacy-note" id="privacyNote">
+        <svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5 V8 a3.5 3.5 0 0 1 7 0 v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor"/></svg>
+        <span>적으신 고민은 이 기기 안에만 안전하게 보관됩니다. (외부 전송 없음)</span>
+      </p>
       <div class="gender-pick">
         <div class="gender-label" id="genderLabel">어떤 인형으로 만들어 드릴까요?</div>
         <div class="gender-seg" id="genderSeg" role="radiogroup" aria-labelledby="genderLabel">
@@ -368,6 +406,10 @@ h1,h2,p{ margin:0; }
         <div class="preview-glow" aria-hidden="true"></div>
         <div class="doll-stage" id="dollStage" aria-label="만드는 중인 인형 미리보기" role="img"></div>
         <div class="doll-shadow" aria-hidden="true"></div>
+      </div>
+      <div class="name-field" id="nameField">
+        <span class="name-ic" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.6"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+        <input id="dollName" class="name-input" type="text" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="이 인형의 이름 (예: 밤톨이, 복슬이)" aria-label="이 인형의 이름 (선택사항)">
       </div>
       <div class="preset-row" id="presetRow" role="group" aria-label="인형 프리셋">
         <button class="preset-btn" type="button" data-preset="male" aria-pressed="false">남자</button>
@@ -446,6 +488,10 @@ h1,h2,p{ margin:0; }
       <p class="poem p1" id="poem1">밤사이, 인형이 당신의 걱정을<br>조용히 품어 두었어요.</p>
       <p class="poem p2" id="poem2">오늘은 조금 더 가볍게<br>시작하셔도 됩니다.</p>
       <div class="morning-ctrl">
+        <div class="night-count" id="nightCount" hidden>
+          <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.5"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          <span id="nightCountText">함께한 밤 1번째</span>
+        </div>
         <button class="record-toggle" id="recordToggle" type="button" aria-expanded="false" aria-controls="recordWrap">
           <span>지난 밤의 기록</span><span class="rec-count" id="recCount"></span><span class="chev" aria-hidden="true">▾</span>
         </button>
@@ -1156,6 +1202,20 @@ function getSwatch(partDef, val){
   return c ? (c.base || c) : '#EEE';
 }
 
+/* ── 인형 이름 (wd_doll_name) ── */
+const NAME_KEY = 'wd_doll_name';
+function getDollName(){
+  try{ return String(localStorage.getItem(NAME_KEY) || '').trim(); }catch(e){ return ''; }
+}
+function hasBatchim(s){
+  if(!s) return false;
+  const c = s.charCodeAt(s.length - 1);
+  if(c < 0xAC00 || c > 0xD7A3) return false;
+  return (c - 0xAC00) % 28 !== 0;
+}
+function dollSubject(n){ return n + (hasBatchim(n) ? '이' : '가'); }   // 이/가
+function dollObject(n){ return n + (hasBatchim(n) ? '을' : '를'); }    // 을/를
+
 /* ── 인형의 모습 선택 (write screen) ── */
 const GENDER_KEY = 'wd_gender';
 const GENDER_APPLIED_KEY = 'wd_gender_applied';
@@ -1429,6 +1489,22 @@ $('#btnRandom').addEventListener('click', randomizeDoll);
 $('#diyBack').addEventListener('click', function(){ chime('tick'); showScreen('write'); });
 $('#btnToRitual').addEventListener('click', function(){ startBgm(); chime('sharak'); showScreen('ritual'); });
 
+/* ── 조용한 이름 입력칸: 바로 wd_doll_name 에 저장 ── */
+(function(){
+  const inp = $('#dollName'); if(!inp) return;
+  try{ inp.value = localStorage.getItem(NAME_KEY) || ''; }catch(e){}
+  inp.addEventListener('input', function(){
+    try{
+      const v = inp.value;
+      if(v.trim()) localStorage.setItem(NAME_KEY, v);
+      else localStorage.removeItem(NAME_KEY);
+    }catch(e){}
+  });
+  inp.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); }
+  });
+})();
+
 /* ───────────────────────── 4·5. ritual ───────────────────────── */
 const room = $('#room');
 let flowTimers = [];
@@ -1474,7 +1550,7 @@ function enterRitual(){
     rd.classList.add('strolling');
     later(function(){ rd.classList.remove('strolling'); }, 1600);
   }); });
-  setCaption('인형이 침대 곁으로 걸어왔어요.');
+  setCaption(getDollName() ? (dollSubject(getDollName()) + ' 침대 곁으로 걸어왔어요.') : '인형이 침대 곁으로 걸어왔어요.');
   setDots(1);
   setAction('베개 들추기', mode === 'auto', false);
   updatePillowTap();
@@ -1490,7 +1566,7 @@ function doStep1(){
   setCaption('베개가 스르륵 들려 올라가요.');
   setDots(2);
   actionReady = false;
-  setAction('인형을 넣어 주기', mode === 'auto', false);
+  setAction(getDollName() ? (dollObject(getDollName()) + ' 넣어 주기') : '인형을 넣어 주기', mode === 'auto', false);
   updatePillowTap();
   chime('tick');
   liftFeathers();
@@ -1500,10 +1576,10 @@ function doStep2(){
   if(ritualStep !== 1) return;
   ritualStep = 2;
   room.setAttribute('data-step', '2');
-  setCaption('인형이 작아지며 베개 위로 쏙—');
+  setCaption(getDollName() ? (dollSubject(getDollName()) + ' 작아지며 베개 위로 쏙—') : '인형이 작아지며 베개 위로 쏙—');
   setDots(3);
   actionReady = false;
-  setAction('인형이 자리 잡는 중…', mode === 'auto', true);
+  setAction(getDollName() ? (dollSubject(getDollName()) + ' 자리 잡는 중…') : '인형이 자리 잡는 중…', mode === 'auto', true);
   updatePillowTap();
   const rd = $('#roomDoll');
   rd.classList.remove('strolling');
@@ -1639,7 +1715,7 @@ function doBlow(){
   blown = true;
   ritualStep = 3;
   room.setAttribute('data-step', '3');
-  setCaption('후우— 걱정이 인형 곁으로 소르르 스며들어요.');
+  setCaption(getDollName() ? ('후우— 걱정이 ' + getDollName() + ' 곁으로 소르르 스며들어요.') : '후우— 걱정이 인형 곁으로 소르르 스며들어요.');
   setDots(3);
   setAction('한숨 불어넣기 (후우—)', true, false);
   updatePillowTap();
@@ -1711,8 +1787,8 @@ function setMode(m){
     else { setAction(null, true, false); }
   } else {
     if(ritualStep === 0){ setAction('베개 들추기', false, false); }
-    else if(ritualStep === 1){ setAction('인형을 넣어 주기', false, false); }
-    else if(ritualStep === 2){ if(actionReady) setAction('한숨 불어넣기 (후우—)', false, false); else setAction('인형이 자리 잡는 중…', false, true); }
+    else if(ritualStep === 1){ setAction(getDollName() ? (dollObject(getDollName()) + ' 넣어 주기') : '인형을 넣어 주기', false, false); }
+    else if(ritualStep === 2){ if(actionReady) setAction('한숨 불어넣기 (후우—)', false, false); else setAction(getDollName() ? (dollSubject(getDollName()) + ' 자리 잡는 중…') : '인형이 자리 잡는 중…', false, true); }
     else { setAction(null, true, false); }
   }
   chime('tick');
@@ -1721,6 +1797,30 @@ $('#modeStep').addEventListener('click', function(){ startBgm(); setMode('step')
 $('#modeAuto').addEventListener('click', function(){ startBgm(); setMode('auto'); });
 
 /* ───────────────────────── 6. morning & records ───────────────────────── */
+/* ── 고민 상태 태그: 밤새 맡겨둠 → 조금 가벼워짐 → 다 지나감 ── */
+const STATUSES = [
+  { id:'kept',  label:'밤새 맡겨둠' },
+  { id:'light', label:'조금 가벼워짐' },
+  { id:'gone',  label:'다 지나감' }
+];
+const CYC_SVG = '<svg class="st-cyc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function statusIndex(id){
+  for(let i = 0; i < STATUSES.length; i++){ if(STATUSES[i].id === id) return i; }
+  return 0;
+}
+function normalizeDollConfig(src){
+  const cfg = {};
+  for(const k of PART_ORDER){
+    const v = (src && typeof src[k] === 'string') ? src[k] : null;
+    cfg[k] = PARTS[k].opts.some(function(o){ return o[0] === v; }) ? v : PARTS[k].def;
+  }
+  return cfg;
+}
+function snapshotDoll(){
+  const out = {};
+  for(const k of PART_ORDER) out[k] = config[k];
+  return out;
+}
 function loadRecords(){
   const list = [];
   try{
@@ -1729,7 +1829,14 @@ function loadRecords(){
       if(k && k.indexOf('wd_record_') === 0){
         try{
           const o = JSON.parse(localStorage.getItem(k) || 'null');
-          if(o && typeof o.worry === 'string') list.push({ key:k, worry:o.worry, at: +o.at || 0 });
+          if(o && typeof o.worry === 'string'){
+            list.push({
+              key:k, worry:o.worry, at:+o.at || 0,
+              name: (typeof o.name === 'string') ? o.name.trim() : '',
+              doll: (o.doll && typeof o.doll === 'object') ? o.doll : null,
+              status: STATUSES[statusIndex(o.status)].id
+            });
+          }
         }catch(e){}
       }
     }
@@ -1744,6 +1851,23 @@ function fmtDate(ts){
   const mm = String(d.getMinutes()).padStart(2, '0');
   return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ') ' + hh + ':' + mm;
 }
+function paintNightCount(n){
+  const el = $('#nightCount'), tx = $('#nightCountText');
+  if(!el || !tx) return;
+  if(n > 0){ tx.textContent = '함께한 밤 ' + n + '번째'; el.hidden = false; }
+  else { el.hidden = true; }
+}
+function paintMorningText(){
+  const p1 = $('#poem1'); if(!p1) return;
+  const nm = getDollName();
+  p1.innerHTML = nm
+    ? esc('밤사이, ' + dollSubject(nm) + ' 당신의 걱정을') + '<br>조용히 품어 두었어요.'
+    : '밤사이, 인형이 당신의 걱정을<br>조용히 품어 두었어요.';
+}
+function statusBtnHTML(id, key){
+  const i = statusIndex(id), st = STATUSES[i], next = STATUSES[(i + 1) % STATUSES.length];
+  return '<button class="rec-status st-' + st.id + '" type="button" data-key="' + esc(key) + '" aria-label="' + esc('걱정 상태: ' + st.label + '. 누르면 ' + next.label + '으로 바뀝니다.') + '"><span class="st-dot" aria-hidden="true"></span><span class="st-label">' + st.label + '</span>' + CYC_SVG + '</button>';
+}
 function renderRecords(){
   const list = loadRecords();
   const ul = $('#recordList');
@@ -1751,18 +1875,28 @@ function renderRecords(){
     ul.innerHTML = `<li class="rec-empty">아직 맡겨 둔 걱정이 없어요.</li>`;
   } else {
     ul.innerHTML = list.map(function(r){
-      return `<li class="rec-item"><div class="rec-date">${esc(fmtDate(r.at))}</div><div class="rec-text">${esc(r.worry)}</div></li>`;
+      const thumb = r.doll ? '<span class="rec-thumb" aria-hidden="true">' + dollSVG(normalizeDollConfig(r.doll)) + '</span>' : '';
+      const nameHtml = r.name ? '<div class="rec-name">' + esc(r.name) + '</div>' : '';
+      return '<li class="rec-item">'
+        + '<div class="rec-top"><span class="rec-date">' + esc(fmtDate(r.at)) + '</span>' + statusBtnHTML(r.status, r.key) + '</div>'
+        + '<div class="rec-body">' + thumb + '<div class="rec-main">' + nameHtml + '<div class="rec-text">' + esc(r.worry) + '</div></div></div>'
+        + '</li>';
     }).join('');
   }
   $('#recCount').textContent = list.length ? String(list.length) : '';
   const foot = $('#recFoot');
   if(foot) foot.hidden = !list.length;
+  paintNightCount(list.length);
   return list;
 }
 function saveRecord(){
   if(currentRunSaved || !worryText) return;
   const at = Date.now();
-  try{ localStorage.setItem('wd_record_' + at, JSON.stringify({ worry: worryText, at: at })); }catch(e){}
+  const rec = { worry: worryText, at: at, status: 'kept' };
+  const nm = getDollName();
+  if(nm) rec.name = nm;
+  rec.doll = snapshotDoll();
+  try{ localStorage.setItem('wd_record_' + at, JSON.stringify(rec)); }catch(e){}
   currentRunSaved = true;
 }
 function clearAllRecords(){
@@ -1786,6 +1920,24 @@ $('#recordToggle').addEventListener('click', function(){
   recordOpen = !recordOpen;
   $('#recordToggle').setAttribute('aria-expanded', recordOpen ? 'true' : 'false');
   $('#recordWrap').classList.toggle('open', recordOpen);
+  chime('tick');
+});
+/* 상태 배지: 1탭마다 순환하고 그 기록 키에 바로 저장 */
+$('#recordList').addEventListener('click', function(e){
+  const btn = (e.target && e.target.closest) ? e.target.closest('.rec-status') : null;
+  if(!btn) return;
+  const key = btn.getAttribute('data-key'); if(!key) return;
+  let o = null;
+  try{ o = JSON.parse(localStorage.getItem(key) || 'null'); }catch(err){}
+  if(!o || typeof o !== 'object') return;
+  const next = STATUSES[(statusIndex(o.status) + 1) % STATUSES.length];
+  o.status = next.id;
+  try{ localStorage.setItem(key, JSON.stringify(o)); }catch(err){}
+  const after = STATUSES[(statusIndex(next.id) + 1) % STATUSES.length];
+  btn.className = 'rec-status st-' + next.id;
+  btn.innerHTML = '<span class="st-dot" aria-hidden="true"></span><span class="st-label">' + next.label + '</span>' + CYC_SVG;
+  btn.setAttribute('aria-label', '걱정 상태: ' + next.label + '. 누르면 ' + after.label + '으로 바뀝니다.');
+  void btn.offsetWidth; btn.classList.add('pop');
   chime('tick');
 });
 $('#recordClear').addEventListener('click', function(){
@@ -1817,6 +1969,7 @@ function initMorning(){
   $('#recordToggle').setAttribute('aria-expanded', 'false');
   $('#recordWrap').classList.remove('open');
   disarmClear();
+  paintMorningText();
   renderRecords();
   void sec.offsetWidth;
   sec.classList.add('morning-show');
@@ -1851,6 +2004,7 @@ window.__wd = {
     };
   },
   records: loadRecords,
+  dollName: getDollName,
   dollSVG: function(over){ return dollSVG(Object.assign({}, config, over || {})); }
 };
 })();
