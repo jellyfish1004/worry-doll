@@ -1,0 +1,27 @@
+{
+  "name": "worry-doll-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "걱정인형 (WORRY DOLL) — Capacitor iOS 래퍼 (로컬 번들 · 한/영 이중언어 · Apple 로그인 클라우드 백업)",
+  "author": "안나",
+  "license": "UNLICENSED",
+  "scripts": {
+    "sync:cloud": "node scripts/sync-cloud.mjs",
+    "patch:ios": "node scripts/patch-ios.mjs",
+    "ios:add": "cap add ios",
+    "ios:sync": "cap sync ios",
+    "prepare:ios": "npm run sync:cloud && npm run patch:ios && npm run ios:sync"
+  },
+  "dependencies": {
+    "@capacitor-community/apple-sign-in": "^7.1.0",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/status-bar": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
