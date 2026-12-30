@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF9F6">
 <title>걱정인형</title>
@@ -58,6 +58,25 @@ h1,h2,p{ margin:0; }
 .hint-dot{ width:7px; height:7px; border-radius:50%; background:#B7C9B4; box-shadow:0 0 0 4px rgba(183,201,180,.28); }
 @keyframes hintPulse{ 0%,100%{ transform:translateX(-50%) translateY(0); opacity:.85 } 50%{ transform:translateX(-50%) translateY(-4px); opacity:1 } }
 @keyframes introIn{ from{ opacity:0; transform: translateY(16px) } to{ opacity:1; transform:none } }
+/* ── 1b. 인형의 유래 (origin card) ───────────── */
+.origin-link{ position:absolute; left:50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); transform: translateX(-50%); min-height:44px; padding:0 16px; display:inline-flex; align-items:center; gap:5px; border-radius:999px; font-family:var(--serif); font-size:13px; font-weight:500; color:var(--sub); text-decoration:underline; text-decoration-color: rgba(111,103,94,.38); text-underline-offset:3px; z-index:4; }
+.origin-link:active{ color:var(--ink); }
+.origin{ position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center; padding: calc(env(safe-area-inset-top, 0px) + 22px) 20px calc(env(safe-area-inset-bottom, 0px) + 22px); background: radial-gradient(120% 70% at 50% 0%, #FFFEFA 0%, #FAF9F6 55%, #F1E9DD 100%); overflow-y:auto; animation: originIn .7s cubic-bezier(.2,.7,.3,1) both; }
+.origin.closing{ animation: originOut .45s ease forwards; }
+@keyframes originIn{ from{ opacity:0 } to{ opacity:1 } }
+@keyframes originOut{ to{ opacity:0 } }
+.origin-card{ width:100%; max-width:420px; margin:auto; text-align:center; }
+.origin-kicker{ display:inline-flex; align-items:center; justify-content:center; gap:7px; font-family:var(--serif); font-size:12px; font-weight:600; letter-spacing:.18em; color:#8A7761; }
+.origin-title{ margin-top:8px; font-family:var(--serif); font-weight:600; font-size:27px; letter-spacing:.01em; color:var(--ink); line-height:1.35; }
+.origin-rule{ display:flex; align-items:center; justify-content:center; gap:10px; margin:12px auto 16px; opacity:.9; }
+.origin-rule i{ display:block; width:32px; height:1.5px; background: linear-gradient(to right, rgba(154,145,135,0), rgba(154,145,135,.55)); }
+.origin-rule i:last-child{ transform: scaleX(-1); }
+.origin-block{ text-align:left; margin-top: 11px; padding: 13px 16px 14px; border-radius: 20px; background: rgba(255,255,255,.78); border:1px solid rgba(232,222,206,.9); box-shadow: var(--shadow-soft); }
+.origin-block h2{ font-family:var(--serif); font-size:15.5px; font-weight:600; color:var(--ink); letter-spacing:-.005em; margin-bottom:4px; word-break:keep-all; }
+.origin-block p{ font-family:var(--serif); font-size:13.5px; line-height:1.68; color:var(--sub); word-break:keep-all; letter-spacing:-.005em; }
+.origin-line{ margin-top: 14px; font-family:var(--serif); font-size:13.5px; line-height:1.62; color:var(--ink); word-break:keep-all; }
+.origin-btn{ width:100%; margin-top: 20px; }
+
 
 /* ── shared ───────────────────────────────── */
 .link-back{ align-self:flex-start; min-height:44px; padding:0 8px 0 0; display:inline-flex; align-items:center; gap:4px; font-size:14px; color:var(--sub); }
@@ -145,93 +164,78 @@ h1,h2,p{ margin:0; }
 .room{ position:relative; width:auto; margin: auto -16px 0; aspect-ratio: 4 / 3; border-radius: 28px; overflow:hidden; box-shadow: 0 18px 40px rgba(96,78,58,.14), 0 2px 8px rgba(96,78,58,.06); background:#EDE4D6; isolation:isolate; flex:none; }
 .room-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; transition: opacity 1.7s ease; }
 .room-bg.bg-night{ opacity:0; }
+.room-bg.bg-morning{ opacity:0; }
 .room.night .bg-night{ opacity:1; }
 .room.night .bg-day{ opacity:0; }
-.dim{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition: opacity 1.7s ease; background: radial-gradient(95% 85% at 55% 35%, rgba(14,20,48,0) 32%, rgba(12,18,44,.44) 100%); }
+.room.morning .bg-morning{ opacity:1; }
+.room.morning .bg-day{ opacity:0; }
+.room.morning .bg-night{ opacity:0; }
+/* the painted sleeper breathes softly in the night plate; morning light settles in with a gentle push-in */
+.room.sleeping .bg-night{ transform-origin: 28% 62%; animation: bgBreath 4.2s ease-in-out infinite; }
+@keyframes bgBreath{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.016); } }
+.room.morning .bg-morning{ animation: dawnIn 2.6s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes dawnIn{ from{ transform: scale(1.05); } to{ transform: none; } }
+.dim{ position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0; transition: opacity 1.7s ease; background: radial-gradient(95% 85% at 55% 35%, rgba(14,20,48,0) 32%, rgba(12,18,44,.44) 100%); }
 .room.night .dim{ opacity:1; }
-.sun-glow{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition: opacity 2s ease; background: radial-gradient(40% 38% at 58% 27%, rgba(255,226,168,.78), rgba(255,232,190,.28) 48%, rgba(255,236,205,0) 76%), linear-gradient(158deg, rgba(255,214,150,.22), rgba(255,236,205,0) 58%); }
+.sun-glow{ position:absolute; inset:0; z-index:8; pointer-events:none; opacity:0; transition: opacity 2s ease; background: radial-gradient(40% 38% at 58% 27%, rgba(255,226,168,.78), rgba(255,232,190,.28) 48%, rgba(255,236,205,0) 76%), radial-gradient(46% 42% at 27% 60%, rgba(255,224,158,.34), rgba(255,232,190,.12) 52%, rgba(255,236,205,0) 78%), linear-gradient(158deg, rgba(255,214,150,.22), rgba(255,236,205,0) 58%); }
 .room.morning .sun-glow{ opacity:1; }
 
-/* the DIY worry-doll: walks the floor, then nestles onto the watercolor pillow */
-.room-doll{ position:absolute; left:34%; top:74%; width:20%; aspect-ratio: 240 / 300; z-index:7; pointer-events:none; transform: translate(-50%,-50%); transform-origin: 50% 50%; transition: left 1.5s cubic-bezier(.42,.05,.3,1), top 1.5s cubic-bezier(.42,.05,.3,1), transform 1.5s cubic-bezier(.42,.05,.3,1), opacity .5s ease; will-change: left, top, transform; }
+/* the DIY worry-doll: walks the floor, then slips UNDER the pillow */
+.room-doll{ position:absolute; left:34%; top:74%; width:20%; aspect-ratio: 240 / 300; z-index:3; pointer-events:none; transform: translate(-50%,-50%); transform-origin: 50% 50%; transition: left 1.5s cubic-bezier(.42,.05,.3,1), top 1.5s cubic-bezier(.42,.05,.3,1), transform 1.5s cubic-bezier(.42,.05,.3,1), opacity .5s ease; will-change: left, top, transform; }
 .room-doll svg{ position:relative; z-index:2; width:100%; height:100%; display:block; filter: drop-shadow(0 4px 5px rgba(88,66,44,.2)); }
 .doll-bob{ width:100%; height:100%; }
 .room-doll .doll-shadow{ position:absolute; left:50%; bottom:-1%; width:60%; height:5.5%; z-index:1; transform: translateX(-50%); border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(86,62,42,.36), rgba(86,62,42,0)); }
 .room-doll.enter{ left:106%; top:77%; opacity:0; }
 .room-doll.strolling .doll-bob{ animation: dollStep .5s ease-in-out 3; }
 @keyframes dollStep{ 0%,100%{ transform: translateY(0) rotate(0deg); } 25%{ transform: translateY(-4%) rotate(-2.4deg); } 50%{ transform: translateY(0) rotate(0deg); } 75%{ transform: translateY(-4%) rotate(2.4deg); } }
-.room-doll.in-bed{ left: 22.4%; top: 57.3%; transform: translate(-50%,-50%) rotate(-105deg) scale(.71); }
+.room-doll.in-bed{ left: 22%; top: 58.7%; transform: translate(-50%,-50%) rotate(-100deg) scale(.62); }
 .room-doll.in-bed .doll-bob{ animation:none; }
 
-/* neutral shadow person: walks beside the bed, slips under the blanket, wakes and stretches */
-.room-shadow{ position:absolute; left: 85%; top: 86%; width: 13%; aspect-ratio: 120 / 220; z-index:6; pointer-events:none; opacity:0; color:#3D4568; transform: translate(-50%,-100%); transform-origin: 50% 100%; will-change: left, top, transform, opacity; transition: left 1.15s ease-in-out, top 1.15s ease-in-out, transform 1.15s ease-in-out, opacity .6s ease; mix-blend-mode: multiply; filter: blur(.3px); }
-.room-shadow svg{ width:100%; height:100%; display:block; }
-.sh-arm-l, .sh-arm-r, .sh-leg-l, .sh-leg-r{ transform-box: view-box; }
-.sh-arm-l{ transform-origin: 46px 86px; transition: transform .8s cubic-bezier(.34,1.4,.5,1); }
-.sh-arm-r{ transform-origin: 74px 86px; transition: transform .8s cubic-bezier(.34,1.4,.5,1); }
-.sh-leg-l{ transform-origin: 50px 140px; }
-.sh-leg-r{ transform-origin: 70px 140px; }
-.room.walking .room-shadow{ animation: shWalk 2s ease-in-out forwards; }
-.room.walking .sh-leg-l{ animation: shStep .5s ease-in-out 4 alternate; }
-.room.walking .sh-leg-r{ animation: shStep .5s ease-in-out 4 alternate-reverse; }
-@keyframes shStep{ from{ transform: rotate(-9deg); } to{ transform: rotate(9deg); } }
-@keyframes shWalk{
-  0%{ opacity:0; left:107%; transform: translate(-50%,-100%); }
-  14%{ opacity:.62; }
-  22%{ transform: translate(-50%,-100%) translateY(-2.4%) rotate(-1.4deg); }
-  38%{ transform: translate(-50%,-100%) translateY(0) rotate(1.4deg); }
-  54%{ transform: translate(-50%,-100%) translateY(-2.4%) rotate(-1.4deg); }
-  70%{ transform: translate(-50%,-100%) translateY(0) rotate(1.4deg); }
-  86%{ transform: translate(-50%,-100%) translateY(-2.4%) rotate(-1.4deg); }
-  100%{ opacity:.62; left:85%; transform: translate(-50%,-100%); }
-}
-.room.tucking .room-shadow{ animation: shTuck 1.15s cubic-bezier(.42,0,.35,1) forwards; }
-@keyframes shTuck{
-  0%{ left:85%; top:86%; transform: translate(-50%,-100%) scale(1) rotate(0deg); opacity:.62; }
-  25%{ opacity:.6; }
-  100%{ left:62%; top:67.5%; transform: translate(-50%,-100%) scale(.52) rotate(-26deg); opacity:0; }
-}
-.room.sleeping .room-shadow{ left:62%; top:67.5%; transform: translate(-50%,-100%) scale(.52) rotate(-26deg); opacity:0; transition:none; }
-.room.waking .room-shadow{ animation: shWake 1.25s cubic-bezier(.3,1.02,.5,1) forwards; }
-@keyframes shWake{
-  0%{ left:62%; top:67.5%; transform: translate(-50%,-100%) scale(.52) rotate(-26deg); opacity:0; }
-  22%{ opacity:.55; }
-  100%{ left:85%; top:86%; transform: translate(-50%,-100%) scale(1) rotate(0deg); opacity:.62; }
-}
-.room.stretch .room-shadow{ left:85%; top:86%; transform: translate(-50%,-100%) scale(1.03); opacity:.62; }
-.room.stretch .sh-arm-l{ transform: rotate(118deg); }
-.room.stretch .sh-arm-r{ transform: rotate(-118deg); }
-
-/* breathing bump under the green blanket while sleeping */
-.breath-bump{ position:absolute; left: 55.5%; top: 61%; width: 17%; height: 10.5%; z-index:5; pointer-events:none; border-radius:50%; opacity:0; transform-origin: 50% 100%; background: radial-gradient(52% 56% at 50% 60%, rgba(14,32,22,.80) 0%, rgba(26,50,36,.58) 42%, rgba(44,72,54,0) 78%); box-shadow: inset 0 3px 5px rgba(255,248,225,.14); filter: blur(.8px); transition: opacity .9s ease; }
-.room.sleeping .breath-bump{ opacity:1; animation: breathe 3.6s ease-in-out infinite; }
-@keyframes breathe{ 0%,100%{ transform: scaleY(.42) scaleX(.86); opacity:.62; } 50%{ transform: scaleY(1) scaleX(1); opacity:1; } }
+/* the watercolor pillow (cut from the plate): rests over the bed, lifts to show the nook, then settles down OVER the doll */
+.pillow{ position:absolute; left:11.8%; top:49.07%; width:21%; aspect-ratio: 210 / 134; z-index:4; pointer-events:none; transform-origin: 22% 94%; transition: transform .62s cubic-bezier(.3,.85,.35,1.04), filter .62s ease, opacity 1.7s ease; will-change: transform; filter: drop-shadow(0 2px 2px rgba(80,58,36,.14)); }
+.room.night .pillow, .room.morning .pillow{ opacity:0; }
+/* the tucked doll (and the bare pillow cutout) belong to the day ritual only: at night they melt into the painted sleeper */
+.room.night .room-doll, .room.morning .room-doll{ opacity:0; transition: opacity 1.2s ease; }
+.pillow-img{ position:absolute; inset:0; width:100%; height:100%; display:block; transition: opacity 1.7s ease; }
+.pillow-night{ opacity:0; }
+.room.night .pillow-night{ opacity:1; }
+.room.night .pillow-day{ opacity:0; }
+.room.lift .pillow{ transform: translate(-4%, -34%) rotate(-14deg) scale(1.04); filter: drop-shadow(0 10px 9px rgba(70,50,30,.24)); }
+/* the soft nook revealed under the lifted pillow */
+.pillow-gap{ position:absolute; left:12.6%; top:50.8%; width:19%; height:15.6%; z-index:2; pointer-events:none; opacity:0; transition: opacity .45s ease; border-radius: 46% 52% 44% 46%; background: radial-gradient(62% 64% at 44% 42%, rgba(52,38,24,.40), rgba(60,44,28,.14) 58%, rgba(60,44,28,0) 82%); filter: blur(2px); }
+.room.lift .pillow-gap{ opacity:1; }
 
 /* pillow lift aura */
-.pillow-aura{ position:absolute; left: 8.6%; top: 43.6%; width: 27%; aspect-ratio: 300 / 232; z-index:8; pointer-events:none; opacity:0; transform: scale(.95); transition: opacity .7s ease, transform .7s ease; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,248,224,0) 34%, rgba(255,242,205,.4) 64%, rgba(255,236,190,0) 80%); }
+.pillow-aura{ position:absolute; left: 8.6%; top: 43.6%; width: 27%; aspect-ratio: 300 / 232; z-index:9; pointer-events:none; opacity:0; transform: scale(.95); transition: opacity .7s ease, transform .7s ease; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,248,224,0) 34%, rgba(255,242,205,.4) 64%, rgba(255,236,190,0) 80%); }
 .pillow-aura::before{ content:''; position:absolute; inset: 8% 5%; border-radius: 42px; box-shadow: inset 0 0 24px 8px rgba(255,244,214,.5), 0 0 24px 8px rgba(255,236,196,.5); }
-.pillow-aura::after{ content:''; position:absolute; left:50%; top:50%; width: 62%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius:50%; border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 16px rgba(255,240,205,.85); opacity:.75; }
+.pillow-aura::after{ content:''; position:absolute; left:50%; top:50%; width: 58%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius:50%; border: 1.5px solid rgba(255,255,255,.55); box-shadow: 0 0 14px rgba(255,240,205,.6); opacity:.5; }
 .room.lift .pillow-aura{ opacity:1; transform: scale(1); animation: auraPulse 1.5s ease-in-out infinite; }
 @keyframes auraPulse{ 0%,100%{ transform: scale(.975); } 50%{ transform: scale(1.035); } }
 
-.fx-layer{ position:absolute; inset:0; z-index:9; pointer-events:none; overflow:hidden; }
+.fx-layer{ position:absolute; inset:0; z-index:10; pointer-events:none; overflow:hidden; }
 .feather-p{ position:absolute; will-change: transform, opacity; filter: drop-shadow(0 2px 3px rgba(90,70,50,.18)); }
 .feather-p svg{ width:100%; height:100%; display:block; }
 .particle{ position:absolute; pointer-events:none; border-radius:50%; }
-.bubble-layer{ position:absolute; inset:0; z-index:10; pointer-events:none; }
+.bubble-layer{ position:absolute; inset:0; z-index:11; pointer-events:none; }
 .bubble{ position:absolute; width: max-content; max-width: 44%; padding: 9px 13px; border-radius: 16px; background: rgba(255,255,255,.96); color: var(--ink); font-size: 12.5px; line-height: 1.45; box-shadow: 0 8px 20px rgba(80,64,50,.14); border: 1px solid rgba(236,230,220,.9); transform: translate(-50%,-50%); text-align:center; word-break:keep-all; overflow-wrap:anywhere; will-change: transform, opacity; }
 .bubble::after{ content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; background:rgba(255,255,255,.96); border-right:1px solid rgba(236,230,220,.9); border-bottom:1px solid rgba(236,230,220,.9); transform: translateX(-50%) rotate(45deg); border-radius:0 0 3px 0; }
 .bubble span{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-.wind{ position:absolute; z-index:9; left:14%; top:24%; width:72%; height:40%; border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.8), rgba(255,255,255,0) 70%); opacity:0; pointer-events:none; }
+.wind{ position:absolute; z-index:10; left:14%; top:24%; width:72%; height:40%; border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.8), rgba(255,255,255,0) 70%); opacity:0; pointer-events:none; }
 .room.breath .wind{ animation: windSweep 1.6s ease-out forwards; }
 @keyframes windSweep{ 0%{ opacity:0; transform: translateX(30%) scale(.7) } 30%{ opacity:.85 } 100%{ opacity:0; transform: translateX(-40%) scale(1.25) } }
-.zzz{ position:absolute; left: 29%; top: 44%; z-index:11; pointer-events:none; opacity:0; transition: opacity .8s ease; font-family: var(--serif); color:#FFF6E0; text-shadow: 0 2px 10px rgba(30,36,72,.55); }
+.zzz{ position:absolute; left: 23%; top: 46%; z-index:12; pointer-events:none; opacity:0; transition: opacity .8s ease; font-family: var(--serif); color:#FFF6E0; text-shadow: 0 2px 10px rgba(30,36,72,.55); }
 .room.sleeping .zzz{ opacity:1; }
 .zzz span{ position:absolute; left:0; bottom:0; font-weight:600; opacity:0; animation: zfloat 3s ease-in-out infinite; }
 .zzz span:nth-child(1){ font-size:22px; animation-delay:0s; }
 .zzz span:nth-child(2){ font-size:15px; animation-delay:.9s; left: 17px; }
 .zzz span:nth-child(3){ font-size:12px; animation-delay:1.7s; left: 31px; }
 @keyframes zfloat{ 0%{ transform: translate(0, 0) rotate(-6deg) scale(.85); opacity:0 } 25%{ opacity:.95 } 100%{ transform: translate(8px, -36px) rotate(8deg) scale(1.1); opacity:0 } }
+.room-note{ position:absolute; right:4.2%; top:5.2%; width:48%; z-index:13; padding: 7px 10px 8px; border-radius: 14px; background: rgba(255,252,245,.95); border:1px solid rgba(226,214,196,.95); box-shadow: 0 8px 18px rgba(70,50,30,.16); opacity:0; transform: translateY(8px) scale(.96); transform-origin: 18% 100%; transition: opacity .7s ease, transform .7s cubic-bezier(.3,.9,.35,1.12); pointer-events:none; }
+.room-note::after{ content:''; position:absolute; left:14%; bottom:-6px; width:11px; height:11px; background: rgba(255,252,245,.95); border-right:1px solid rgba(226,214,196,.95); border-bottom:1px solid rgba(226,214,196,.95); transform: rotate(45deg); border-radius:0 0 3px 0; }
+.room.morning .room-note{ opacity:1; transform:none; transition-delay: 1.45s; }
+.rn-head{ display:flex; align-items:center; gap:4px; font-family: var(--serif); font-size:10.5px; font-weight:600; letter-spacing:.01em; color:#8A7761; margin-bottom: 2px; word-break:keep-all; }
+.rn-ic{ width:8px; height:13px; flex:none; display:block; }
+.rn-text{ margin:0; font-family: var(--serif); font-size:12px; line-height:1.52; color: var(--ink); word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.005em; }
 .pillow-tap{ position:absolute; left: 9%; top: 46.5%; width: 26%; height: 20%; z-index:20; border-radius: 34px; background: transparent; display:none; }
 .room[data-step="0"] .pillow-tap.show{ display:block; }
 .pillow-tap.show::after{ content:''; position:absolute; inset: 6% 2%; border-radius: 32px; background: radial-gradient(60% 60% at 50% 52%, rgba(255,208,130,.30), rgba(255,208,130,0) 78%); box-shadow: 0 0 0 2px rgba(255,255,255,.95), 0 0 0 5px rgba(255,192,110,.62), 0 0 26px 10px rgba(255,196,116,.62); animation: pillowGlow 2.2s ease-in-out infinite; }
@@ -275,6 +279,11 @@ h1,h2,p{ margin:0; }
 .poem{ font-family: var(--serif); font-weight:600; font-size: 22px; line-height: 1.64; color: var(--ink); word-break:keep-all; letter-spacing:-.005em; opacity:0; }
 .morning-show .poem.p1{ animation: fadeUp 1.4s .8s cubic-bezier(.2,.7,.3,1) both; }
 .poem.p2{ font-size: 17.5px; font-weight:500; color: var(--sub); margin-top: 14px; }
+.doll-note{ width:100%; margin-top: 20px; padding: 13px 16px 14px; border-radius: 20px; background: rgba(255,255,255,.82); border:1px solid rgba(232,222,206,.95); box-shadow: var(--shadow-soft); text-align:left; opacity:0; }
+.morning-show .doll-note{ animation: fadeUp 1.3s 2.1s cubic-bezier(.2,.7,.3,1) both; }
+.dn-head{ display:flex; align-items:center; gap:6px; font-family: var(--serif); font-size:12px; font-weight:600; letter-spacing:.01em; color:#8A7761; margin-bottom: 4px; word-break:keep-all; }
+.dn-ic{ width:9px; height:15px; flex:none; display:block; }
+.dn-text{ margin:0; font-family: var(--serif); font-size:15px; line-height:1.62; color: var(--ink); word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.005em; }
 .morning-show .poem.p2{ animation: fadeUp 1.4s 1.8s cubic-bezier(.2,.7,.3,1) both; }
 @keyframes fadeUp{ from{ opacity:0; transform: translateY(12px) } to{ opacity:1; transform:none } }
 .morning-ctrl{ width:100%; margin-top: 30px; display:flex; flex-direction:column; align-items:center; opacity:0; }
@@ -303,7 +312,7 @@ h1,h2,p{ margin:0; }
 .name-field:focus-within{ border-color:#C9D8C6; box-shadow: 0 0 0 2px rgba(201,216,198,.55), 0 2px 8px rgba(98,80,60,.05); }
 .name-ic{ flex:none; width:12px; height:20px; display:block; opacity:.85; }
 .name-ic svg{ width:100%; height:100%; display:block; }
-.name-input{ flex:1; min-width:0; min-height:44px; border:0; outline:none; background:transparent; padding: 10px 0; font-family: var(--serif); font-size:15.5px; font-weight:500; color:var(--ink); letter-spacing:.005em; }
+.name-input{ flex:1; min-width:0; min-height:44px; border:0; outline:none; background:transparent; padding: 10px 0; font-family: var(--serif); font-size:16px; font-weight:500; color:var(--ink); letter-spacing:.005em; }
 .name-input::placeholder{ font-family: var(--sans); font-weight:400; font-size:13px; color:#9A9187; letter-spacing:-.01em; }
 
 /* ── 개인정보 보호 안내 (write) ───────────────── */
@@ -336,6 +345,25 @@ h1,h2,p{ margin:0; }
 <body>
 <div id="stage">
 
+  <!-- 0. 인형의 유래 (origin, shown when the app opens) -->
+  <div class="origin" id="originCard" role="dialog" aria-modal="true" aria-labelledby="originTitle">
+    <div class="origin-card">
+      <span class="origin-kicker">걱정인형 이야기</span>
+      <h1 class="origin-title" id="originTitle">인형의 유래</h1>
+      <div class="origin-rule" aria-hidden="true"><i></i><svg width="20" height="20" viewBox="0 0 24 24"><path d="M13 3 C18 7 18 14 13 21 C11 17 8 11 9 7 C10 4 11 3 13 3Z" fill="#FFFDF8" stroke="#D8CBB8" stroke-width="1.3"/><path d="M12.6 21 C12.4 16 12.6 11 13.2 6" stroke="#C9B9A3" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><i></i></div>
+      <div class="origin-block">
+        <h2>제웅 · 한국의 볏짚 인형</h2>
+        <p>조선시대 『동국세시기』에도 전해지는 볏짚 인형 ‘제웅’은 나쁜 기운과 걱정을 대신 받아 보내던 액막이 풍속에서 비롯됐어요.</p>
+      </div>
+      <div class="origin-block">
+        <h2>걱정인형 · 베개 밑의 작은 친구</h2>
+        <p>과테말라에서는 작은 인형에게 걱정을 속삭이고 베개 밑에 두고 자는 풍속이 전해져요.</p>
+      </div>
+      <p class="origin-line">두 이야기가 만나, 오늘 밤 당신 곁에<br>작은 걱정인형이 함께해요.</p>
+      <button class="btn primary origin-btn" id="originStart" type="button">시작하기</button>
+    </div>
+  </div>
+
   <!-- 1. 인트로 -->
   <section class="screen active" id="screen-intro" aria-label="걱정인형 시작">
     <button id="introStart" class="intro-btn" type="button" aria-label="걱정인형 시작하기">
@@ -360,6 +388,7 @@ h1,h2,p{ margin:0; }
       </span>
       <span class="intro-hint"><span class="hint-dot" aria-hidden="true"></span>탭하여 시작하기</span>
     </button>
+    <button class="origin-link" id="originOpen" type="button">인형의 유래 보기</button>
   </section>
 
   <!-- 2. 고민 적기 -->
@@ -437,22 +466,24 @@ h1,h2,p{ margin:0; }
       </header>
       <div class="room" id="room" data-step="0">
         <img class="room-bg bg-day" src="bedroom-day.jpg" alt="" draggable="false">
-        <img class="room-bg bg-night" src="bedroom-night.jpg" alt="" draggable="false">
+        <img class="room-bg bg-night" src="bedroom-night-sleeping.jpg" alt="" draggable="false">
+        <img class="room-bg bg-morning" src="bedroom-day-morning.jpg" alt="" draggable="false">
         <div class="dim" aria-hidden="true"></div>
         <div class="sun-glow" aria-hidden="true"></div>
 
-        <div class="breath-bump" aria-hidden="true"></div>
-
+        <div class="pillow-gap" aria-hidden="true"></div>
         <div class="room-doll" id="roomDoll" aria-hidden="true"></div>
 
-        <svg class="room-shadow" id="shadow" viewBox="0 0 120 220" aria-hidden="true">
-          <g class="sh-arm-l"><path d="M46 86 Q32 106 30 138" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></g>
-          <g class="sh-arm-r"><path d="M74 86 Q88 106 90 138" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></g>
-          <g class="sh-leg-l"><rect x="43" y="136" width="14" height="78" rx="7" fill="currentColor"/></g>
-          <g class="sh-leg-r"><rect x="63" y="136" width="14" height="78" rx="7" fill="currentColor"/></g>
-          <path d="M36 78 Q60 62 84 78 L88 142 Q60 154 32 142 Z" fill="currentColor"/>
-          <circle cx="60" cy="38" r="23" fill="currentColor"/>
-        </svg>
+        <!-- watercolor pillow cutout: lifts to reveal the nook, settles over the doll -->
+        <div class="pillow" id="roomPillow" aria-hidden="true">
+          <img class="pillow-img pillow-day" src="pillow-day.png" alt="" draggable="false">
+          <img class="pillow-img pillow-night" src="pillow-night.png" alt="" draggable="false">
+        </div>
+
+        <div class="room-note" id="roomNote" role="status" aria-live="polite">
+          <div class="rn-head"><svg class="rn-ic" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.6"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="rn-who"><span id="roomNoteName">걱정인형</span>의 한마디</span></div>
+          <p class="rn-text" id="roomNoteText"></p>
+        </div>
 
         <div class="pillow-aura" aria-hidden="true"></div>
         <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -487,6 +518,10 @@ h1,h2,p{ margin:0; }
       </div>
       <p class="poem p1" id="poem1">밤사이, 인형이 당신의 걱정을<br>조용히 품어 두었어요.</p>
       <p class="poem p2" id="poem2">오늘은 조금 더 가볍게<br>시작하셔도 됩니다.</p>
+      <div class="doll-note" id="dollNote" hidden>
+        <div class="dn-head"><svg class="dn-ic" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.6"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="dn-who"><span id="dollNoteName">걱정인형</span>의 한마디</span></div>
+        <p class="dn-text" id="dollNoteText"></p>
+      </div>
       <div class="morning-ctrl">
         <div class="night-count" id="nightCount" hidden>
           <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.5"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
@@ -1542,7 +1577,7 @@ function enterRitual(){
   if(wn) wn.hidden = !worryText;
   const rd = $('#roomDoll');
   rd.innerHTML = '<span class="doll-shadow" aria-hidden="true"></span><div class="doll-bob">' + dollSVG(config) + '</div>';
-  rd.classList.remove('in-bed', 'strolling');
+  rd.classList.remove('in-bed', 'strolling', 'tucked');
   rd.classList.add('enter');
   void rd.offsetWidth;
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
@@ -1576,7 +1611,7 @@ function doStep2(){
   if(ritualStep !== 1) return;
   ritualStep = 2;
   room.setAttribute('data-step', '2');
-  setCaption(getDollName() ? (dollSubject(getDollName()) + ' 작아지며 베개 위로 쏙—') : '인형이 작아지며 베개 위로 쏙—');
+  setCaption(getDollName() ? (dollSubject(getDollName()) + ' 작아지며 베개 밑으로 쏙—') : '인형이 작아지며 베개 밑으로 쏙—');
   setDots(3);
   actionReady = false;
   setAction(getDollName() ? (dollSubject(getDollName()) + ' 자리 잡는 중…') : '인형이 자리 잡는 중…', mode === 'auto', true);
@@ -1584,14 +1619,15 @@ function doStep2(){
   const rd = $('#roomDoll');
   rd.classList.remove('strolling');
   rd.classList.add('in-bed');
-  later(function(){ room.classList.remove('lift'); }, 950);
-  later(pillowSparkle, 1150);
+  later(function(){ rd.classList.add('tucked'); }, 1350);
+  later(function(){ room.classList.remove('lift'); }, 1500);
+  later(pillowSparkle, 1650);
   later(function(){
     actionReady = true;
     setCaption('이제, 걱정을 한숨에 담아 불어넣어 주세요.');
     if(mode === 'step') setAction('한숨 불어넣기 (후우—)', false, false);
     if(mode === 'auto') autoTimer = setTimeout(function(){ if(ritualStep === 2 && !blown) doBlow(); }, 1100);
-  }, 1900);
+  }, 2300);
 }
 /* drifting feather particles inside the bedroom plate */
 const FEATHER_SVG = '<svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 C19 9 19 22 13 34 C12 36 11 37 11 39 C10 36 5 22 6 13 C7 6 10 3 12 2Z" fill="#FFFDF8" stroke="#D9CCB9" stroke-width="1.1"/><path d="M12 39 C11.6 30 12 20 12.6 10" stroke="#C9B9A3" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M12.6 11 C15 13 16 16 16 19 M12.4 19 C15 21 15.6 24 15 27 M10 13 C8 15 7.6 18 8 21" stroke="#E2D6C5" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".9"/></svg>';
@@ -1730,19 +1766,13 @@ function nightStart(){
   ritualStep = 4;
   room.setAttribute('data-step', '4');
   room.classList.add('night');
-  setCaption('그림자가 뚜벅뚜벅 걸어와요.');
+  setCaption('달빛이 방 안에 사르르 내려앉아요.');
   setDots(4);
   setAction(null, true, false);
-  later(function(){ room.classList.add('walking'); }, 500);
   later(function(){
-    room.classList.remove('walking');
-    room.classList.add('tucking');
-  }, 2500);
-  later(function(){
-    room.classList.remove('tucking');
     room.classList.add('sleeping');
     setCaption('잘 자요. 달님이 창가에서 지켜보고 있어요.');
-  }, 3800);
+  }, 1700);
   later(function(){ $('#bubbleLayer').innerHTML = ''; }, 2200);
   later(morningStart, 6600);
 }
@@ -1753,12 +1783,25 @@ function morningStart(){
   room.classList.add('morning', 'waking');
   setCaption('새벽이 지나고, 따뜻한 아침이 찾아왔어요.');
   setAction(null, true, false);
-  later(function(){ room.classList.remove('waking'); room.classList.add('stretch'); setCaption('그림자가 기지개를 켜고 상쾌하게 일어나요.'); }, 1250);
+  fillDollNote();
+  later(function(){ room.classList.remove('waking'); room.classList.add('stretch'); setCaption('두 팔을 쭉— 기지개를 켜고 상쾌하게 일어나요.'); }, 1250);
   later(finishRitual, 3200);
+}
+/* 아침 응원 한마디 — the worry doll's fixed morning line (shown in the room and on the morning card) */
+const DOLL_MORNING_LINE = '어젯밤의 걱정은 여기 두고 가. 필요할 땐 또 베개 밑에 맡겨 줘.';
+function fillDollNote(){
+  const nm = getDollName();
+  const label = nm ? nm : '걱정인형';
+  const a = $('#roomNoteName'); if(a) a.textContent = label;
+  const b = $('#roomNoteText'); if(b) b.textContent = DOLL_MORNING_LINE;
+  const c = $('#dollNoteName'); if(c) c.textContent = label;
+  const d = $('#dollNoteText'); if(d) d.textContent = DOLL_MORNING_LINE;
+  const dn = $('#dollNote'); if(dn) dn.hidden = false;
 }
 function finishRitual(){
   clearFlow();
-  room.classList.remove('night', 'morning', 'waking', 'stretch', 'walking', 'tucking', 'sleeping', 'breath', 'lift');
+  room.classList.remove('night', 'morning', 'waking', 'stretch', 'sleeping', 'breath', 'lift');
+  const rd = $('#roomDoll'); if(rd) rd.classList.remove('tucked');
   saveRecord();
   showScreen('morning');
 }
@@ -1863,6 +1906,7 @@ function paintMorningText(){
   p1.innerHTML = nm
     ? esc('밤사이, ' + dollSubject(nm) + ' 당신의 걱정을') + '<br>조용히 품어 두었어요.'
     : '밤사이, 인형이 당신의 걱정을<br>조용히 품어 두었어요.';
+  fillDollNote();
 }
 function statusBtnHTML(id, key){
   const i = statusIndex(id), st = STATUSES[i], next = STATUSES[(i + 1) % STATUSES.length];
@@ -1987,6 +2031,19 @@ $('#introStart').addEventListener('click', function(){
   chime('sharak');
   showScreen('write');
 });
+
+/* 유래 카드: 앱을 열면 먼저 보여 주고, 시작하기를 누르면 인트로로 */
+(function(){
+  const card = $('#originCard'), start = $('#originStart'), open = $('#originOpen');
+  function closeOrigin(){
+    if(!card || card.hidden) return;
+    card.classList.add('closing');
+    setTimeout(function(){ card.hidden = true; card.classList.remove('closing'); }, 430);
+  }
+  if(card) card.addEventListener('click', function(){ chime('sharak'); closeOrigin(); });
+  if(start) start.addEventListener('click', function(e){ e.stopPropagation(); chime('sharak'); closeOrigin(); });
+  if(open) open.addEventListener('click', function(){ chime('tick'); card.classList.remove('closing'); card.hidden = false; });
+})();
 
 // tiny test hook (read-only state)
 window.__wd = {
