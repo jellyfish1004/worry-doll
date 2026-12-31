@@ -670,7 +670,7 @@ html.wd-native #keepBackdrop{ display:none !important; }
     </div>
   </section>
 
-  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="배경 음악 끄기">
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="소리 끄기">
     <svg class="st-on" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M9.2 17.6V6.6l8-1.7v10.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="7" cy="17.8" r="2.3" fill="currentColor"/>
@@ -821,6 +821,7 @@ function envTone(ctx, freq, start, dur, peak, type){
   }catch(e){}
 }
 function synthChime(kind){
+  if(!soundOn()) return;
   const ctx = getAC(); if(!ctx) return;
   try{
     const t = ctx.currentTime;
@@ -839,6 +840,7 @@ function synthChime(kind){
   }catch(e){}
 }
 function synthWhoosh(){
+  if(!soundOn()) return;
   const ctx = getAC(); if(!ctx) return;
   try{
     const dur = 1.4;
@@ -870,14 +872,17 @@ const SFX = {
   morning: document.getElementById('sfx-morning')
 };
 function playFile(el, fallback){
+  if(!soundOn()) return;
   if(!el){ if(fallback) fallback(); return; }
   try{
+    el.muted = false;
     el.currentTime = 0;
     const p = el.play();
     if(p && typeof p.catch === 'function') p.catch(function(){ if(fallback) fallback(); });
   }catch(e){ if(fallback) fallback(); }
 }
 function chime(kind){
+  if(!soundOn()) return;
   if(kind === 'sharak'){ playFile(SFX.sharak, function(){ synthChime('sharak'); }); return; }
   if(kind === 'sigh'){ playFile(SFX.sigh, synthWhoosh); return; }
   if(kind === 'morning'){ playFile(SFX.morning, function(){ synthChime('morning'); }); return; }
@@ -893,29 +898,50 @@ function soundOn(){
   try{ return localStorage.getItem('wd_sound') !== 'off'; }catch(e){ return true; }
 }
 function paintSound(){
-  const b = document.getElementById('soundToggle'); if(!b) return;
   const on = soundOn();
+  if(bgmEl){ try{ bgmEl.muted = !on; }catch(e){} }
+  ['sharak', 'sigh', 'morning'].forEach(function(k){
+    const el = SFX[k]; if(!el) return;
+    try{ el.muted = !on; }catch(e){}
+  });
+  const b = document.getElementById('soundToggle'); if(!b) return;
   b.classList.toggle('off', !on);
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  b.setAttribute('aria-label', on ? '배경 음악 끄기' : '배경 음악 켜기');
-  b.title = on ? '배경 음악 끄기' : '배경 음악 켜기';
+  b.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+  b.title = on ? '소리 끄기' : '소리 켜기';
 }
 function startBgm(){
   if(!bgmEl || bgmStarted || !soundOn()) return;
   try{
+    bgmEl.muted = false;
     bgmEl.volume = 0.35;
     bgmStarted = true;
     const p = bgmEl.play();
     if(p && typeof p.catch === 'function') p.catch(function(){ bgmStarted = false; });
   }catch(e){ bgmStarted = false; }
 }
+function stopAllAudio(){
+  if(bgmEl){ try{ bgmEl.pause(); bgmEl.muted = true; }catch(e){} }
+  ['sharak', 'sigh', 'morning'].forEach(function(k){
+    const el = SFX[k]; if(!el) return;
+    try{ el.pause(); el.currentTime = 0; el.muted = true; }catch(e){}
+  });
+  bgmStarted = false;
+  try{ if(ac && ac.state === 'running' && typeof ac.suspend === 'function'){ ac.suspend().catch(function(){}); } }catch(e){}
+}
 function toggleSound(){
   const next = !soundOn();
   try{ localStorage.setItem('wd_sound', next ? 'on' : 'off'); }catch(e){}
-  if(next){ bgmStarted = false; startBgm(); }
-  else if(bgmEl){ try{ bgmEl.pause(); }catch(e){} }
+  if(next){
+    if(bgmEl){ try{ bgmEl.muted = false; }catch(e){} }
+    ['sharak', 'sigh', 'morning'].forEach(function(k){ const el = SFX[k]; if(el){ try{ el.muted = false; }catch(e){} } });
+    bgmStarted = false;
+    startBgm();
+  } else {
+    stopAllAudio();
+  }
   paintSound();
-  synthChime('tick');
+  if(next) synthChime('tick');
 }
 (function(){
   const b = document.getElementById('soundToggle');
