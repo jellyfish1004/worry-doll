@@ -450,9 +450,8 @@ h1,h2,p{ margin:0; }
 .lang-en .btn.keep{ font-size:14px; }
 .lang-en .ks-title{ font-size:18.5px; }
 
-/* ── iOS 네이티브 앱: 중복 결제 오해·리젝 방지를 위해 소장 CTA·안내 시트는 절대 표시하지 않는다 ── */
-html.wd-native #btnKeepForever{ display:none !important; }
-html.wd-native #keepBackdrop{ display:none !important; }
+/* ── 걱정인형은 모든 기능이 무료 — 웹·iOS 앱 모두 인형 보관 CTA·안내 시트는 표시하지 않는다 ── */
+#btnKeepForever, #keepBackdrop{ display:none !important; }
 
 /* ── 아침 기상 → 아침 인사: 뚝 끊기지 않는 여운 있는 페이드아웃/페이드인 ── */
 #screen-ritual.wake-leaving{ opacity: 0 !important; transform: translateY(-8px) scale(.992); transition: opacity .95s ease-in-out, transform .95s ease-in-out, visibility 0s linear .95s; pointer-events: none; }
@@ -662,7 +661,7 @@ html.wd-native #keepBackdrop{ display:none !important; }
           </div>
         </div>
         <div class="cta-wrap">
-          <button class="btn keep" id="btnKeepForever" type="button"><svg class="kf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.4h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.2c1.5 1.2 2.1 2.2 2.1 3.4a2.1 2.1 0 0 1-4.2 0c0-1.2.6-2.2 2.1-3.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n-html="morning.keep">인형도 앱도, 평생 내 곁에 소장하기</span></button>
+          <button class="btn keep" id="btnKeepForever" type="button"><svg class="kf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.4h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.2c1.5 1.2 2.1 2.2 2.1 3.4a2.1 2.1 0 0 1-4.2 0c0-1.2.6-2.2 2.1-3.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n-html="morning.keep">내 인형 곁에 두기</span></button>
           <button class="btn primary wide" id="btnNewWorry" type="button">새 걱정 맡기기</button>
           <button class="gift-link-btn" id="btnGiftMorning" type="button"><svg class="gl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6h15v9.2a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V9.6ZM3.5 6.3h17v3.3h-17zM12 6.3v14.2M12 6.3c-1.1-2.9-4.8-3.1-4.8-1 0 1.5 2.4 1 4.8 1Zm0 0c1.1-2.9 4.8-3.1 4.8-1 0 1.5-2.4 1-4.8 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="gift.btnLong">친구에게 인형 선물하기</span></button>
         </div>
@@ -701,7 +700,7 @@ html.wd-native #keepBackdrop{ display:none !important; }
     </div>
     <p class="ga-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor"/></svg><span data-i18n="gift.arrivePrivacy">고민 내용은 전달되지 않았어요. 인형만 따뜻하게 도착했어요.</span></p>
     <div class="ga-actions">
-      <button class="btn primary ga-try" id="giftTryBtn" type="button" data-i18n="gift.tryBtn">이 인형으로 내 걱정 맡겨보기 (무료 체험)</button>
+      <button class="btn primary ga-try" id="giftTryBtn" type="button" data-i18n="gift.tryBtn">이 인형으로 내 걱정 맡겨보기</button>
       <button class="ga-dismiss" id="giftDismissBtn" type="button" data-i18n="gift.dismiss">그냥 구경할게요</button>
     </div>
   </div>
@@ -748,11 +747,11 @@ html.wd-native #keepBackdrop{ display:none !important; }
   </div>
 </div>
 
-<!-- 아침: 이 인형 내 폰에 영원히 보관하기 — 곧 App Store 안내 시트 -->
+<!-- 아침: 인형 안내 시트 (모든 기능이 무료라 지금은 표시하지 않음) -->
 <div class="wg-backdrop" id="keepBackdrop" hidden>
   <div class="wg-sheet" id="keepSheet" role="dialog" aria-modal="true" aria-labelledby="keepTitle">
     <div class="wg-head">
-      <h2 class="wg-title" id="keepTitle" data-i18n="keep.sheetTitle">평생 소장하기</h2>
+      <h2 class="wg-title" id="keepTitle" data-i18n="keep.sheetTitle">걱정인형 안내</h2>
       <button class="wg-close" id="keepClose" type="button" aria-label="닫기" data-i18n-aria="gift.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="wg-body ks-body">
@@ -763,7 +762,7 @@ html.wd-native #keepBackdrop{ display:none !important; }
       </div>
       <ul class="ks-list">
         <li data-i18n="keep.p1">지금 만든 인형과 기록을 앱에서 그대로 간직해요</li>
-        <li data-i18n="keep.p2">한 번 소장으로 평생 함께해요 · 구독 없음</li>
+        <li data-i18n="keep.p2">걱정은 인형에게, 기록은 내 폰에 차곡차곡</li>
       </ul>
       <p class="ks-foot" data-i18n="keep.foot">지금은 이 브라우저에 소중히 모셔 둘게요.</p>
       <button class="btn primary wide" id="keepOk" type="button" data-i18n="keep.ok">알겠어요</button>
@@ -782,7 +781,7 @@ html.wd-native #keepBackdrop{ display:none !important; }
 (function(){
 'use strict';
 
-/* 네이티브(iOS Capacitor) 앱 판별 — 앱 안에서는 중복 결제 오해·리젝을 막기 위해 소장 CTA와 안내 시트를 숨긴다 */
+/* 네이티브(iOS Capacitor) 앱 판별 — 웹·앱 공통으로 숨기는 보관 CTA·안내 시트 외에 네이티브 전용 동작을 구분할 때 쓴다 */
 const WD_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
 if(WD_NATIVE){ document.documentElement.classList.add('wd-native'); }
 
@@ -2613,7 +2612,7 @@ function hideGiftArrival(){
   const ov = $('#giftArrive'); if(!ov) return;
   ov.hidden = true;
 }
-/* 무료 체험: 선물받은 인형을 내 것으로 두고 바로 수면 의식을 시작한다 */
+/* 선물받은 인형을 내 것으로 두고 바로 수면 의식을 시작한다 */
 function claimGift(){
   const g = incomingGift; if(!g) return;
   const cfg = normalizeDollConfig(g.d);
@@ -2667,12 +2666,10 @@ function paintGiftCheer(){
   card.hidden = false;
 }
 
-/* ── 아침: 이 인형 내 폰에 영원히 보관하기 ── */
+/* ── 아침: 인형 안내 시트 ── */
 function openKeepSheet(){
-  if(WD_NATIVE) return;
-  const bd = $('#keepBackdrop'); if(!bd || keepSheetOpen) return;
-  bd.hidden = false; keepSheetOpen = true;
-  const c = $('#keepClose'); if(c){ try{ c.focus({ preventScroll: true }); }catch(e){} }
+  /* 모든 기능이 무료라 인형 안내 시트는 웹에서도 열지 않는다 */
+  return;
 }
 function closeKeepSheet(){
   const bd = $('#keepBackdrop'); if(!bd || !keepSheetOpen) return;
@@ -2703,10 +2700,8 @@ function bindGiftUi(){
   const tryB = $('#giftTryBtn'); if(tryB) tryB.addEventListener('click', claimGift);
   const disB = $('#giftDismissBtn'); if(disB) disB.addEventListener('click', function(){ chime('tick'); hideGiftArrival(); });
   const keepBtn = $('#btnKeepForever');
-  if(WD_NATIVE){
-    if(keepBtn){ keepBtn.hidden = true; keepBtn.setAttribute('aria-hidden', 'true'); }
-    const kbd0 = $('#keepBackdrop'); if(kbd0) kbd0.hidden = true;
-  } else if(keepBtn){ keepBtn.addEventListener('click', onKeepForever); }
+  if(keepBtn){ keepBtn.hidden = true; keepBtn.setAttribute('aria-hidden', 'true'); }
+  const kbd0 = $('#keepBackdrop'); if(kbd0) kbd0.hidden = true;
   const kClose = $('#keepClose'); if(kClose) kClose.addEventListener('click', closeKeepSheet);
   const kOk = $('#keepOk'); if(kOk) kOk.addEventListener('click', closeKeepSheet);
   const kBd = $('#keepBackdrop');
